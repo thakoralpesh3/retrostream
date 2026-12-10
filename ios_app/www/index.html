@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="google-site-verification" content="QzTrv2ESMvRpsyJLO7cvt3pvyO9mY1ISkhII0_o0QcI" />
+  <title>RetroStream - Free Cinema, Serials &amp; Devotional Epics (Hotstar &amp; Netflix Edition)</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Cinzel:wght@700;800;900&family=Bebas+Neue&family=Rozha+One&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script>window.tailwind = window.tailwind || {};</script>
+    <script defer src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: #030712;
+      color: #f3f4f6;
+    }
+
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-bebas { font-family: 'Bebas Neue', cursive; }
+
+    ::selection { background-color: #dc2626; color: white; }
+
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: rgba(17, 24, 39, 0.5); }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #374151; border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .animate-shimmer {
+      background: linear-gradient(90deg, #111827 25%, #1f2937 50%, #111827 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite linear;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* OTT Top 10 Big Typography Numbers */
+    .top10-rank-num {
+      font-family: 'Bebas Neue', sans-serif;
+      line-height: 0.82;
+      -webkit-text-stroke: 4px #dc2626;
+      color: #030712;
+      text-shadow: 0 0 16px rgba(220, 38, 38, 0.4);
+    }
+
+    /* Cyberpunk partner beacons */
+    @keyframes borderGlowAnime {
+      0%, 100% { border-color: rgba(217, 70, 239, 0.55); box-shadow: 0 0 14px rgba(217, 70, 239, 0.3); }
+      50% { border-color: rgba(129, 140, 248, 0.8); box-shadow: 0 0 20px rgba(99, 102, 241, 0.45); }
+    }
+    @keyframes borderGlowWorld {
+      0%, 100% { border-color: rgba(16, 185, 129, 0.55); box-shadow: 0 0 14px rgba(16, 185, 129, 0.3); }
+      50% { border-color: rgba(6, 182, 212, 0.8); box-shadow: 0 0 20px rgba(6, 182, 212, 0.45); }
+    }
+    @keyframes borderGlowApk {
+      0%, 100% { border-color: rgba(34, 197, 94, 0.55); box-shadow: 0 0 14px rgba(34, 197, 94, 0.3); }
+      50% { border-color: rgba(74, 222, 128, 0.8); box-shadow: 0 0 20px rgba(74, 222, 128, 0.45); }
+    }
+    @keyframes lightSweep {
+      0% { transform: translateX(-160%) skewX(-25deg); }
+      100% { transform: translateX(260%) skewX(-25deg); }
+    }
+    .partner-sweep::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-160%) skewX(-25deg);
+      pointer-events: none;
+    }
+    .partner-sweep:hover::after {
+      animation: lightSweep 0.8s ease-in-out infinite;
+    }
+    .anime-glow { animation: borderGlowAnime 3.2s infinite ease-in-out; }
+    .world-glow { animation: borderGlowWorld 3.2s infinite ease-in-out; }
+    .apk-glow { animation: borderGlowApk 3s infinite ease-in-out; }
+
+    /* Scroll to top floating button */
+    #back-to-top-btn {
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #back-to-top-btn.btn-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px) scale(0.9);
+    }
+    #back-to-top-btn.btn-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+  </style>
+<style id="cap-tailwind-inline">*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.left-0{left:0px}.left-3{left:0.75rem}.left-3\.5{left:0.875rem}.right-0{right:0px}.right-2\.5{right:0.625rem}.right-3{right:0.75rem}.right-6{right:1.5rem}.top-0{top:0px}.top-1\/2{top:50%}.top-full{top:100%}.bottom-0{bottom:0px}.bottom-2{bottom:0.5rem}.left-2{left:0.5rem}.left-2\.5{left:0.625rem}.right-2{right:0.5rem}.top-2{top:0.5rem}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-10{margin-bottom:2.5rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:0.25rem}.mt-2{margin-top:0.5rem}.mt-auto{margin-top:auto}.-mr-5{margin-right:-1.25rem}.mb-3{margin-bottom:0.75rem}.mr-3{margin-right:0.75rem}.mr-4{margin-right:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.line-clamp-3{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-video{aspect-ratio:16 / 9}.aspect-\[2\/3\]{aspect-ratio:2/3}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-full{height:100%}.h-3{height:0.75rem}.h-\[60vh\]{height:60vh}.max-h-80{max-height:20rem}.min-h-screen{min-height:100vh}.min-h-\[50vh\]{min-height:50vh}.w-1\.5{width:0.375rem}.w-2{width:0.5rem}.w-3\.5{width:0.875rem}.w-36{width:9rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-56{width:14rem}.w-64{width:16rem}.w-8{width:2rem}.w-auto{width:auto}.w-full{width:100%}.w-3{width:0.75rem}.max-w-5xl{max-width:64rem}.max-w-\[1800px\]{max-width:1800px}.max-w-xs{max-width:20rem}.max-w-2xl{max-width:42rem}.max-w-\[110px\]{max-width:110px}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-75{--tw-scale-x:.75;--tw-scale-y:.75;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.scroll-mt-24{scroll-margin-top:6rem}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-10 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-b-2{border-bottom-width:2px}.border-emerald-500\/50{border-color:rgb(16 185 129 / 0.5)}.border-emerald-500\/60{border-color:rgb(16 185 129 / 0.6)}.border-emerald-500\/70{border-color:rgb(16 185 129 / 0.7)}.border-emerald-800\/80{border-color:rgb(6 95 70 / 0.8)}.border-fuchsia-500\/60{border-color:rgb(217 70 239 / 0.6)}.border-gray-800{--tw-border-opacity:1;border-color:rgb(31 41 55 / var(--tw-border-opacity, 1))}.border-gray-800\/40{border-color:rgb(31 41 55 / 0.4)}.border-gray-900{--tw-border-opacity:1;border-color:rgb(17 24 39 / var(--tw-border-opacity, 1))}.border-gray-900\/80{border-color:rgb(17 24 39 / 0.8)}.border-red-500\/40{border-color:rgb(239 68 68 / 0.4)}.border-red-600{--tw-border-opacity:1;border-color:rgb(220 38 38 / var(--tw-border-opacity, 1))}.border-red-900\/30{border-color:rgb(127 29 29 / 0.3)}.border-red-900\/60{border-color:rgb(127 29 29 / 0.6)}.border-emerald-600\/40{border-color:rgb(5 150 105 / 0.4)}.border-emerald-600\/60{border-color:rgb(5 150 105 / 0.6)}.border-gray-700\/80{border-color:rgb(55 65 81 / 0.8)}.bg-gray-950{--tw-bg-opacity:1;background-color:rgb(3 7 18 / var(--tw-bg-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/25{background-color:rgb(16 185 129 / 0.25)}.bg-emerald-950\/40{background-color:rgb(2 44 34 / 0.4)}.bg-fuchsia-400{--tw-bg-opacity:1;background-color:rgb(232 121 249 / var(--tw-bg-opacity, 1))}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.bg-gray-900\/90{background-color:rgb(17 24 39 / 0.9)}.bg-gray-900\/95{background-color:rgb(17 24 39 / 0.95)}.bg-gray-950\/95{background-color:rgb(3 7 18 / 0.95)}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-red-600\/20{background-color:rgb(220 38 38 / 0.2)}.bg-red-600\/90{background-color:rgb(220 38 38 / 0.9)}.bg-red-950\/60{background-color:rgb(69 10 10 / 0.6)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/80{background-color:rgb(2 44 34 / 0.8)}.bg-gray-900\/80{background-color:rgb(17 24 39 / 0.8)}.bg-gray-950\/80{background-color:rgb(3 7 18 / 0.8)}.bg-red-950\/80{background-color:rgb(69 10 10 / 0.8)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.from-emerald-950\/80{--tw-gradient-from:rgb(2 44 34 / 0.8) var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 44 34 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-950\/90{--tw-gradient-from:rgb(2 44 34 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 44 34 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-gray-950{--tw-gradient-from:#030712 var(--tw-gradient-from-position);--tw-gradient-to:rgb(3 7 18 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-purple-950\/80{--tw-gradient-from:rgb(59 7 100 / 0.8) var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 7 100 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-fuchsia-950\/60{--tw-gradient-to:rgb(74 4 78 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(74 4 78 / 0.6) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-gray-950\/95{--tw-gradient-to:rgb(3 7 18 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(3 7 18 / 0.95) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-green-950\/70{--tw-gradient-to:rgb(5 46 22 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(5 46 22 / 0.7) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-teal-950\/60{--tw-gradient-to:rgb(4 47 46 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(4 47 46 / 0.6) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-gray-950\/40{--tw-gradient-to:rgb(3 7 18 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(3 7 18 / 0.4) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-gray-950\/60{--tw-gradient-to:rgb(3 7 18 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(3 7 18 / 0.6) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-gray-950\/80{--tw-gradient-to:rgb(3 7 18 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(3 7 18 / 0.8) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-cyan-950\/80{--tw-gradient-to:rgb(8 51 68 / 0.8) var(--tw-gradient-to-position)}.to-gray-950\/70{--tw-gradient-to:rgb(3 7 18 / 0.7) var(--tw-gradient-to-position)}.to-indigo-950\/80{--tw-gradient-to:rgb(30 27 75 / 0.8) var(--tw-gradient-to-position)}.to-teal-950\/90{--tw-gradient-to:rgb(4 47 46 / 0.9) var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.fill-white{fill:#fff}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.object-center{object-position:center}.p-1{padding:0.25rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-1\.5{padding:0.375rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-1{padding-bottom:0.25rem}.pb-24{padding-bottom:6rem}.pb-3{padding-bottom:0.75rem}.pl-10{padding-left:2.5rem}.pl-8{padding-left:2rem}.pr-7{padding-right:1.75rem}.pr-8{padding-right:2rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-36{padding-top:9rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[110px\]{font-size:110px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-gray-100{--tw-text-opacity:1;color:rgb(243 244 246 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-fuchsia-200{--tw-text-opacity:1;color:rgb(245 208 254 / var(--tw-text-opacity, 1))}.text-fuchsia-300{--tw-text-opacity:1;color:rgb(240 171 252 / var(--tw-text-opacity, 1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-teal-400{--tw-text-opacity:1;color:rgb(45 212 191 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.placeholder-gray-500::placeholder{--tw-placeholder-opacity:1;color:rgb(107 114 128 / var(--tw-placeholder-opacity, 1))}.opacity-75{opacity:0.75}.opacity-0{opacity:0}.opacity-40{opacity:0.4}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_14px_rgba\(220\2c 38\2c 38\2c 0\.5\)\]{--tw-shadow:0 0 14px rgba(220,38,38,0.5);--tw-shadow-colored:0 0 14px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_4px_24px_rgba\(220\2c 38\2c 38\2c 0\.5\)\]{--tw-shadow:0 4px 24px rgba(220,38,38,0.5);--tw-shadow-colored:0 4px 24px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-red-600\/50{--tw-shadow-color:rgb(220 38 38 / 0.5);--tw-shadow:var(--tw-shadow-colored)}.shadow-red-950\/30{--tw-shadow-color:rgb(69 10 10 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-red-900\/50{--tw-shadow-color:rgb(127 29 29 / 0.5);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.contrast-125{--tw-contrast:contrast(1.25);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_2px_12px_rgba\(220\2c 38\2c 38\2c 0\.5\)\]{--tw-drop-shadow:drop-shadow(0 2px 12px rgba(220,38,38,0.5));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-2xl{--tw-drop-shadow:drop-shadow(0 25px 25px rgb(0 0 0 / 0.15));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-2xl{--tw-backdrop-blur:blur(40px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.duration-200{transition-duration:200ms}.selection\:bg-red-600 *::selection{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-red-600::selection{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:-translate-y-1\.5:hover{--tw-translate-y:-0.375rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-emerald-700:hover{--tw-border-opacity:1;border-color:rgb(4 120 87 / var(--tw-border-opacity, 1))}.hover\:border-gray-700:hover{--tw-border-opacity:1;border-color:rgb(55 65 81 / var(--tw-border-opacity, 1))}.hover\:border-red-600:hover{--tw-border-opacity:1;border-color:rgb(220 38 38 / var(--tw-border-opacity, 1))}.hover\:border-teal-700:hover{--tw-border-opacity:1;border-color:rgb(15 118 110 / var(--tw-border-opacity, 1))}.hover\:bg-emerald-900\/50:hover{background-color:rgb(6 78 59 / 0.5)}.hover\:bg-emerald-950:hover{--tw-bg-opacity:1;background-color:rgb(2 44 34 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-950\/70:hover{background-color:rgb(2 44 34 / 0.7)}.hover\:bg-gray-900:hover{--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.hover\:bg-teal-950:hover{--tw-bg-opacity:1;background-color:rgb(4 47 46 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-800:hover{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-800:hover{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.hover\:bg-red-700:hover{--tw-bg-opacity:1;background-color:rgb(185 28 28 / var(--tw-bg-opacity, 1))}.hover\:from-emerald-600:hover{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-fuchsia-600:hover{--tw-gradient-from:#c026d3 var(--tw-gradient-from-position);--tw-gradient-to:rgb(192 38 211 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-green-500:hover{--tw-gradient-to:#22c55e var(--tw-gradient-to-position)}.hover\:to-indigo-600:hover{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.hover\:to-teal-600:hover{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.hover\:text-emerald-300:hover{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.hover\:text-gray-300:hover{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.hover\:text-red-400:hover{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.hover\:text-red-500:hover{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.hover\:text-teal-300:hover{--tw-text-opacity:1;color:rgb(94 234 212 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-transparent:focus{border-color:transparent}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-red-600:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(220 38 38 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:opacity-30:disabled{opacity:0.3}.group:hover .group-hover\:block{display:block}.group:hover .group-hover\:-translate-x-1{--tw-translate-x:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:-translate-y-1{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-100{--tw-scale-x:1;--tw-scale-y:1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:border-red-600{--tw-border-opacity:1;border-color:rgb(220 38 38 / var(--tw-border-opacity, 1))}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 640px){.sm\:left-auto{left:auto}.sm\:right-0{right:0px}.sm\:-mr-7{margin-right:-1.75rem}.sm\:mr-4{margin-right:1rem}.sm\:inline{display:inline}.sm\:h-10{height:2.5rem}.sm\:h-4{height:1rem}.sm\:h-\[70vh\]{height:70vh}.sm\:w-4{width:1rem}.sm\:w-56{width:14rem}.sm\:w-80{width:20rem}.sm\:w-44{width:11rem}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-4{gap:1rem}.sm\:gap-5{gap:1.25rem}.sm\:p-3\.5{padding:0.875rem}.sm\:p-4{padding:1rem}.sm\:p-12{padding:3rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:py-2{padding-top:0.5rem;padding-bottom:0.5rem}.sm\:pl-9{padding-left:2.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[140px\]{font-size:140px}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:w-64{width:16rem}.md\:w-72{width:18rem}.md\:w-auto{width:auto}.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:justify-start{justify-content:flex-start}.md\:pt-20{padding-top:5rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:w-72{width:18rem}.lg\:w-3\/4{width:75%}.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.lg\:gap-6{gap:1.5rem}.lg\:p-6{padding:1.5rem}.lg\:p-8{padding:2rem}.lg\:p-16{padding:4rem}.lg\:px-12{padding-left:3rem;padding-right:3rem}.lg\:text-7xl{font-size:4.5rem;line-height:1}.lg\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width: 1280px){.xl\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}}</style>
+</head>
+<body class="min-h-screen bg-gray-950 text-gray-100 flex flex-col justify-between selection:bg-red-600 selection:text-white">
+<div id="retro-preloader" style="position:fixed;inset:0;z-index:9999;background:#030712;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity 0.35s ease;">
+  <img src="logo.png" alt="RetroStream" style="height:64px;width:auto;object-fit:contain;" />
+  <div style="width:36px;height:36px;border:3px solid rgba(255,255,255,0.12);border-top-color:#dc2626;border-radius:50%;animation:retroSpin 0.8s linear infinite;"></div>
+  <style>@keyframes retroSpin{to{transform:rotate(360deg);}}</style>
+</div>
+<script>setTimeout(function(){var p=document.getElementById('retro-preloader');if(p){p.style.opacity='0';setTimeout(function(){p.remove();},350);}},1100);</script>
+
+
+  <!-- TOP OTT NAVIGATION BAR -->
+  <nav class="fixed top-0 w-full z-40 bg-gradient-to-b from-gray-950 via-gray-950/95 to-gray-950/70 backdrop-blur-2xl border-b border-gray-900/80 px-4 lg:px-12 py-3 flex flex-col md:flex-row items-center justify-between gap-3 shadow-2xl transition-all duration-300">
+    <div class="flex items-center gap-6 w-full md:w-auto justify-between md:justify-start">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+        <!-- Logo -->
+        <div class="cursor-pointer select-none hover:scale-105 transition-transform flex items-center" onclick="setCategory('Home')" title="RetroStream - Cinema Explorer">
+          <img 
+            src="logo.png" 
+            alt="RetroStream - Archive Movie Explorer" 
+            class="h-8 sm:h-10 w-auto object-contain drop-shadow-[0_2px_12px_rgba(220,38,38,0.5)]" 
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" 
+          />
+          <div class="hidden flex items-center gap-2.5">
+            <div class="relative w-8 h-8 rounded-full bg-slate-950 border-2 border-red-600 flex items-center justify-center shadow-[0_0_14px_rgba(220,38,38,0.5)]">
+              <svg viewBox="0 0 100 100" class="w-5 h-5">
+                <circle cx="50" cy="50" r="46" fill="none" stroke="#dc2626" stroke-width="6"/>
+                <polygon points="40,32 70,50 40,68" fill="#dc2626" />
+              </svg>
+            </div>
+            <span class="text-xl sm:text-2xl font-black tracking-tight text-red-600 font-cinzel">RETROSTREAM</span>
+          </div>
+        </div>
+
+        <!-- OTT Nav Links -->
+        <div id="desktop-categories" class="hidden md:flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-gray-400 overflow-x-auto scrollbar-hide py-1">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- External Partner Hubs & Direct APK Downloads -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Anime4All -->
+          <a href="http://anime4all.gt.tc" target="_blank" rel="noopener noreferrer" class="partner-sweep anime-glow group relative overflow-hidden flex items-center gap-1.5 bg-gradient-to-r from-purple-950/80 via-fuchsia-950/60 to-indigo-950/80 hover:from-fuchsia-600 hover:to-indigo-600 border border-fuchsia-500/60 text-fuchsia-200 hover:text-white px-2.5 py-1 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 shadow-md">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-fuchsia-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-fuchsia-400"></span>
+            </span>
+            <i data-feather="tv" class="w-3.5 h-3.5 text-fuchsia-300"></i>
+            <span class="font-extrabold">Anime4All</span>
+          </a>
+          
+          <!-- OpenWorld4All -->
+          <a href="http://openworld4all.gt.tc/" target="_blank" rel="noopener noreferrer" class="partner-sweep world-glow group relative overflow-hidden flex items-center gap-1.5 bg-gradient-to-r from-emerald-950/80 via-teal-950/60 to-cyan-950/80 hover:from-emerald-600 hover:to-teal-600 border border-emerald-500/60 text-emerald-200 hover:text-white px-2.5 py-1 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 shadow-md">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <i data-feather="globe" class="w-3.5 h-3.5 text-emerald-300"></i>
+            <span class="font-extrabold">OpenWorld4All</span>
+          </a>
+
+          <!-- Direct APK Dropdown -->
+          <div class="relative group" id="apk-dropdown-wrapper">
+            <button 
+              type="button"
+              onclick="toggleApkDropdown(event)"
+              class="partner-sweep apk-glow group relative overflow-hidden flex items-center gap-1.5 bg-gradient-to-r from-emerald-950/90 via-green-950/70 to-teal-950/90 hover:from-emerald-600 hover:to-green-500 border border-emerald-500/70 text-emerald-200 hover:text-white px-2.5 py-1 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 shadow-md cursor-pointer"
+            >
+              <i data-feather="download" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span class="font-extrabold">APK</span>
+              <span class="text-[8px] bg-emerald-500/25 px-1 py-0.5 rounded font-mono font-black">GET</span>
+            </button>
+
+            <!-- Dropdown Options -->
+            <div id="apk-dropdown-menu" class="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-56 bg-gray-900/95 backdrop-blur-2xl border border-emerald-500/50 rounded-2xl shadow-2xl py-2 hidden group-hover:block z-50 animate-fade-in">
+              <a href="Retrostream-v1.0.0-smartphone.apk" download class="flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-gray-200 hover:text-white hover:bg-emerald-950/70 transition-colors border-b border-gray-800/40">
+                <i data-feather="smartphone" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <div class="flex flex-col">
+                  <span class="font-bold text-gray-100 text-[11px]">Smartphone APK</span>
+                  <span class="text-[9px] text-gray-400">Touch Edition (v1.0.0)</span>
+                </div>
+              </a>
+              <a href="Retrostream-v1.0.0-android-tv.apk" download class="flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-gray-200 hover:text-white hover:bg-emerald-950/70 transition-colors">
+                <i data-feather="tv" class="w-3.5 h-3.5 text-teal-400"></i>
+                <div class="flex flex-col">
+                  <span class="font-bold text-gray-100 text-[11px]">Android TV &amp; Firestick</span>
+                  <span class="text-[9px] text-gray-400">D-Pad Leanback Edition</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Parental Controls -->
+    <div class="flex items-center gap-3 w-full md:w-auto">
+      <form id="search-form" class="relative w-full md:w-64 lg:w-72" onsubmit="handleSearchSubmit(event, 'main')">
+        <button type="submit" aria-label="Submit search" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 transition-colors z-10">
+          <i data-feather="search" class="w-4 h-4"></i>
+        </button>
+        <input
+          type="text"
+          id="search-input"
+          autocomplete="off"
+          placeholder="Movies, Serials, Hindi Epics ('/')"
+          class="w-full bg-gray-900/90 border border-gray-800 text-white text-xs sm:text-sm rounded-full focus:ring-2 focus:ring-red-600 focus:border-transparent block pl-10 pr-8 py-2 outline-none transition-all placeholder-gray-500 hover:border-gray-700 shadow-inner"
+        />
+        <button type="button" id="clear-search-btn" onclick="clearSearch('main')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300">
+          <i data-feather="x" class="w-3.5 h-3.5"></i>
+        </button>
+        
+        <!-- Suggestions Dropdown -->
+        <div id="search-suggestions" class="absolute top-full left-0 w-full mt-2 bg-gray-900/95 backdrop-blur-xl border border-gray-800 rounded-2xl shadow-2xl hidden z-50 max-h-80 overflow-y-auto custom-scrollbar">
+          <!-- Dynamic Suggestions -->
+        </div>
+      </form>
+
+      <!-- Kids Safety Toggle -->
+      <button id="kids-mode-btn" onclick="toggleKidsMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border border-emerald-800/80 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/50 transition-all shadow-sm whitespace-nowrap">
+        <i data-feather="shield" class="w-3.5 h-3.5 text-emerald-400"></i>
+        <span id="kids-mode-status" class="hidden sm:inline">Safe: ON</span>
+      </button>
+    </div>
+
+    <!-- Mobile Category Selectors -->
+    <div id="mobile-categories" class="flex md:hidden w-full overflow-x-auto gap-2 pb-1 pt-1 scrollbar-hide">
+      <!-- Dynamic Mobile Categories -->
+    </div>
+  </nav>
+
+  <!-- MAIN OTT HOME FEED VIEW -->
+  <main id="home-view" class="pb-24 pt-36 md:pt-20 block transition-opacity duration-300 flex-grow">
+    
+    <!-- BILLBOARD HERO SPOTLIGHT (NETFLIX / HOTSTAR STYLE) -->
+    <section id="billboard-hero" class="relative w-full mb-10 overflow-hidden min-h-[50vh]">
+      <!-- Populated dynamically -->
+    </section>
+
+    <!-- GENRE / LANGUAGE / ERA FILTER & SORT TOOLBAR -->
+    <div id="filter-bar" class="px-4 lg:px-12 mb-6 hidden">
+      <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+            <i data-feather="sliders" class="w-3.5 h-3.5 text-red-500"></i> Filters
+          </span>
+
+          <!-- Language / Dialect Filter -->
+          <select id="language-filter" onchange="applyFiltersAndSort()" class="bg-gray-950 border border-gray-800 text-gray-300 text-xs rounded-xl px-3 py-1.5 focus:ring-1 focus:ring-red-600 outline-none cursor-pointer">
+            <option value="All">All Languages</option>
+            <option value="Hindi">Hindi &amp; Sanskrit (हिंदी)</option>
+            <option value="English">English</option>
+            <option value="German">German (Deutsch)</option>
+            <option value="French">French (Français)</option>
+            <option value="Russian">Russian &amp; Soviet</option>
+            <option value="Silent">Silent / Pantomime</option>
+          </select>
+
+          <!-- Era Filter -->
+          <select id="era-filter" onchange="applyFiltersAndSort()" class="bg-gray-950 border border-gray-800 text-gray-300 text-xs rounded-xl px-3 py-1.5 focus:ring-1 focus:ring-red-600 outline-none cursor-pointer">
+            <option value="All">All Eras (Any Year)</option>
+            <option value="Silent">Silent Era (Pre-1930)</option>
+            <option value="Golden">Golden Age (1930 - 1950)</option>
+            <option value="Silver">Silver Age (1950 - 1970)</option>
+            <option value="ModernRetro">Modern Retro (Post-1970)</option>
+          </select>
+
+          <!-- Sort Filter -->
+          <select id="sort-filter" onchange="applyFiltersAndSort()" class="bg-gray-950 border border-gray-800 text-gray-300 text-xs rounded-xl px-3 py-1.5 focus:ring-1 focus:ring-red-600 outline-none cursor-pointer">
+            <option value="Popular">Most Popular</option>
+            <option value="Alpha">Alphabetical (A-Z)</option>
+            <option value="Newest">Year (Newest First)</option>
+            <option value="Oldest">Year (Oldest First)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs text-gray-400">
+          <span>Showing <strong id="results-counter" class="text-red-500 font-bold">0</strong> titles</span>
+          <button id="reset-filters-btn" onclick="resetFilters()" class="hidden text-[10px] uppercase font-bold text-gray-500 hover:text-red-400 underline">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HORIZONTAL OTT RAILS CONTAINER (Home Feed Mode) -->
+    <div id="ott-rails-feed" class="space-y-10 px-4 lg:px-12">
+      <!-- Dynamic horizontal rails -->
+    </div>
+
+    <!-- EXPANDED GRID VIEW (Category / Search Active Mode) -->
+    <div id="grid-view-section" class="px-4 lg:px-12 hidden">
+      <div class="flex items-center justify-between mb-6">
+        <h3 id="grid-title" class="text-xl md:text-2xl font-black text-gray-100 tracking-tight flex items-center gap-2 font-cinzel w-full">
+          <span class="w-1.5 h-6 bg-red-600 rounded-full shadow-lg shadow-red-600/50"></span> Collection
+        </h3>
+      </div>
+      <!-- Popular Quick Search Pills (Active in Search Mode) -->
+      <div id="search-quick-pills" class="hidden flex-wrap items-center gap-2 mb-6 text-xs">
+        <span class="text-gray-500 font-bold uppercase tracking-wider text-[11px] flex items-center gap-1">
+          <i data-feather="compass" class="w-3.5 h-3.5 text-red-500"></i> Popular Searches:
+        </span>
+        <button onclick="quickSearch('Mahabharat')" class="px-3 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Mahabharat</button>
+        <button onclick="quickSearch('Ramayan')" class="px-3 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Ramayan</button>
+        <button onclick="quickSearch('Sherlock Holmes')" class="px-3 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Sherlock Holmes</button>
+        <button onclick="quickSearch('Film Noir')" class="px-3 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Film Noir</button>
+        <button onclick="quickSearch('Charlie Chaplin')" class="px-3 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Chaplin</button>
+        <button onclick="quickSearch('German Expressionism')" class="px-3 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Expressionism</button>
+        <button onclick="quickSearch('Horror')" class="px-3 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Classic Horror</button>
+      </div>
+      <div id="media-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 lg:gap-6">
+        <!-- Loaded Items -->
+      </div>
+    </div>
+  </main>
+
+  <!-- FULL-SCREEN CINEMA / PLAYER OVERLAY VIEW (HOTSTAR & PRIME STYLE) -->
+  <div id="details-view" class="hidden fixed inset-0 z-50 bg-gray-950 overflow-y-auto flex flex-col custom-scrollbar">
+    
+    <!-- Cinema Top Bar -->
+    <div class="sticky top-0 z-40 bg-gray-950/95 backdrop-blur-2xl border-b border-gray-900 p-3 sm:p-4 flex items-center justify-between shadow-2xl">
+      <div class="flex items-center gap-3 sm:gap-4 max-w-[1800px] mx-auto w-full">
+        <button onclick="closeDetailsView()" class="flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-900 transition-all bg-gray-950 border border-gray-800 px-3 sm:px-4 py-2 rounded-full font-bold shadow-md text-xs sm:text-sm group">
+          <i data-feather="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i> <span class="hidden sm:inline">Back to Browse</span>
+        </button>
+        
+        <h2 id="details-header-title" class="text-xs sm:text-base md:text-lg font-bold truncate text-gray-200 ml-1 flex-grow font-cinzel"></h2>
+        
+        <!-- Detail View Live Search -->
+        <div class="relative w-36 sm:w-56 md:w-72">
+          <form id="details-search-form" class="relative w-full" onsubmit="handleSearchSubmit(event, 'details')">
+            <button type="submit" aria-label="Submit search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 transition-colors z-10">
+              <i data-feather="search" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+            </button>
+            <input
+              type="text"
+              id="details-search-input"
+              autocomplete="off"
+              placeholder="Search movies..."
+              class="w-full bg-gray-900/90 border border-gray-800 text-white text-xs rounded-full focus:ring-2 focus:ring-red-600 outline-none pl-8 sm:pl-9 pr-7 py-1.5 sm:py-2 transition-all placeholder-gray-500"
+            />
+            <button type="button" id="details-clear-search-btn" onclick="clearSearch('details')" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300">
+              <i data-feather="x" class="w-3.5 h-3.5"></i>
+            </button>
+
+            <!-- Suggestions -->
+            <div id="details-search-suggestions" class="absolute top-full right-0 w-64 sm:w-80 mt-2 bg-gray-900/95 backdrop-blur-xl border border-gray-800 rounded-2xl shadow-2xl hidden z-50 max-h-80 overflow-y-auto custom-scrollbar"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cinema Content Stage -->
+    <div class="flex flex-col max-w-[1800px] mx-auto w-full p-4 lg:p-6 gap-6 flex-grow">
+      <div id="details-main-area" class="flex flex-col flex-grow w-full max-w-5xl mx-auto transition-all duration-500 gap-6">
+        
+        <!-- Stream Container -->
+        <div id="details-player-wrapper" class="scroll-mt-24">
+          <div id="details-player-container" class="relative w-full aspect-video bg-black rounded-3xl overflow-hidden shadow-2xl border border-gray-900 shadow-red-950/30">
+            <!-- Video / Embed stream -->
+          </div>
+        </div>
+
+        <!-- JIOHOTSTAR-STYLE EPISODE & CHAPTER SELECTION DRAWER -->
+        <div id="details-episode-toolbar" class="hidden glass-panel rounded-3xl p-5 lg:p-6 flex flex-col gap-4 shadow-xl border border-red-900/30">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-900/80 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-black uppercase text-red-500 tracking-wider flex items-center gap-1.5 bg-red-950/60 px-3 py-1.5 rounded-xl border border-red-900/60">
+                <i data-feather="layers" class="w-4 h-4"></i> Episodes &amp; Chapters
+              </span>
+              <span id="episode-count-badge" class="text-xs text-gray-400 font-bold"></span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1 bg-gray-950 p-1 rounded-xl border border-gray-800 text-[10px] font-bold">
+                <button id="player-mode-direct" onclick="setPlayerMode('direct')" class="px-2.5 py-1 rounded-lg bg-red-600 text-white transition-all">Direct Video</button>
+                <button id="player-mode-embed" onclick="setPlayerMode('embed')" class="px-2.5 py-1 rounded-lg text-gray-400 hover:text-white transition-all">Cloud Embed</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Dropdown & Previous/Next Controls -->
+          <div class="flex items-center gap-2 w-full">
+            <button id="prev-episode-btn" onclick="navigateEpisode(-1)" class="p-2.5 rounded-xl bg-gray-950 border border-gray-800 hover:border-red-600 text-gray-300 disabled:opacity-30 transition-all" title="Previous Episode">
+              <i data-feather="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <select id="episode-select-dropdown" onchange="handleEpisodeSelect(this.value)" class="bg-gray-950 border border-gray-800 text-gray-100 text-xs rounded-xl px-3 py-2.5 outline-none focus:ring-1 focus:ring-red-600 w-full truncate cursor-pointer font-medium">
+              <!-- Dynamically populated options -->
+            </select>
+            <button id="next-episode-btn" onclick="navigateEpisode(1)" class="p-2.5 rounded-xl bg-gray-950 border border-gray-800 hover:border-red-600 text-gray-300 disabled:opacity-30 transition-all" title="Next Episode">
+              <i data-feather="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Hotstar-Style Episode Thumbnail Carousel -->
+          <div id="hotstar-episode-cards" class="flex gap-3 overflow-x-auto scrollbar-hide py-2">
+            <!-- Dynamic Episode Cards -->
+          </div>
+        </div>
+
+        <!-- VIDEO SPEED CONTROLS -->
+        <div id="playback-speed-toolbar" class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <i data-feather="play-circle" class="w-4 h-4 text-red-500"></i> Speed:
+            </span>
+            <div class="flex gap-1">
+              <button onclick="setVideoSpeed(0.5)" class="speed-btn px-2.5 py-1 text-xs bg-gray-950 border border-gray-800 hover:border-red-600 rounded-lg text-gray-400 font-medium transition-colors">0.5x</button>
+              <button onclick="setVideoSpeed(0.75)" class="speed-btn px-2.5 py-1 text-xs bg-gray-950 border border-gray-800 hover:border-red-600 rounded-lg text-gray-400 font-medium transition-colors">0.75x</button>
+              <button onclick="setVideoSpeed(1.0)" class="speed-btn px-2.5 py-1 text-xs bg-red-600/20 border border-red-600 rounded-lg text-red-400 font-bold transition-colors">Normal</button>
+              <button onclick="setVideoSpeed(1.25)" class="speed-btn px-2.5 py-1 text-xs bg-gray-950 border border-gray-800 hover:border-red-600 rounded-lg text-gray-400 font-medium transition-colors">1.25x</button>
+              <button onclick="setVideoSpeed(1.5)" class="speed-btn px-2.5 py-1 text-xs bg-gray-950 border border-gray-800 hover:border-red-600 rounded-lg text-gray-400 font-medium transition-colors">1.5x</button>
+              <button onclick="setVideoSpeed(2.0)" class="speed-btn px-2.5 py-1 text-xs bg-gray-950 border border-gray-800 hover:border-red-600 rounded-lg text-gray-400 font-medium transition-colors">2x</button>
+            </div>
+          </div>
+          <div id="current-playing-title" class="text-xs text-gray-400 font-bold truncate max-w-xs"></div>
+        </div>
+        
+        <!-- Metadata Description and Tags -->
+        <div id="details-meta-container" class="glass-panel rounded-3xl p-6 lg:p-8 shadow-2xl">
+          <!-- Dynamic meta description -->
+        </div>
+
+        <!-- MORE LIKE THIS (RECOMMENDATION RAIL) -->
+        <div id="related-media-section" class="flex flex-col gap-4 glass-panel rounded-3xl p-6 lg:p-8 shadow-2xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-900 pb-3 gap-2">
+            <h3 class="font-bold text-lg text-white flex items-center gap-2 font-cinzel">
+              <i data-feather="film" class="w-5 h-5 text-red-500"></i> More Like This
+            </h3>
+            <div id="related-criteria-badge" class="text-xs text-gray-400 font-semibold flex items-center gap-1.5">
+              <!-- Dynamically populated criteria context -->
+            </div>
+          </div>
+          <div id="related-media-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 pt-2">
+            <!-- Dynamic related cards -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button 
+    id="back-to-top-btn" 
+    onclick="scrollToTopSmooth()" 
+    aria-label="Back to top" 
+    title="Back to Top"
+    class="btn-hidden fixed bottom-6 right-6 z-50 p-3 sm:p-3.5 rounded-full bg-red-600/90 hover:bg-red-600 text-white shadow-[0_4px_24px_rgba(220,38,38,0.5)] border border-red-500/40 backdrop-blur-md hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center group"
+  >
+    <i data-feather="arrow-up" class="w-5 h-5 group-hover:-translate-y-1 transition-transform"></i>
+    <span class="sr-only">Back to top</span>
+  </button>
+
+  <!-- Global Footer -->
+  <footer id="main-footer" class="bg-gray-950 py-10 px-4 border-t border-gray-900/80 text-center text-gray-500 text-xs mt-auto z-30 relative block">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button onclick="setCategory('Home')" class="hover:text-red-500 transition-colors">Browse</button>
+        <span>•</span>
+        <button onclick="setCategory('Devotional &amp; Epics')" class="hover:text-red-500 transition-colors">Devotional Epics</button>
+        <span>•</span>
+        <button onclick="setCategory('TV Serials')" class="hover:text-red-500 transition-colors">TV Serials</button>
+        <span>•</span>
+        <button onclick="setCategory('Hindi Classics')" class="hover:text-red-500 transition-colors">हिंदी सिनेमा</button>
+        <span>•</span>
+        <button onclick="setCategory('World Cinema')" class="hover:text-red-500 transition-colors">World Cinema</button>
+        <span>•</span>
+        <button onclick="setCategory('My List')" class="hover:text-red-500 transition-colors">Favourites</button>
+      </div>
+
+      <p>
+        Streamed legally via public domain archives indexed from <a href="https://archive.org" target="_blank" rel="noopener noreferrer" class="text-red-500 hover:underline">Internet Archive</a>.
+      </p>
+      
+      <!-- Direct APK Download Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <a href="Retrostream-v1.0.0-smartphone.apk" download class="inline-flex items-center gap-1.5 bg-gray-900 hover:bg-emerald-950 border border-gray-800 hover:border-emerald-700 text-gray-300 hover:text-emerald-300 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all">
+          <i data-feather="smartphone" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>Smartphone APK</span>
+        </a>
+        <a href="Retrostream-v1.0.0-android-tv.apk" download class="inline-flex items-center gap-1.5 bg-gray-900 hover:bg-teal-950 border border-gray-800 hover:border-teal-700 text-gray-300 hover:text-teal-300 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all">
+          <i data-feather="tv" class="w-3.5 h-3.5 text-teal-400"></i>
+          <span>Android TV APK</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navigation / Category configuration
+    const categories = [
+      { name: 'Home', icon: 'home', collection: '' },
+      { name: 'Devotional & Epics', icon: 'sun', collection: 'classic_tv' },
+      { name: 'TV Serials', icon: 'tv', collection: 'classic_tv' },
+      { name: 'Hindi Classics', icon: 'compass', collection: 'feature_films' },
+      { name: 'World Cinema', icon: 'globe', collection: 'feature_films' },
+      { name: 'Movies', icon: 'film', collection: 'feature_films' },
+      { name: 'Animation', icon: 'smile', collection: 'animationandcartoons' },
+      { name: 'Mystery & Noir', icon: 'eye', collection: 'feature_films' },
+      { name: 'Westerns', icon: 'map', collection: 'feature_films' },
+      { name: 'Sci-Fi & Cult', icon: 'zap', collection: 'SciFi_Horror' },
+      { name: 'Silent Era', icon: 'video', collection: 'silent_films' },
+      { name: 'My List', icon: 'heart', collection: '_watchlist' }
+    ];
+
+    // Pre-seeded curated catalog ensures the site NEVER shows a blank screen
+    const CURATED_ARCHIVE_SEEDS = [
+      {
+        identifier: "Mahabharat1988",
+        title: "Mahabharat (1988 TV Series)",
+        description: "The complete 94-episode epic directed by B.R. Chopra, depicting the dynastic struggle and the battle of Kurukshetra. Experience the revered Indian television serial restored from archival preservation reels.",
+        year: "1988",
+        downloads: 852000,
+        collection: "classic_tv",
+        genre: "serial",
+        language: "Hindi",
+        isDevotional: true,
+        subject: "Mahabharat; B.R. Chopra; Indian Epic; TV Serial; Mythology; Devotional; Hindi"
+      },
+      {
+        identifier: "RajaHarishchandra1913",
+        title: "Raja Harishchandra (1913)",
+        description: "Dadasaheb Phalke's historic landmark film based on the noble king from Indian mythology who never compromised on truth. Regarded as India's first full-length feature film.",
+        year: "1913",
+        downloads: 620000,
+        collection: "silent_films",
+        genre: "devotional",
+        language: "Hindi",
+        isDevotional: true,
+        subject: "Raja Harishchandra; Dadasaheb Phalke; Indian Cinema; Mythology; Silent Film; Devotional"
+      },
+      {
+        identifier: "dli.ramayan.ep.01",
+        title: "Ramayan (1987) - Episode 1: Birth of Lord Ram",
+        description: "Ramanand Sagar's immortal devotional television masterpiece chronicling the Ramayana. Episode 1 depicts the divine birth and childhood of Lord Rama in Ayodhya.",
+        year: "1987",
+        downloads: 910000,
+        collection: "classic_tv",
+        genre: "devotional",
+        language: "Hindi",
+        isDevotional: true,
+        subject: "Ramayan; Ramanand Sagar; Lord Ram; Devotional; TV Serial; Hindi; Indian Epic"
+      },
+      {
+        identifier: "BattleshipPotemkin",
+        title: "Battleship Potemkin (1925)",
+        description: "Sergei Eisenstein's world cinema masterpiece famed for its revolutionary montage theory and the immortal Odessa Steps sequence during the 1905 Russian uprising.",
+        year: "1925",
+        downloads: 2420000,
+        collection: "silent_films",
+        genre: "world",
+        language: "Russian",
+        subject: "Battleship Potemkin; Sergei Eisenstein; Russian Cinema; Soviet Montage; Silent Classic"
+      },
+      {
+        identifier: "TheCabinetOfDr.Caligari1920FULLMOVIE",
+        title: "The Cabinet of Dr. Caligari (1920)",
+        description: "Robert Wiene's quintessential German Expressionist psychological horror film featuring twisted, distorted sets and the somnambulist Cesare.",
+        year: "1920",
+        downloads: 1850000,
+        collection: "silent_films",
+        genre: "world",
+        language: "German",
+        subject: "German Expressionism; Dr Caligari; Horror; Silent Classic; World Cinema"
+      },
+      {
+        identifier: "m.-1931",
+        title: "M (1931) - Fritz Lang",
+        description: "Fritz Lang's revolutionary early German sound thriller starring Peter Lorre as a child murderer hunted down by both the police and the criminal underworld of Berlin.",
+        year: "1931",
+        downloads: 1680000,
+        collection: "feature_films",
+        genre: "world",
+        language: "German",
+        subject: "Fritz Lang; Peter Lorre; German Cinema; Film Noir; Crime Thriller; World Classic"
+      },
+      {
+        identifier: "flash_gordon1",
+        title: "Flash Gordon Conquers the Universe (1940)",
+        description: "The classic serialized space opera adventure starring Buster Crabbe as Flash Gordon battling Ming the Merciless across the planet Mongo.",
+        year: "1940",
+        downloads: 890000,
+        collection: "classic_tv",
+        genre: "serial",
+        language: "English",
+        subject: "Flash Gordon; Buster Crabbe; Serial; Cliffhanger; Sci-Fi; Adventure"
+      },
+      {
+        identifier: "night_of_the_living_dead",
+        title: "Night of the Living Dead",
+        description: "George A. Romero's 1968 landmark horror film where radiation from a fallen satellite causes the recently deceased to rise as flesh-eating ghouls.",
+        year: "1968",
+        downloads: 3840000,
+        collection: "SciFi_Horror",
+        genre: "horror",
+        language: "English",
+        subject: "Horror; Sci-Fi; Cult Classic; Zombie; Romero"
+      },
+      {
+        identifier: "Charade_1963",
+        title: "Charade (1963)",
+        description: "Regina Lampert falls for the charming Peter Joshua in Paris, only to find three men pursuing a fortune her late husband stole. Starring Cary Grant and Audrey Hepburn.",
+        year: "1963",
+        downloads: 1980000,
+        collection: "feature_films",
+        genre: "mystery",
+        language: "English",
+        subject: "Mystery; Romance; Cary Grant; Audrey Hepburn; French Setting; Thriller"
+      },
+      {
+        identifier: "Metropolis1927",
+        title: "Metropolis (1927)",
+        description: "Fritz Lang's pioneering German expressionist science-fiction masterpiece depicting a dystopian future where workers and city planners clash.",
+        year: "1927",
+        downloads: 1420000,
+        collection: "silent_films",
+        genre: "world",
+        language: "German",
+        subject: "Sci-Fi; German Expressionism; Fritz Lang; Silent Cinema; World Cinema"
+      },
+      {
+        identifier: "Plan_9_from_Outer_Space_1959",
+        title: "Plan 9 from Outer Space",
+        description: "Ed Wood's legendary vintage cult sci-fi picture where extraterrestrials implement a plot to resurrect earth's dead to halt human nuclear development.",
+        year: "1959",
+        downloads: 1120000,
+        collection: "SciFi_Horror",
+        genre: "scifi",
+        language: "English",
+        subject: "Sci-Fi; Ed Wood; Bela Lugosi; B-Movie; Cult Classic"
+      },
+      {
+        identifier: "superman_1941",
+        title: "Superman: The Mad Scientist (1941)",
+        description: "The Academy Award-nominated debut animated short from Fleischer Studios introducing the Man of Steel in dazzling Technicolor animation.",
+        year: "1941",
+        downloads: 980000,
+        collection: "animationandcartoons",
+        genre: "animation",
+        language: "English",
+        subject: "Animation; Superman; Fleischer Studios; Golden Age"
+      },
+      {
+        identifier: "sherlock_holmes_terror_by_night",
+        title: "Terror by Night - Sherlock Holmes",
+        description: "Sherlock Holmes and Dr. Watson are hired to guard the Star of Rhodesia diamond aboard a train to Scotland, starring Basil Rathbone and Nigel Bruce.",
+        year: "1946",
+        downloads: 870000,
+        collection: "feature_films",
+        genre: "serial",
+        language: "English",
+        subject: "Sherlock Holmes; Basil Rathbone; Mystery; Detective; Crime; Episodic Serial"
+      },
+      {
+        identifier: "A_Trip_to_the_Moon_1902",
+        title: "A Trip to the Moon (Le Voyage dans la Lune)",
+        description: "Georges Méliès' historic 1902 French adventure film following astronomy explorers who travel to the Moon in a cannon-propelled capsule.",
+        year: "1902",
+        downloads: 1650000,
+        collection: "silent_films",
+        genre: "world",
+        language: "French",
+        subject: "Silent Cinema; Georges Melies; Science Fiction; French Classic; World Cinema"
+      },
+      {
+        identifier: "popeye_meets_sinbad_the_sailor",
+        title: "Popeye the Sailor Meets Sindbad the Sailor",
+        description: "Classic 1936 Fleischer Color Special short film featuring Popeye, Olive Oyl, and Bluto as Sindbad on an island of roaring monsters.",
+        year: "1936",
+        downloads: 790000,
+        collection: "animationandcartoons",
+        genre: "animation",
+        language: "English",
+        subject: "Popeye; Cartoon; Animation; Fleischer; Color Classic"
+      },
+      {
+        identifier: "The_General_Buster_Keaton_1926",
+        title: "The General (1926)",
+        description: "Buster Keaton's comedy epic set during the American Civil War, famed for its breathtaking train chases, stunt craft, and deadpan timing.",
+        year: "1926",
+        downloads: 910000,
+        collection: "silent_films",
+        genre: "comedy",
+        language: "Silent",
+        subject: "Buster Keaton; Comedy; Silent Era; Locomotive; Adventure"
+      },
+      {
+        identifier: "his_girl_friday",
+        title: "His Girl Friday (1940)",
+        description: "Howard Hawks' fast-talking screwball comedy starring Cary Grant and Rosalind Russell covering a breaking headline execution.",
+        year: "1940",
+        downloads: 1450000,
+        collection: "feature_films",
+        genre: "comedy",
+        language: "English",
+        subject: "Comedy; Cary Grant; Howard Hawks; Screwball; Journalism"
+      },
+      {
+        identifier: "carnival_of_souls",
+        title: "Carnival of Souls (1962)",
+        description: "A sole survivor of a tragic river car plunge moves to Utah to play church organ, only to be haunted by a phantom man and drawn to an abandoned pavilion.",
+        year: "1962",
+        downloads: 1340000,
+        collection: "SciFi_Horror",
+        genre: "horror",
+        language: "English",
+        subject: "Psychological Horror; Indie Classic; Cult; Herk Harvey"
+      },
+      {
+        identifier: "nosferatu_1922",
+        title: "Nosferatu: A Symphony of Horror (1922)",
+        description: "F.W. Murnau's eerie unauthorized adaptation of Bram Stoker's Dracula, starring Max Schreck as the haunting Count Orlok.",
+        year: "1922",
+        downloads: 2100000,
+        collection: "silent_films",
+        genre: "world",
+        language: "German",
+        subject: "Murnau; Vampire; German Expressionism; Horror; Dracula; World Cinema"
+      },
+      {
+        identifier: "the_phantom_of_the_opera_1925",
+        title: "The Phantom of the Opera (1925)",
+        description: "Lon Chaney portrays the disfigured Phantom haunting the Paris Opera House in Universal's classic silent horror adaptation.",
+        year: "1925",
+        downloads: 820000,
+        collection: "silent_films",
+        genre: "horror",
+        language: "Silent",
+        subject: "Lon Chaney; Silent Horror; Opera; Universal Classics"
+      },
+      {
+        identifier: "betty_boop_snow_white_1933",
+        title: "Betty Boop in Snow-White (1933)",
+        description: "Fleischer Studios masterpiece featuring Cab Calloway performing St. James Infirmary Blues in surreal vintage rotoscope animation.",
+        year: "1933",
+        downloads: 940000,
+        collection: "animationandcartoons",
+        genre: "animation",
+        language: "English",
+        subject: "Betty Boop; Cab Calloway; Jazz; Animation; Fleischer"
+      },
+      {
+        identifier: "the_little_shop_of_horrors_1960",
+        title: "The Little Shop of Horrors (1960)",
+        description: "Roger Corman's cult black comedy regarding a meek florist assistant who raises a blood-drinking carnivorous plant.",
+        year: "1960",
+        downloads: 1220000,
+        collection: "SciFi_Horror",
+        genre: "scifi",
+        language: "English",
+        subject: "Comedy Horror; Roger Corman; Jack Nicholson; Cult Cinema"
+      },
+      {
+        identifier: "Angel_and_the_Badman_1947",
+        title: "Angel and the Badman (1947)",
+        description: "John Wayne stars as an injured gunslinger nursed back to health by a Quaker family, forcing him to choose between the path of peace and his outlaw past.",
+        year: "1947",
+        downloads: 1150000,
+        collection: "feature_films",
+        genre: "western",
+        language: "English",
+        subject: "Western; John Wayne; Gunslinger; Romance; Frontier"
+      },
+      {
+        identifier: "house_on_haunted_hill_1959",
+        title: "House on Haunted Hill (1959)",
+        description: "William Castle's eerie thriller starring Vincent Price as eccentric millionaire Frederick Loren, who offers $10,000 to five guests if they survive a night in a haunted house.",
+        year: "1959",
+        downloads: 1720000,
+        collection: "SciFi_Horror",
+        genre: "horror",
+        language: "English",
+        subject: "Vincent Price; William Castle; Haunted House; Horror; Thriller"
+      },
+      {
+        identifier: "The_Gold_Rush_1925",
+        title: "The Gold Rush (1925)",
+        description: "Charlie Chaplin's iconic comedy following the Little Tramp seeking fortune in the Klondike gold fields, featuring the legendary roll dance and boot feast.",
+        year: "1925",
+        downloads: 1390000,
+        collection: "silent_films",
+        genre: "comedy",
+        language: "Silent",
+        subject: "Charlie Chaplin; Silent Comedy; Little Tramp; Klondike; Gold Rush"
+      },
+      {
+        identifier: "gullivers_travels_1939",
+        title: "Gulliver's Travels (1939)",
+        description: "Fleischer Studios' magnificent full-length Technicolor animated feature adaptation of Jonathan Swift's immortal classic tale of Lilliput.",
+        year: "1939",
+        downloads: 1280000,
+        collection: "animationandcartoons",
+        genre: "animation",
+        language: "English",
+        subject: "Gullivers Travels; Fleischer Studios; Technicolor; Classic Animation"
+      },
+      {
+        identifier: "santa_fe_trail_1940",
+        title: "Santa Fe Trail (1940)",
+        description: "Errol Flynn and Ronald Reagan star as West Point graduates assigned to Fort Leavenworth, facing the conflict leading into the American frontier.",
+        year: "1940",
+        downloads: 930000,
+        collection: "feature_films",
+        genre: "western",
+        language: "English",
+        subject: "Western; Errol Flynn; Ronald Reagan; Frontier; Adventure"
+      },
+      {
+        identifier: "d_o_a_1950",
+        title: "D.O.A. (1950)",
+        description: "Rudolph Maté's relentless film noir masterpiece following an accountant who has been poisoned with a lethal toxin and has only 24 hours to find his murderer.",
+        year: "1950",
+        downloads: 1610000,
+        collection: "feature_films",
+        genre: "mystery",
+        language: "English",
+        subject: "Film Noir; Mystery; Thriller; Detective; Classic Cinema"
+      }
+    ];
+
+    let currentCategory = 'Home';
+    let currentSearch = '';
+    let globalItems = [...CURATED_ARCHIVE_SEEDS];
+    let isKidsMode = true;
+    let watchlist = [];
+    let continueWatchingList = [];
+    let searchFilterMode = 'all'; // 'all', 'title', 'topic'
+
+    // Episode & Player State
+    let activeIdentifier = null;
+    let activeEpisodesList = [];
+    let currentEpisodeIndex = 0;
+    let playerMode = 'direct';
+
+    // Caching
+    const memoryCache = new Map();
+    const metadataCache = new Map();
+    let currentController = null;
+    let debounceTimer = null;
+
+    // DOM Elements
+    let desktopCatContainer, mobileCatContainer, billboardHero, ottRailsFeed;
+    let filterBar, gridViewSection, mediaGrid, gridTitle;
+    let mainSearchInput, detailsSearchInput, mainSuggestions, detailsSuggestions;
+    let mainClearBtn, detailsClearBtn, homeView, detailsView, mainFooter;
+    let detailsHeaderTitle, detailsPlayerContainer, detailsMetaContainer;
+    let episodeToolbar, episodeSelectDropdown, prevEpBtn, nextEpBtn, episodeCountBadge, hotstarCardsContainer;
+
+    const SVG_FALLBACK = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600" fill="%230f172a"><rect width="400" height="600" fill="%230f172a"/><rect x="12" y="12" width="376" height="576" fill="none" stroke="%231e293b" stroke-width="4" rx="12"/><polygon points="160,240 260,300 160,360" fill="%23dc2626" opacity="0.6"/><text x="50%" y="68%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="24" fill="%2394a3b8">RETROSTREAM</text></svg>`;
+
+    window.handleImageError = function(img) {
+      if (img.src !== SVG_FALLBACK) {
+        img.onerror = null;
+        img.src = SVG_FALLBACK;
+      }
+    };
+
+    function cleanText(text) {
+      if (!text) return '';
+      const str = Array.isArray(text) ? text[0] : String(text);
+      return str.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function toSafeStr(val) {
+      if (!val) return '';
+      if (Array.isArray(val)) return val.map(String).join(' ').toLowerCase();
+      return String(val).toLowerCase();
+    }
+
+    function extractSignificantKeywords(title) {
+      if (!title) return ['classic'];
+      const stopWords = new Set(['the', 'a', 'an', 'and', 'or', 'of', 'in', 'on', 'at', 'to', 'for', 'with', 'from', 'by', 'is', 'it', 'part', 'ep', 'episode', 'series', 'season', 'vol', 'volume', 'full', 'movie', 'complete', 'restored', 'version', 'edition']);
+      const rawTokens = cleanText(title)
+        .replace(/[^\w\s]/g, ' ')
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(w => w.length > 2 && !stopWords.has(w) && !/^\d+$/.test(w));
+      return rawTokens.length > 0 ? rawTokens.slice(0, 4) : [cleanText(title).split(/\s+/)[0] || 'classic'];
+    }
+
+    function calculateSearchRelevance(item, query) {
+      if (!query) return 0;
+      const qLower = query.toLowerCase().trim();
+      const tokens = qLower.split(/\s+/).filter(Boolean);
+      const titleLower = toSafeStr(item.title);
+      const subjectLower = toSafeStr(item.subject);
+      const descLower = toSafeStr(item.description);
+      const genreLower = toSafeStr(item.genre);
+      const langLower = toSafeStr(item.language);
+
+      let score = 0;
+
+      // Exact title match
+      if (titleLower === qLower) score += 200;
+      // Title starts with search query
+      else if (titleLower.startsWith(qLower)) score += 140;
+      // Title contains full query string
+      else if (titleLower.includes(qLower)) score += 100;
+
+      // Token matching in title
+      let tokensInTitle = 0;
+      tokens.forEach(t => {
+        if (titleLower.includes(t)) {
+          score += 35;
+          tokensInTitle++;
+        }
+      });
+      if (tokensInTitle === tokens.length && tokens.length > 1) score += 60;
+
+      // Token matching in subjects, genres, language
+      tokens.forEach(t => {
+        if (subjectLower.includes(t)) score += 25;
+        if (genreLower.includes(t)) score += 30;
+        if (langLower.includes(t)) score += 20;
+        if (descLower.includes(t)) score += 8;
+      });
+
+      return score;
+    }
+
+    function getSearchMatchReason(item, query) {
+      if (!query) return null;
+      const qLower = query.toLowerCase().trim();
+      const tokens = qLower.split(/\s+/).filter(Boolean);
+      const titleLower = toSafeStr(item.title);
+      const subjectLower = toSafeStr(item.subject);
+      const genreLower = toSafeStr(item.genre);
+
+      if (titleLower === qLower) {
+        return { label: 'Exact Title', type: 'exact' };
+      }
+      if (titleLower.includes(qLower) || tokens.every(t => titleLower.includes(t))) {
+        return { label: 'Title Match', type: 'title' };
+      }
+      if (tokens.some(t => titleLower.includes(t))) {
+        return { label: 'Partial Title', type: 'title' };
+      }
+      if (tokens.some(t => genreLower.includes(t) || subjectLower.includes(t))) {
+        return { label: 'Topic / Cast', type: 'topic' };
+      }
+      return { label: 'Archive Record', type: 'other' };
+    }
+
+    function escapeAttribute(str) {
+      if (!str) return '';
+      return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // Watchlist & Continue Watching persistence
+    function loadWatchlistAndContinueWatching() {
+      try {
+        const stored = localStorage.getItem('retrostream_watchlist');
+        watchlist = stored ? JSON.parse(stored) : [];
+      } catch (e) {
+        watchlist = [];
+      }
+      try {
+        const storedCW = localStorage.getItem('retrostream_continue_watching') || localStorage.getItem('retrostream_history');
+        continueWatchingList = storedCW ? JSON.parse(storedCW) : [];
+      } catch (e) {
+        continueWatchingList = [];
+      }
+    }
+
+    function saveToContinueWatching(item, episodeTitle = null) {
+      if (!item || !item.identifier) return;
+      const cleanT = cleanText(item.title);
+      const cwItem = {
+        identifier: item.identifier,
+        title: cleanT,
+        description: item.description,
+        year: item.year,
+        downloads: item.downloads,
+        lastEpisode: episodeTitle ? cleanText(episodeTitle) : 'Full Feature',
+        watchedAt: Date.now()
+      };
+      continueWatchingList = continueWatchingList.filter(h => h.identifier !== item.identifier);
+      continueWatchingList.unshift(cwItem);
+      if (continueWatchingList.length > 30) continueWatchingList.pop();
+      try {
+        localStorage.setItem('retrostream_continue_watching', JSON.stringify(continueWatchingList));
+      } catch (e) {}
+
+      if (currentCategory === 'Home' && !currentSearch && globalItems.length > 0) {
+        renderOttRails(globalItems);
+      }
+    }
+
+    window.removeFromContinueWatching = function(identifier, event) {
+      if (event) event.stopPropagation();
+      continueWatchingList = continueWatchingList.filter(h => h.identifier !== identifier);
+      try {
+        localStorage.setItem('retrostream_continue_watching', JSON.stringify(continueWatchingList));
+      } catch (e) {}
+
+      if (currentCategory === 'Home' && !currentSearch && globalItems.length > 0) {
+        renderOttRails(globalItems);
+      }
+    };
+
+    window.toggleWatchlist = function(identifier, event) {
+      if (event) event.stopPropagation();
+      const idx = watchlist.findIndex(w => w.identifier === identifier);
+      if (idx >= 0) {
+        watchlist.splice(idx, 1);
+      } else {
+        const item = globalItems.find(i => i.identifier === identifier) || 
+                     continueWatchingList.find(h => h.identifier === identifier) ||
+                     CURATED_ARCHIVE_SEEDS.find(s => s.identifier === identifier);
+        if (item) watchlist.unshift(item);
+      }
+      try {
+        localStorage.setItem('retrostream_watchlist', JSON.stringify(watchlist));
+      } catch (e) {}
+      
+      if (currentCategory === 'My List') {
+        globalItems = [...watchlist];
+        applyFiltersAndSort();
+      } else if (currentCategory === 'Home' && !currentSearch && globalItems.length > 0) {
+        renderOttRails(globalItems);
+      }
+      renderNavigation();
+    };
+
+    window.toggleApkDropdown = function(event) {
+      event.stopPropagation();
+      const menu = document.getElementById('apk-dropdown-menu');
+      if (menu) menu.classList.toggle('hidden');
+    };
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('apk-dropdown-wrapper');
+      const menu = document.getElementById('apk-dropdown-menu');
+      if (wrapper && menu && !wrapper.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    function toggleKidsMode() {
+      isKidsMode = !isKidsMode;
+      const statusSpan = document.getElementById('kids-mode-status');
+      const btn = document.getElementById('kids-mode-btn');
+
+      if (isKidsMode) {
+        if (statusSpan) statusSpan.textContent = 'Safe: ON';
+        btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border border-emerald-800/80 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/50 transition-all shadow-sm whitespace-nowrap';
+      } else {
+        if (statusSpan) statusSpan.textContent = 'Safe: OFF';
+        btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border border-gray-800 bg-gray-900 text-gray-400 hover:border-gray-700 transition-all shadow-sm whitespace-nowrap';
+      }
+      fetchArchiveData(currentCategory, currentSearch);
+    }
+
+    function renderNavigation() {
+      if (!desktopCatContainer) desktopCatContainer = document.getElementById('desktop-categories');
+      if (!mobileCatContainer) mobileCatContainer = document.getElementById('mobile-categories');
+
+      if (desktopCatContainer) {
+        desktopCatContainer.innerHTML = categories.map(c => `
+          <button 
+            type="button"
+            onclick="setCategory('${escapeAttribute(c.name)}')" 
+            class="transition-colors hover:text-white whitespace-nowrap flex items-center gap-1.5 py-1 ${currentCategory === c.name ? 'text-red-500 font-bold border-b-2 border-red-600' : 'text-gray-400'}"
+          >
+            <i data-feather="${c.icon}" class="w-3.5 h-3.5"></i>
+            <span>${cleanText(c.name)}</span>
+            ${c.name === 'My List' && watchlist.length > 0 ? `<span class="bg-red-600 text-white text-[9px] px-1.5 py-0.5 rounded-full font-bold ml-0.5">${watchlist.length}</span>` : ''}
+          </button>
+        `).join('');
+      }
+
+      if (mobileCatContainer) {
+        mobileCatContainer.innerHTML = categories.map(c => `
+          <button 
+            type="button"
+            onclick="setCategory('${escapeAttribute(c.name)}')" 
+            class="whitespace-nowrap text-xs font-bold px-3 py-1.5 rounded-full border flex items-center gap-1.5 transition-all ${currentCategory === c.name ? 'bg-red-600 border-red-600 text-white' : 'bg-gray-900 border-gray-800 text-gray-400 hover:text-white'}"
+          >
+            <i data-feather="${c.icon}" class="w-3 h-3"></i>
+            <span>${cleanText(c.name)}</span>
+            ${c.name === 'My List' && watchlist.length > 0 ? `<span class="bg-white text-red-600 text-[9px] px-1.5 py-0.5 rounded-full font-bold">${watchlist.length}</span>` : ''}
+          </button>
+        `).join('');
+      }
+      feather.replace();
+    }
+
+    window.setCategory = function(catName) {
+      currentCategory = catName;
+      currentSearch = '';
+      if (mainSearchInput) mainSearchInput.value = '';
+      if (detailsSearchInput) detailsSearchInput.value = '';
+      if (mainClearBtn) mainClearBtn.classList.add('hidden');
+      renderNavigation();
+      fetchArchiveData(currentCategory, '');
+    };
+
+    function closeDetailsView(shouldPopHistory = true) {
+      if (detailsPlayerContainer) detailsPlayerContainer.innerHTML = '';
+      if (detailsView) detailsView.classList.add('hidden');
+      if (homeView) homeView.classList.remove('hidden');
+      if (mainFooter) mainFooter.classList.remove('hidden');
+      document.body.style.overflow = '';
+      activeEpisodesList = [];
+      currentEpisodeIndex = 0;
+      activeIdentifier = null;
+
+      // Clean up browser history if closing via UI button instead of device back
+      if (shouldPopHistory && window.location.hash.startsWith('#watch')) {
+        if (window.history.state && window.history.state.view === 'details') {
+          window.history.back();
+        } else {
+          history.replaceState({ view: 'home' }, '', window.location.pathname + window.location.search);
+        }
+      }
+    }
+
+    function renderSkeletons(catName, search) {
+      if (catName === 'Home' && !search) {
+        if (ottRailsFeed && ottRailsFeed.children.length === 0) {
+          ottRailsFeed.innerHTML = `
+            <div class="space-y-8 animate-pulse">
+              <div class="h-6 w-48 bg-gray-900 rounded-lg"></div>
+              <div class="flex gap-4 overflow-hidden">
+                ${Array(6).fill(0).map(() => '<div class="w-44 h-64 bg-gray-900 rounded-2xl shrink-0"></div>').join('')}
+              </div>
+            </div>
+          `;
+        }
+      } else {
+        if (mediaGrid) {
+          mediaGrid.innerHTML = Array(12).fill(0).map(() => `
+            <div class="aspect-[2/3] w-full rounded-2xl bg-gray-900 animate-pulse"></div>
+          `).join('');
+        }
+      }
+    }
+
+    // --- AUTO-SUGGESTIONS SEARCH ENGINE ---
+    function setupSearchListeners() {
+      mainSearchInput = document.getElementById('search-input');
+      detailsSearchInput = document.getElementById('details-search-input');
+      mainSuggestions = document.getElementById('search-suggestions');
+      detailsSuggestions = document.getElementById('details-search-suggestions');
+      mainClearBtn = document.getElementById('clear-search-btn');
+      detailsClearBtn = document.getElementById('details-clear-search-btn');
+
+      if (mainSearchInput) {
+        mainSearchInput.addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          if (mainClearBtn) mainClearBtn.classList.toggle('hidden', !val);
+          triggerAutoSuggestions(val, mainSuggestions);
+        });
+        mainSearchInput.addEventListener('focus', () => {
+          if (mainSearchInput.value.trim().length >= 2) mainSuggestions.classList.remove('hidden');
+        });
+      }
+
+      if (detailsSearchInput) {
+        detailsSearchInput.addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          if (detailsClearBtn) detailsClearBtn.classList.toggle('hidden', !val);
+          triggerAutoSuggestions(val, detailsSuggestions);
+        });
+        detailsSearchInput.addEventListener('focus', () => {
+          if (detailsSearchInput.value.trim().length >= 2) detailsSuggestions.classList.remove('hidden');
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#search-form') && mainSuggestions) mainSuggestions.classList.add('hidden');
+        if (!e.target.closest('#details-search-form') && detailsSuggestions) detailsSuggestions.classList.add('hidden');
+      });
+    }
+
+    function triggerAutoSuggestions(query, dropdownEl) {
+      clearTimeout(debounceTimer);
+      if (!dropdownEl) return;
+
+      if (!query || query.length < 2) {
+        dropdownEl.classList.add('hidden');
+        dropdownEl.innerHTML = '';
+        return;
+      }
+
+      dropdownEl.innerHTML = `
+        <div class="p-3 text-xs text-gray-400 flex items-center justify-center gap-2">
+          <i data-feather="loader" class="w-3.5 h-3.5 animate-spin text-red-500"></i> Indexing Archives...
+        </div>
+      `;
+      dropdownEl.classList.remove('hidden');
+      feather.replace();
+
+      debounceTimer = setTimeout(async () => {
+        try {
+          const cleanQ = query.replace(/[^\w\s]/gi, '').trim();
+          const tokens = cleanQ.split(/\s+/).filter(Boolean);
+          const prefixQuery = tokens.map(t => `title:(${t}*)`).join(' AND ');
+          const url = `https://archive.org/advancedsearch.php?q=mediatype:movies AND (${prefixQuery} OR title:("${cleanQ}") OR subject:("${cleanQ}"))&fl[]=identifier&fl[]=title&fl[]=year&fl[]=downloads&fl[]=subject&sort[]=downloads+desc&rows=10&output=json`;
+          
+          const res = await fetch(url);
+          const data = await res.json();
+          const docs = data.response?.docs || [];
+
+          // Also check curated seeds for immediate title matches
+          const seedMatches = CURATED_ARCHIVE_SEEDS.filter(s => calculateSearchRelevance(s, cleanQ) > 15);
+
+          const combinedDocs = [...seedMatches];
+          docs.forEach(d => {
+            if (!combinedDocs.some(x => x.identifier === d.identifier)) {
+              combinedDocs.push(d);
+            }
+          });
+
+          // Sort suggestions by relevance score
+          combinedDocs.sort((a, b) => calculateSearchRelevance(b, cleanQ) - calculateSearchRelevance(a, cleanQ));
+
+          if (combinedDocs.length === 0) {
+            dropdownEl.innerHTML = `<div class="p-3 text-xs text-gray-500 text-center font-medium">No matching titles found for "${cleanText(query)}"</div>`;
+            return;
+          }
+
+          dropdownEl.innerHTML = combinedDocs.slice(0, 8).map(doc => {
+            const cleanT = cleanText(doc.title);
+            const matchInfo = getSearchMatchReason(doc, cleanQ);
+            const badgeClass = matchInfo?.type === 'exact' 
+              ? 'bg-red-600 text-white' 
+              : matchInfo?.type === 'title' 
+                ? 'bg-red-950/80 text-red-300 border border-red-800/60' 
+                : 'bg-gray-800 text-gray-300';
+
+            return `
+            <div 
+              onclick="selectSuggestion('${escapeAttribute(doc.identifier)}')" 
+              class="p-2.5 hover:bg-gray-800/90 cursor-pointer border-b border-gray-800/60 last:border-0 transition-colors flex items-center justify-between gap-2"
+            >
+              <div class="flex items-center gap-2 truncate">
+                <i data-feather="play-circle" class="w-3.5 h-3.5 text-red-500 shrink-0"></i>
+                <div class="flex flex-col truncate">
+                  <span class="text-xs font-semibold text-gray-200 truncate">${cleanT}</span>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span class="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded ${badgeClass}">
+                      ${matchInfo ? matchInfo.label : 'Match'}
+                    </span>
+                    <span class="text-[10px] text-gray-500 font-bold">${doc.year || 'Classic'}</span>
+                  </div>
+                </div>
+              </div>
+              <i data-feather="chevron-right" class="w-3 h-3 text-gray-600 shrink-0"></i>
+            </div>
+            `;
+          }).join('');
+          feather.replace();
+
+        } catch (e) {
+          dropdownEl.innerHTML = `<div class="p-3 text-xs text-red-400 text-center">Unable to load suggestions</div>`;
+        }
+      }, 220);
+    }
+
+    window.selectSuggestion = function(identifier) {
+      if (mainSuggestions) mainSuggestions.classList.add('hidden');
+      if (detailsSuggestions) detailsSuggestions.classList.add('hidden');
+      openDetails(identifier);
+    };
+
+    window.quickSearch = function(query) {
+      if (mainSearchInput) mainSearchInput.value = query;
+      currentSearch = query;
+      searchFilterMode = 'all';
+      if (mainClearBtn) mainClearBtn.classList.remove('hidden');
+      fetchArchiveData(currentCategory, query);
+    };
+
+    function handleSearchSubmit(event, source) {
+      event.preventDefault();
+      const input = source === 'details' ? detailsSearchInput : mainSearchInput;
+      if (!input) return;
+
+      const q = input.value.trim();
+      currentSearch = q;
+      searchFilterMode = 'all';
+
+      if (source === 'details') closeDetailsView();
+      if (mainSearchInput) mainSearchInput.value = q;
+
+      if (mainSuggestions) mainSuggestions.classList.add('hidden');
+      if (detailsSuggestions) detailsSuggestions.classList.add('hidden');
+
+      fetchArchiveData(currentCategory, currentSearch);
+    }
+
+    function clearSearch(source) {
+      if (source === 'main' || source === 'both') {
+        if (mainSearchInput) mainSearchInput.value = '';
+        if (mainClearBtn) mainClearBtn.classList.add('hidden');
+        if (mainSuggestions) mainSuggestions.classList.add('hidden');
+      }
+      if (source === 'details' || source === 'both') {
+        if (detailsSearchInput) detailsSearchInput.value = '';
+        if (detailsClearBtn) detailsClearBtn.classList.add('hidden');
+        if (detailsSuggestions) detailsSuggestions.classList.add('hidden');
+      }
+      if (currentSearch) {
+        currentSearch = '';
+        fetchArchiveData(currentCategory, '');
+      }
+    }
+
+    // --- ARCHIVE DATA RETRIEVAL (ROBUST QUERY ENGINE) ---
+    async function fetchArchiveData(catName, search) {
+      if (currentController) currentController.abort();
+
+      if (catName === 'My List' && !search) {
+        globalItems = [...watchlist];
+        renderCategoryFeed(catName, search);
+        return;
+      }
+
+      const cacheKey = `${catName}__${search}__${isKidsMode}`;
+      if (memoryCache.has(cacheKey)) {
+        globalItems = memoryCache.get(cacheKey);
+        renderCategoryFeed(catName, search);
+        return;
+      }
+
+      if (globalItems.length === 0 || search || catName !== 'Home') {
+        renderSkeletons(catName, search);
+      }
+
+      try {
+        currentController = new AbortController();
+        let query = `mediatype:movies`;
+
+        if (search) {
+          // Solr search query formatted WITHOUT illegal leading wildcards
+          const cleanQ = search.replace(/[^\w\s]/gi, '').trim();
+          const tokens = cleanQ.split(/\s+/).filter(Boolean);
+          const prefixClauses = tokens.map(t => `title:(${t}*)`).join(' AND ');
+          query += ` AND (${prefixClauses} OR title:("${cleanQ}") OR subject:("${cleanQ}") OR subject:(${tokens.join(' ')}) OR description:("${cleanQ}"))`;
+        } else {
+          const catConfig = categories.find(c => c.name === catName);
+          if (catConfig && catConfig.collection && !catConfig.collection.startsWith('_')) {
+            query += ` AND collection:${catConfig.collection}`;
+          } else {
+            query += ` AND (collection:feature_films OR collection:classic_tv OR collection:animationandcartoons OR collection:SciFi_Horror OR collection:silent_films)`;
+          }
+
+          if (catName === 'Devotional & Epics') {
+            query += ` AND (subject:(devotional OR mahabharat OR ramayan OR mythology OR epic OR puran OR god OR krishna OR vishnu) OR title:(mahabharat OR ramayan OR harishchandra OR krishna OR rama))`;
+          } else if (catName === 'Hindi Classics') {
+            query += ` AND (language:(hindi OR urdu OR san) OR subject:(hindi OR bollywood OR india) OR title:(hindi OR mahabharat OR ramayan))`;
+          } else if (catName === 'World Cinema') {
+            query += ` AND (collection:silent_films OR language:(german OR french OR russian OR italian OR japanese OR spanish) OR subject:(expressionism OR montage OR french OR german OR foreign))`;
+          } else if (catName === 'Mystery & Noir') {
+            query += ` AND (subject:(mystery OR detective OR noir OR crime OR thriller) OR title:(mystery OR holmes OR detective))`;
+          } else if (catName === 'Westerns') {
+            query += ` AND (subject:(western OR gunslinger OR frontier OR cowboy) OR title:(trail OR western OR outlaw))`;
+          }
+        }
+
+        const fields = ['identifier', 'title', 'description', 'year', 'downloads', 'subject', 'collection', 'language']
+          .map(f => `fl[]=${encodeURIComponent(f)}`)
+          .join('&');
+
+        const sortField = search ? `sort[]=downloads+desc` : `sort[]=downloads+desc`;
+        const url = `https://archive.org/advancedsearch.php?q=${encodeURIComponent(query)}&${fields}&${sortField}&rows=80&page=1&output=json`;
+
+        const response = await fetch(url, { signal: currentController.signal });
+        const data = await response.json();
+        
+        let fetchedDocs = data.response?.docs || [];
+
+        // Safe client-side kids filtering
+        if (isKidsMode) {
+          const matureWords = ['adult', 'horror', 'slasher', 'gore', 'murder', 'exploitation'];
+          fetchedDocs = fetchedDocs.filter(doc => {
+            const t = toSafeStr(doc.title);
+            return !matureWords.some(w => t.includes(w));
+          });
+        }
+
+        // Only merge curated seeds that actually score relevance for this search query
+        const idSet = new Set(fetchedDocs.map(d => d.identifier));
+        const matchedSeeds = CURATED_ARCHIVE_SEEDS.filter(seed => {
+          if (!search) return true;
+          return calculateSearchRelevance(seed, search) > 15;
+        });
+
+        matchedSeeds.forEach(seed => {
+          if (!idSet.has(seed.identifier)) {
+            fetchedDocs.unshift(seed);
+          }
+        });
+
+        globalItems = fetchedDocs.length > 0 ? fetchedDocs : (search ? [] : [...CURATED_ARCHIVE_SEEDS]);
+        memoryCache.set(cacheKey, globalItems);
+        renderCategoryFeed(catName, search);
+
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+
+        if (globalItems.length === 0) {
+          globalItems = search 
+            ? CURATED_ARCHIVE_SEEDS.filter(seed => calculateSearchRelevance(seed, search) > 15)
+            : [...CURATED_ARCHIVE_SEEDS];
+        }
+        renderCategoryFeed(catName, search);
+      }
+    }
+
+    window.setSearchFilterMode = function(mode) {
+      searchFilterMode = mode;
+      applyFiltersAndSort();
+    };
+
+    function renderCategoryFeed(catName, search) {
+      const quickPills = document.getElementById('search-quick-pills');
+
+      if (catName === 'Home' && !search) {
+        billboardHero.classList.remove('hidden');
+        filterBar.classList.add('hidden');
+        gridViewSection.classList.add('hidden');
+        ottRailsFeed.classList.remove('hidden');
+        if (quickPills) quickPills.classList.add('hidden');
+
+        if (globalItems.length > 0) {
+          renderBillboardHero(globalItems[0]);
+          renderOttRails(globalItems);
+        }
+      } else {
+        billboardHero.classList.add('hidden');
+        ottRailsFeed.classList.add('hidden');
+        filterBar.classList.remove('hidden');
+        gridViewSection.classList.remove('hidden');
+
+        if (search) {
+          if (quickPills) quickPills.classList.remove('hidden');
+          gridTitle.innerHTML = `
+            <div class="flex flex-col gap-3 w-full">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span class="flex items-center gap-2">
+                  <span class="w-1.5 h-6 bg-red-600 rounded-full shadow-lg shadow-red-600/50"></span>
+                  <span>Results for: <span class="text-white">"${cleanText(search)}"</span></span>
+                </span>
+                <div class="flex items-center gap-1.5 bg-gray-950 p-1 rounded-xl border border-gray-800 text-[11px] font-bold">
+                  <button onclick="setSearchFilterMode('all')" class="px-2.5 py-1 rounded-lg ${searchFilterMode === 'all' ? 'bg-red-600 text-white shadow-md' : 'text-gray-400 hover:text-white'} transition-all">All Matches</button>
+                  <button onclick="setSearchFilterMode('title')" class="px-2.5 py-1 rounded-lg ${searchFilterMode === 'title' ? 'bg-red-600 text-white shadow-md' : 'text-gray-400 hover:text-white'} transition-all">Titles Only</button>
+                  <button onclick="setSearchFilterMode('topic')" class="px-2.5 py-1 rounded-lg ${searchFilterMode === 'topic' ? 'bg-red-600 text-white shadow-md' : 'text-gray-400 hover:text-white'} transition-all">Topics &amp; Cast</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          if (quickPills) quickPills.classList.add('hidden');
+          if (catName === 'My List') {
+            gridTitle.innerHTML = `<span class="w-1.5 h-6 bg-red-600 rounded-full shadow-lg shadow-red-600/50"></span> Favourites &amp; My List (${watchlist.length})`;
+          } else {
+            gridTitle.innerHTML = `<span class="w-1.5 h-6 bg-red-600 rounded-full shadow-lg shadow-red-600/50"></span> ${catName} Collection`;
+          }
+        }
+
+        applyFiltersAndSort();
+      }
+    }
+
+    // --- NETFLIX / HOTSTAR BILLBOARD HERO SPOTLIGHT ---
+    function renderBillboardHero(featured) {
+      const desc = featured.description ? cleanText(featured.description) : 'Experience this restored cinema classic streamed directly from public domain archives.';
+      const isFav = watchlist.some(w => w.identifier === featured.identifier);
+
+      billboardHero.innerHTML = `
+        <div class="relative h-[60vh] sm:h-[70vh] w-full overflow-hidden">
+          <div class="absolute inset-0">
+            <img 
+              src="https://archive.org/services/img/${featured.identifier}" 
+              onerror="handleImageError(this)" 
+              class="w-full h-full object-cover object-center opacity-40 scale-105 filter contrast-125" 
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-950/80 to-transparent"></div>
+          </div>
+
+          <!-- Hero Content -->
+          <div class="absolute bottom-0 left-0 w-full p-6 sm:p-12 lg:p-16 lg:w-3/4 z-10 flex flex-col justify-end h-full">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="bg-red-600 text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-md shadow-lg shadow-red-900/50">
+                ★ FEATURED SPOTLIGHT
+              </span>
+              <span class="text-xs font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-600/40 px-2 py-0.5 rounded">
+                99% Match
+              </span>
+              <span class="text-xs text-gray-300 font-bold bg-gray-900/80 px-2 py-0.5 rounded border border-gray-800">
+                ${featured.language || 'Multi-Audio'}
+              </span>
+              <span class="text-xs text-gray-300 font-bold bg-gray-900/80 px-2 py-0.5 rounded border border-gray-800">
+                ${featured.year || 'Classic'}
+              </span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-7xl font-black mb-3 leading-tight tracking-tight text-white font-cinzel drop-shadow-2xl">
+              ${cleanText(featured.title)}
+            </h1>
+
+            <p class="text-gray-300 text-xs sm:text-sm lg:text-base mb-6 line-clamp-3 max-w-2xl leading-relaxed drop-shadow">
+              ${desc}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="openDetails('${escapeAttribute(featured.identifier)}')" class="inline-flex items-center gap-2.5 bg-red-600 hover:bg-red-700 text-white px-7 py-3.5 rounded-full font-bold transition-all shadow-xl hover:scale-105 text-xs sm:text-sm uppercase tracking-wider">
+                <i data-feather="play" class="w-4 h-4 fill-white"></i> Play Now
+              </button>
+
+              <button onclick="toggleWatchlist('${escapeAttribute(featured.identifier)}', event)" class="inline-flex items-center gap-2 bg-gray-900/80 hover:bg-gray-800 border border-gray-700/80 text-gray-200 hover:text-white px-5 py-3.5 rounded-full font-bold transition-all shadow-lg text-xs sm:text-sm uppercase tracking-wider">
+                <i data-feather="${isFav ? 'check' : 'heart'}" class="w-4 h-4 ${isFav ? 'text-emerald-400 fill-emerald-400' : ''}"></i>
+                <span>${isFav ? 'In Favourites' : 'Add to Favourites'}</span>
+              </button>
+
+              <a href="Retrostream-v1.0.0-smartphone.apk" download class="inline-flex items-center gap-2 bg-emerald-950/80 hover:bg-emerald-800 border border-emerald-600/60 text-emerald-200 hover:text-white px-5 py-3.5 rounded-full font-bold transition-all text-xs sm:text-sm uppercase tracking-wider">
+                <i data-feather="smartphone" class="w-4 h-4 text-emerald-400"></i> Get APK
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+      feather.replace();
+    }
+
+    // --- HORIZONTAL OTT CAROUSEL RAILS (JIOHOTSTAR / NETFLIX STYLE) ---
+    function renderOttRails(items) {
+      let railsHtml = '';
+
+      // 1. Continue Watching Rail (Home Feed Only)
+      if (continueWatchingList.length > 0) {
+        railsHtml += buildCarouselRail('continue-watching-rail', 'Continue Watching', 'play-circle', continueWatchingList, false, true);
+      }
+
+      // 2. Favourites & My List Rail
+      if (watchlist.length > 0) {
+        railsHtml += buildCarouselRail('my-list-rail', 'Favourites &amp; My List', 'heart', watchlist, false);
+      }
+
+      // 3. TOP 10 IN RETRO CINEMA TODAY
+      const top10 = items.slice(0, 10);
+      railsHtml += buildCarouselRail('top-10-rail', 'Top 10 Retro Classics Today', 'trending-up', top10, true);
+
+      // 4. Devotional, Spiritual & Indian Epics (पौराणिक एवं भक्ति धारा)
+      const devotional = items.filter(i => {
+        const t = toSafeStr(i.title);
+        const s = toSafeStr(i.subject);
+        const g = toSafeStr(i.genre);
+        return i.isDevotional || g === 'devotional' || t.includes('mahabharat') || t.includes('ramayan') || t.includes('harishchandra') || s.includes('devotional') || s.includes('mythology') || s.includes('epic');
+      }).slice(0, 14);
+      if (devotional.length > 0) {
+        railsHtml += buildCarouselRail('devotional-rail', 'Devotional, Spiritual &amp; Mythological Epics', 'sun', devotional, false);
+      }
+
+      // 5. Binge-Worthy TV Serials & Chapter Cliffhangers
+      const tvSerials = items.filter(i => {
+        const t = toSafeStr(i.title);
+        const c = toSafeStr(i.collection);
+        const id = toSafeStr(i.identifier);
+        const g = toSafeStr(i.genre);
+        return g === 'serial' || c.includes('classic_tv') || t.includes('episode') || t.includes('part') || t.includes('mahabharat') || t.includes('flash gordon') || t.includes('serial') || id.includes('mahabharat');
+      }).slice(0, 14);
+      if (tvSerials.length > 0) {
+        railsHtml += buildCarouselRail('tv-serials-rail', 'Binge-Worthy TV Serials &amp; Epics', 'tv', tvSerials, false);
+      }
+
+      // 6. Golden Age of Hindi Cinema (हिंदी क्लासिक्स)
+      const hindiCinema = items.filter(i => {
+        const l = toSafeStr(i.language);
+        const t = toSafeStr(i.title);
+        const s = toSafeStr(i.subject);
+        return l.includes('hindi') || s.includes('hindi') || s.includes('indian cinema') || t.includes('mahabharat') || t.includes('ramayan') || t.includes('harishchandra');
+      }).slice(0, 14);
+      if (hindiCinema.length > 0) {
+        railsHtml += buildCarouselRail('hindi-cinema-rail', 'Golden Age of Hindi Cinema (हिंदी क्लासिक्स)', 'compass', hindiCinema, false);
+      }
+
+      // 7. World Cinema & International Masterpieces (French, German & Soviet)
+      const worldCinema = items.filter(i => {
+        const l = toSafeStr(i.language);
+        const g = toSafeStr(i.genre);
+        const t = toSafeStr(i.title);
+        const s = toSafeStr(i.subject);
+        return g === 'world' || l.includes('german') || l.includes('french') || l.includes('russian') || s.includes('german expressionism') || s.includes('soviet') || t.includes('potemkin') || t.includes('caligari') || t.includes('metropolis') || t.includes('m - fritz');
+      }).slice(0, 14);
+      if (worldCinema.length > 0) {
+        railsHtml += buildCarouselRail('world-cinema-rail', 'World Cinema &amp; International Masterpieces (French, German, Soviet)', 'globe', worldCinema, false);
+      }
+
+      // 8. Mystery, Crime & Film Noir Vault
+      const mystery = items.filter(i => {
+        const t = toSafeStr(i.title);
+        const s = toSafeStr(i.subject);
+        const g = toSafeStr(i.genre);
+        return g === 'mystery' || t.includes('sherlock') || t.includes('charade') || t.includes('d.o.a') || s.includes('mystery') || s.includes('detective') || s.includes('noir') || s.includes('thriller');
+      }).slice(0, 14);
+      if (mystery.length > 0) {
+        railsHtml += buildCarouselRail('mystery-rail', 'Mystery, Crime &amp; Film Noir Vault', 'eye', mystery, false);
+      }
+
+      // 9. Vintage Westerns & Frontier Tales
+      const westerns = items.filter(i => {
+        const t = toSafeStr(i.title);
+        const s = toSafeStr(i.subject);
+        const g = toSafeStr(i.genre);
+        return g === 'western' || t.includes('badman') || t.includes('santa fe') || s.includes('western') || s.includes('gunslinger') || s.includes('frontier');
+      }).slice(0, 14);
+      if (westerns.length > 0) {
+        railsHtml += buildCarouselRail('westerns-rail', 'Vintage Westerns &amp; Frontier Tales', 'map', westerns, false);
+      }
+
+      // 10. Comedy Legends & Slapstick Pioneers (Chaplin, Keaton, Hawks)
+      const comedy = items.filter(i => {
+        const t = toSafeStr(i.title);
+        const s = toSafeStr(i.subject);
+        const g = toSafeStr(i.genre);
+        return g === 'comedy' || t.includes('chaplin') || t.includes('keaton') || t.includes('friday') || s.includes('comedy') || s.includes('screwball');
+      }).slice(0, 14);
+      if (comedy.length > 0) {
+        railsHtml += buildCarouselRail('comedy-rail', 'Comedy Legends &amp; Slapstick Masters', 'smile', comedy, false);
+      }
+
+      // 11. Gothic Horror & Cult Creature Features
+      const horror = items.filter(i => {
+        const t = toSafeStr(i.title);
+        const s = toSafeStr(i.subject);
+        const g = toSafeStr(i.genre);
+        return g === 'horror' || t.includes('living dead') || t.includes('nosferatu') || t.includes('haunted') || t.includes('phantom') || t.includes('carnival') || s.includes('horror') || s.includes('vampire');
+      }).slice(0, 14);
+      if (horror.length > 0) {
+        railsHtml += buildCarouselRail('horror-rail', 'Gothic Horror &amp; Cult Creature Features', 'shield', horror, false);
+      }
+
+      // 12. Hollywood Golden Age Blockbusters (1930 - 1950)
+      const goldenAge = items.filter(i => {
+        const yr = parseInt(i.year);
+        return yr >= 1930 && yr <= 1950;
+      }).slice(0, 14);
+      if (goldenAge.length > 0) {
+        railsHtml += buildCarouselRail('golden-age-rail', 'Hollywood Golden Age Classics (1930 - 1950)', 'film', goldenAge, false);
+      }
+
+      // 13. Sci-Fi, Space & Retro-Futurism Vault
+      const scifi = items.filter(i => {
+        const t = toSafeStr(i.title);
+        const s = toSafeStr(i.subject);
+        const c = toSafeStr(i.collection);
+        const g = toSafeStr(i.genre);
+        return g === 'scifi' || t.includes('space') || t.includes('plan 9') || t.includes('little shop') || s.includes('sci-fi') || c.includes('scifi');
+      }).slice(0, 14);
+      if (scifi.length > 0) {
+        railsHtml += buildCarouselRail('scifi-rail', 'Sci-Fi, Space &amp; Retro-Futurism', 'zap', scifi, false);
+      }
+
+      // 14. Fleischer Studios & Animated Gems
+      const animation = items.filter(i => {
+        const c = toSafeStr(i.collection);
+        const t = toSafeStr(i.title);
+        const g = toSafeStr(i.genre);
+        return g === 'animation' || c.includes('animation') || t.includes('cartoon') || t.includes('popeye') || t.includes('superman') || t.includes('betty boop') || t.includes('gulliver');
+      }).slice(0, 14);
+      if (animation.length > 0) {
+        railsHtml += buildCarouselRail('animation-rail', 'Nostalgic Toons &amp; Fleischer Gems', 'heart', animation, false);
+      }
+
+      // 15. Silent Era Treasures & Pioneers (Pre-1930)
+      const silent = items.filter(i => {
+        const yr = parseInt(i.year);
+        const c = toSafeStr(i.collection);
+        const g = toSafeStr(i.genre);
+        return g === 'silent' || (yr && yr < 1930) || c.includes('silent');
+      }).slice(0, 14);
+      if (silent.length > 0) {
+        railsHtml += buildCarouselRail('silent-rail', 'Silent Era Treasures &amp; Pioneers (Pre-1930)', 'video', silent, false);
+      }
+
+      ottRailsFeed.innerHTML = railsHtml;
+      feather.replace();
+    }
+
+    function buildCarouselRail(railId, title, icon, railItems, isTop10 = false, isContinueWatching = false) {
+      if (!railItems || railItems.length === 0) return '';
+
+      const cardsHtml = railItems.map((item, idx) => {
+        const cleanT = cleanText(item.title);
+        const isFav = watchlist.some(w => w.identifier === item.identifier);
+
+        if (isTop10) {
+          return `
+            <div 
+              onclick="openDetails('${escapeAttribute(item.identifier)}')"
+              class="group relative flex items-center shrink-0 cursor-pointer select-none transition-transform duration-300 hover:scale-105 mr-4"
+              style="width: 240px;"
+            >
+              <span class="top10-rank-num text-[110px] sm:text-[140px] font-black -mr-5 sm:-mr-7 z-10 select-none">
+                ${idx + 1}
+              </span>
+
+              <div class="relative aspect-[2/3] w-36 sm:w-44 rounded-2xl overflow-hidden bg-gray-900 border border-gray-800 shadow-xl group-hover:border-red-600 transition-colors">
+                <img 
+                  src="https://archive.org/services/img/${item.identifier}" 
+                  onerror="handleImageError(this)" 
+                  loading="lazy" 
+                  alt="${cleanT}"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent to-transparent"></div>
+                <div class="absolute bottom-2 left-2 right-2">
+                  <span class="text-[9px] font-bold text-red-400 bg-red-950/80 px-1.5 py-0.5 rounded border border-red-900/60 uppercase">TOP 10</span>
+                  <h4 class="text-xs font-bold text-white truncate mt-1">${cleanT}</h4>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div 
+            onclick="openDetails('${escapeAttribute(item.identifier)}')"
+            class="group relative flex-col shrink-0 cursor-pointer select-none transition-all duration-300 hover:-translate-y-1.5 mr-3 sm:mr-4"
+            style="width: ${isContinueWatching ? '200px' : '170px'};"
+          >
+            <div class="relative aspect-[${isContinueWatching ? '16/10' : '2/3'}] w-full rounded-2xl overflow-hidden bg-gray-900 border border-gray-800 shadow-xl group-hover:border-red-600 transition-all">
+              <img 
+                src="https://archive.org/services/img/${item.identifier}" 
+                onerror="handleImageError(this)" 
+                loading="lazy" 
+                alt="${cleanT}"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/40 to-transparent"></div>
+              
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                <div class="bg-red-600 rounded-full p-3 shadow-lg transform scale-75 group-hover:scale-100 transition-transform">
+                  <i data-feather="play" class="w-4 h-4 text-white fill-white"></i>
+                </div>
+              </div>
+
+              ${isContinueWatching ? `
+                <button 
+                  onclick="removeFromContinueWatching('${escapeAttribute(item.identifier)}', event)" 
+                  title="Remove from Continue Watching"
+                  class="absolute top-2 left-2 p-1.5 rounded-full bg-gray-950/80 border border-gray-800 text-gray-400 hover:text-white hover:bg-red-900/80 transition-all z-20"
+                >
+                  <i data-feather="x" class="w-3 h-3"></i>
+                </button>
+                <div class="absolute top-2 right-2">
+                  <span class="text-[9px] font-black bg-red-600 text-white px-2 py-0.5 rounded shadow flex items-center gap-1 uppercase tracking-wider">
+                    <i data-feather="rotate-ccw" class="w-2.5 h-2.5"></i> RESUME
+                  </span>
+                </div>
+              ` : `
+                <button 
+                  onclick="toggleWatchlist('${escapeAttribute(item.identifier)}', event)" 
+                  title="Add to Favourites"
+                  class="absolute top-2 right-2 p-1.5 rounded-full bg-gray-950/80 border border-gray-800 text-gray-300 hover:text-white transition-colors"
+                >
+                  <i data-feather="heart" class="w-3.5 h-3.5 ${isFav ? 'text-red-500 fill-red-500' : ''}"></i>
+                </button>
+              `}
+
+              <div class="absolute bottom-2 left-2.5 right-2.5">
+                <h4 class="text-xs font-bold text-gray-100 truncate group-hover:text-white" title="${cleanT}">${cleanT}</h4>
+                <div class="flex items-center justify-between text-[10px] text-gray-400 mt-0.5">
+                  <span class="truncate max-w-[110px]">${isContinueWatching && item.lastEpisode ? cleanText(item.lastEpisode) : (item.language || item.year || 'Classic')}</span>
+                  <span class="text-emerald-400 font-bold shrink-0">HD</span>
+                </div>
+                ${isContinueWatching ? `
+                  <div class="w-full bg-gray-800/90 h-1 rounded-full overflow-hidden mt-1.5">
+                    <div class="bg-red-600 h-full w-2/3"></div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="relative group/rail">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg sm:text-xl font-black text-gray-100 flex items-center gap-2 font-cinzel">
+              <i data-feather="${icon}" class="w-4 h-4 text-red-500"></i>
+              ${title}
+            </h3>
+            <div class="flex items-center gap-2">
+              <button onclick="scrollRail('${railId}', -1)" class="p-1.5 rounded-full bg-gray-900 border border-gray-800 text-gray-400 hover:text-white hover:border-red-600 transition-colors shadow">
+                <i data-feather="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button onclick="scrollRail('${railId}', 1)" class="p-1.5 rounded-full bg-gray-900 border border-gray-800 text-gray-400 hover:text-white hover:border-red-600 transition-colors shadow">
+                <i data-feather="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div 
+            id="${railId}" 
+            class="flex items-center overflow-x-auto scrollbar-hide scroll-smooth py-2 px-1"
+          >
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    window.scrollRail = function(railId, direction) {
+      const container = document.getElementById(railId);
+      if (container) {
+        const scrollDistance = container.clientWidth * 0.75 * direction;
+        container.scrollBy({ left: scrollDistance, behavior: 'smooth' });
+      }
+    };
+
+    // --- EXPANDED GRID VIEW (FOR CATEGORIES & SEARCH) ---
+    function applyFiltersAndSort() {
+      const language = document.getElementById('language-filter') ? document.getElementById('language-filter').value : 'All';
+      const era = document.getElementById('era-filter').value;
+      const sortCriteria = document.getElementById('sort-filter').value;
+
+      let list = [...globalItems];
+
+      // Search Precision Mode Filter
+      if (currentSearch) {
+        const qClean = currentSearch.toLowerCase().trim();
+        const tokens = qClean.split(/\s+/).filter(Boolean);
+
+        if (searchFilterMode === 'title') {
+          list = list.filter(item => {
+            const t = toSafeStr(item.title);
+            return tokens.some(token => t.includes(token));
+          });
+        } else if (searchFilterMode === 'topic') {
+          list = list.filter(item => {
+            const s = toSafeStr(item.subject) + ' ' + toSafeStr(item.description) + ' ' + toSafeStr(item.genre);
+            return tokens.some(token => s.includes(token));
+          });
+        }
+      }
+
+      // Language Filter
+      if (language !== 'All') {
+        list = list.filter(item => {
+          const l = toSafeStr(item.language);
+          const s = toSafeStr(item.subject);
+          const t = toSafeStr(item.title);
+
+          if (language === 'Hindi') {
+            return l.includes('hindi') || s.includes('hindi') || s.includes('india') || t.includes('mahabharat') || t.includes('ramayan') || t.includes('harishchandra');
+          } else if (language === 'German') {
+            return l.includes('german') || s.includes('german') || t.includes('caligari') || t.includes('metropolis') || t.includes('nosferatu') || t.includes('m -');
+          } else if (language === 'French') {
+            return l.includes('french') || s.includes('french') || t.includes('moon') || t.includes('melies') || t.includes('charade');
+          } else if (language === 'Russian') {
+            return l.includes('russian') || s.includes('soviet') || s.includes('russian') || t.includes('potemkin');
+          } else if (language === 'Silent') {
+            return l.includes('silent') || (item.genre === 'silent') || (parseInt(item.year) && parseInt(item.year) < 1930);
+          } else if (language === 'English') {
+            return l.includes('english') || (!l.includes('hindi') && !l.includes('german') && !l.includes('french') && !l.includes('russian'));
+          }
+          return true;
+        });
+      }
+
+      // Era Filter
+      if (era !== 'All') {
+        list = list.filter(item => {
+          const yr = parseInt(item.year);
+          if (!yr) return false;
+          if (era === 'Silent') return yr < 1930;
+          if (era === 'Golden') return yr >= 1930 && yr <= 1950;
+          if (era === 'Silver') return yr > 1950 && yr <= 1970;
+          if (era === 'ModernRetro') return yr > 1970;
+          return true;
+        });
+      }
+
+      // Weighted relevance ranking when search is active
+      if (currentSearch && sortCriteria === 'Popular') {
+        list.sort((a, b) => {
+          const scoreA = calculateSearchRelevance(a, currentSearch);
+          const scoreB = calculateSearchRelevance(b, currentSearch);
+          if (scoreA !== scoreB) return scoreB - scoreA;
+          return (b.downloads || 0) - (a.downloads || 0);
+        });
+      } else if (sortCriteria === 'Alpha') {
+        list.sort((a,b) => String(a.title).localeCompare(String(b.title)));
+      } else if (sortCriteria === 'Newest') {
+        list.sort((a,b) => (parseInt(b.year) || 0) - (parseInt(a.year) || 0));
+      } else if (sortCriteria === 'Oldest') {
+        list.sort((a,b) => (parseInt(a.year) || 9999) - (parseInt(b.year) || 9999));
+      } else {
+        list.sort((a,b) => (b.downloads || 0) - (a.downloads || 0));
+      }
+
+      document.getElementById('results-counter').textContent = list.length;
+
+      const resetBtn = document.getElementById('reset-filters-btn');
+      if (language !== 'All' || era !== 'All' || sortCriteria !== 'Popular' || searchFilterMode !== 'all') resetBtn.classList.remove('hidden');
+      else resetBtn.classList.add('hidden');
+
+      renderGrid(list);
+    }
+
+    function resetFilters() {
+      if (document.getElementById('language-filter')) document.getElementById('language-filter').value = 'All';
+      document.getElementById('era-filter').value = 'All';
+      document.getElementById('sort-filter').value = 'Popular';
+      searchFilterMode = 'all';
+      applyFiltersAndSort();
+    }
+
+    function renderGrid(items) {
+      if (items.length === 0) {
+        mediaGrid.innerHTML = `
+          <div class="col-span-full flex flex-col items-center justify-center h-64 text-gray-500 glass-panel rounded-3xl p-6 text-center">
+            <i data-feather="film" class="w-12 h-12 mb-3 text-gray-700"></i>
+            <p class="text-sm font-semibold">${currentSearch ? `No titles found matching "${cleanText(currentSearch)}"` : (currentCategory === 'My List' ? 'No items in your favourites yet.' : 'No movie titles found matching current filters.')}</p>
+            ${currentSearch ? `
+              <div class="flex items-center gap-2 mt-4">
+                <button onclick="setSearchFilterMode('all')" class="px-3.5 py-1.5 rounded-full bg-gray-900 border border-gray-800 hover:border-red-600 text-gray-300 text-xs font-bold transition-all">Try All Matches</button>
+                <button onclick="clearSearch('main')" class="px-3.5 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all">Clear Search</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+        feather.replace();
+        return;
+      }
+
+      mediaGrid.innerHTML = items.map(item => {
+        const cleanT = cleanText(item.title);
+        const isFav = watchlist.some(w => w.identifier === item.identifier);
+
+        // Display accurate match reason badge when searching
+        let matchBadge = '';
+        if (currentSearch) {
+          const matchInfo = getSearchMatchReason(item, currentSearch);
+          if (matchInfo?.type === 'exact') {
+            matchBadge = `<span class="bg-red-600 text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow">Exact Title</span>`;
+          } else if (matchInfo?.type === 'title') {
+            matchBadge = `<span class="bg-red-950/90 text-red-300 border border-red-800/80 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow">Title Match</span>`;
+          } else if (matchInfo?.type === 'topic') {
+            matchBadge = `<span class="bg-emerald-950/90 text-emerald-300 border border-emerald-800/80 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow">Topic / Cast</span>`;
+          } else {
+            matchBadge = `<span class="bg-gray-800/90 text-gray-300 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-gray-700">Archive Match</span>`;
+          }
+        }
+
+        return `
+          <div class="group relative flex flex-col cursor-pointer transition-transform duration-200 hover:-translate-y-1 animate-fade-in" onclick="openDetails('${escapeAttribute(item.identifier)}')">
+            <div class="relative aspect-[2/3] w-full overflow-hidden rounded-2xl bg-gray-900 shadow-xl border border-gray-900 group-hover:border-red-600/50 transition-colors">
+              <img src="https://archive.org/services/img/${item.identifier}" onerror="handleImageError(this)" decoding="async" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105" loading="lazy" alt="${cleanT}" />
+              <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/20 to-transparent opacity-90"></div>
+              
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200">
+                <div class="bg-red-600 rounded-full p-4 transform scale-75 group-hover:scale-100 transition-all duration-200 shadow-lg">
+                  <i data-feather="play" class="w-5 h-5 text-white fill-white"></i>
+                </div>
+              </div>
+
+              ${matchBadge ? `<div class="absolute top-2.5 left-2.5 z-10">${matchBadge}</div>` : ''}
+
+              <!-- Favourite Toggle Button -->
+              <button 
+                onclick="toggleWatchlist('${escapeAttribute(item.identifier)}', event)" 
+                class="absolute top-2.5 right-2.5 p-1.5 rounded-full bg-gray-950/80 border border-gray-800 text-gray-300 hover:text-white z-10"
+                title="Save to Favourites"
+              >
+                <i data-feather="heart" class="w-3.5 h-3.5 ${isFav ? 'text-red-500 fill-red-500' : ''}"></i>
+              </button>
+
+              <div class="absolute bottom-0 left-0 w-full p-3 flex flex-col">
+                <h4 class="text-xs sm:text-sm font-bold truncate text-gray-200 group-hover:text-white" title="${cleanT}">${cleanT}</h4>
+                <div class="flex items-center justify-between text-[10px] sm:text-xs text-gray-400 mt-0.5">
+                  <span class="truncate">${item.language || item.year || 'Classic'}</span>
+                  <span class="text-emerald-400 font-bold shrink-0">HD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      feather.replace();
+    }
+
+    // --- DETAILS PAGE & HOTSTAR EPISODE DRAWER LOGIC ---
+    async function openDetails(identifier, pushHistory = true) {
+      activeIdentifier = identifier;
+      const item = globalItems.find(i => i.identifier === identifier) || 
+                   continueWatchingList.find(h => h.identifier === identifier) || 
+                   watchlist.find(w => w.identifier === identifier) || 
+                   CURATED_ARCHIVE_SEEDS.find(s => s.identifier === identifier) ||
+                   { identifier, title: 'Archive Cinema Title' };
+
+      saveToContinueWatching(item);
+
+      // Push history state so the browser / Android back button closes the details drawer instead of exiting the site
+      if (pushHistory) {
+        history.pushState({ view: 'details', identifier }, '', `#watch/${encodeURIComponent(identifier)}`);
+      }
+
+      document.body.style.overflow = 'hidden'; 
+      homeView.classList.add('hidden');
+      mainFooter.classList.add('hidden');
+      detailsView.classList.remove('hidden');
+      detailsView.scrollTop = 0;
+
+      detailsHeaderTitle.textContent = cleanText(item.title);
+
+      detailsPlayerContainer.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-center bg-gray-950 text-gray-400">
+          <i data-feather="loader" class="w-10 h-10 animate-spin text-red-600 mb-3"></i>
+          <span class="text-xs font-bold uppercase tracking-widest">Loading video metadata &amp; episodes...</span>
+        </div>
+      `;
+      feather.replace();
+
+      const isFav = watchlist.some(w => w.identifier === identifier);
+      detailsMetaContainer.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <h4 class="font-black text-2xl lg:text-3xl text-white tracking-tight font-cinzel">${cleanText(item.title)}</h4>
+          <button onclick="toggleWatchlist('${escapeAttribute(item.identifier)}', event)" class="inline-flex items-center gap-2 bg-gray-900 border border-gray-800 text-gray-200 px-4 py-2 rounded-full font-bold text-xs uppercase hover:bg-gray-800 transition-colors">
+            <i data-feather="heart" class="w-4 h-4 ${isFav ? 'text-red-500 fill-red-500' : ''}"></i>
+            <span>${isFav ? 'In Favourites' : 'Add to Favourites'}</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs text-gray-400 mb-4">
+          <span class="bg-gray-950 px-3 py-1 rounded-lg text-white font-bold border border-gray-800">${item.language || 'Multi-Lang'}</span>
+          <span class="bg-gray-950 px-3 py-1 rounded-lg text-white font-bold border border-gray-800">${item.year || 'Archive Classic'}</span>
+          <span class="text-emerald-400 font-bold">HD 1080p</span>
+          <span>•</span>
+          <span>${(item.downloads || 0).toLocaleString()} Streams</span>
+        </div>
+        <p class="text-sm leading-relaxed text-gray-300 max-w-4xl">${cleanText(item.description || 'Public domain film record indexed directly from Internet Archive.')}</p>
+      `;
+
+      await loadMetadataAndEpisodes(identifier, item);
+      fetchRelated(item);
+    }
+    async function fetchRelated(currentItem) {
+      const grid = document.getElementById('related-media-grid');
+      const criteriaEl = document.getElementById('related-criteria-badge');
+      if (!grid) return;
+      
+      grid.innerHTML = '<div class="col-span-full py-4 text-xs text-gray-500 flex items-center gap-2"><i data-feather="loader" class="w-4 h-4 animate-spin text-red-500"></i> Finding contextual matches...</div>';
+      feather.replace();
+
+      const title = currentItem.title || '';
+      const activeId = currentItem.identifier;
+      const genre = toSafeStr(currentItem.genre);
+      const language = toSafeStr(currentItem.language);
+      const isDevotional = currentItem.isDevotional || genre === 'devotional' || toSafeStr(title).includes('mahabharat') || toSafeStr(title).includes('ramayan');
+
+      if (criteriaEl) {
+        if (isDevotional) {
+          criteriaEl.innerHTML = `<span class="bg-red-950/70 border border-red-800/60 text-red-300 px-2.5 py-0.5 rounded-full">Devotional &amp; Epic Heritage</span>`;
+        } else if (genre) {
+          criteriaEl.innerHTML = `<span class="bg-gray-900 border border-gray-800 text-gray-300 px-2.5 py-0.5 rounded-full uppercase">${genre} Genre</span>`;
+        } else {
+          criteriaEl.innerHTML = `<span class="bg-gray-900 border border-gray-800 text-gray-300 px-2.5 py-0.5 rounded-full">Era &amp; Theme Match</span>`;
+        }
+      }
+
+      try {
+        const keywords = extractSignificantKeywords(title);
+        const prefixClauses = keywords.map(kw => `title:(${kw}*)`).join(' OR ');
+        
+        // Contextually crafted query with proper Lucene syntax
+        let queryParts = [prefixClauses];
+        if (isDevotional) {
+          queryParts.push(`subject:(mahabharat OR ramayan OR devotional OR mythology)`);
+        } else if (genre) {
+          queryParts.push(`subject:(${genre})`);
+        }
+        if (language && language !== 'english' && language !== 'multi-lang') {
+          queryParts.push(`language:(${language})`);
+        }
+
+        const queryStr = queryParts.filter(Boolean).join(' OR ');
+        const url = `https://archive.org/advancedsearch.php?q=mediatype:movies AND (${queryStr})&fl[]=identifier&fl[]=title&fl[]=year&fl[]=downloads&fl[]=subject&fl[]=language&sort[]=downloads+desc&rows=15&output=json`;
+        
+        const res = await fetch(url);
+        const data = await res.json();
+        let docs = (data.response?.docs || []).filter(d => d.identifier !== activeId);
+
+        // Score similarity for candidates
+        function scoreRelatedness(candidate) {
+          let score = 0;
+          const cTitle = toSafeStr(candidate.title);
+          const cSubject = toSafeStr(candidate.subject);
+          const cGenre = toSafeStr(candidate.genre);
+          const cLang = toSafeStr(candidate.language);
+
+          // Matching keywords in title
+          keywords.forEach(kw => {
+            if (cTitle.includes(kw)) score += 40;
+          });
+
+          // Matching genre / devotional theme
+          if (isDevotional && (candidate.isDevotional || cSubject.includes('devotional') || cSubject.includes('mythology') || cTitle.includes('mahabharat') || cTitle.includes('ramayan') || cTitle.includes('harishchandra'))) {
+            score += 50;
+          } else if (genre && (cGenre === genre || cSubject.includes(genre))) {
+            score += 35;
+          }
+
+          // Matching language
+          if (language && cLang.includes(language)) {
+            score += 25;
+          }
+
+          // Era closeness
+          if (currentItem.year && candidate.year) {
+            const yrDiff = Math.abs(parseInt(currentItem.year) - parseInt(candidate.year));
+            if (!isNaN(yrDiff) && yrDiff <= 10) score += 15;
+          }
+
+          return score;
+        }
+
+        // If Archive search returned low results, pull relevant matches from seeds
+        if (docs.length < 5) {
+          const matchedSeeds = CURATED_ARCHIVE_SEEDS.filter(s => s.identifier !== activeId && scoreRelatedness(s) > 10);
+          matchedSeeds.forEach(s => {
+            if (!docs.some(d => d.identifier === s.identifier)) {
+              docs.push(s);
+            }
+          });
+        }
+
+        docs.sort((a, b) => scoreRelatedness(b) - scoreRelatedness(a));
+
+        if (docs.length === 0) {
+          // Fallback to highest ranked seed matches by genre
+          docs = CURATED_ARCHIVE_SEEDS.filter(s => s.identifier !== activeId);
+          docs.sort((a, b) => scoreRelatedness(b) - scoreRelatedness(a));
+        }
+
+        renderRelatedCards(docs.slice(0, 5), currentItem);
+      } catch (e) {
+        // Safe contextual seed fallback
+        const contextualSeeds = CURATED_ARCHIVE_SEEDS.filter(s => {
+          if (s.identifier === activeId) return false;
+          if (isDevotional) return s.isDevotional || toSafeStr(s.subject).includes('devotional');
+          if (genre) return toSafeStr(s.genre) === genre;
+          return true;
+        }).slice(0, 5);
+        renderRelatedCards(contextualSeeds.length > 0 ? contextualSeeds : CURATED_ARCHIVE_SEEDS.filter(s => s.identifier !== activeId).slice(0, 5), currentItem);
+      }
+    }
+
+    function renderRelatedCards(items, parentItem) {
+      const grid = document.getElementById('related-media-grid');
+      if (!grid) return;
+      if (!items || items.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-xs text-gray-500">No related titles found.</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const cleanT = cleanText(item.title);
+        
+        // Determine relational badge
+        let relationBadge = '';
+        if (parentItem) {
+          const parentDev = parentItem.isDevotional || toSafeStr(parentItem.genre) === 'devotional';
+          const itemDev = item.isDevotional || toSafeStr(item.genre) === 'devotional' || toSafeStr(item.subject).includes('devotional');
+          if (parentDev && itemDev) {
+            relationBadge = 'Epic Heritage';
+          } else if (parentItem.genre && item.genre && parentItem.genre === item.genre) {
+            relationBadge = item.genre.toUpperCase();
+          } else if (parentItem.language && item.language && parentItem.language === item.language) {
+            relationBadge = item.language;
+          } else {
+            relationBadge = item.year || 'Classic';
+          }
+        }
+
+        return `
+        <div onclick="openDetails('${escapeAttribute(item.identifier)}')" class="cursor-pointer group bg-gray-900 border border-gray-800 hover:border-red-600 rounded-2xl p-2.5 transition-all">
+          <div class="aspect-[2/3] w-full rounded-xl overflow-hidden bg-gray-950 mb-2 relative">
+            <img src="https://archive.org/services/img/${item.identifier}" onerror="handleImageError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+            ${relationBadge ? `<div class="absolute top-1.5 left-1.5 bg-gray-950/80 border border-gray-800 text-red-400 text-[8px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider backdrop-blur">${relationBadge}</div>` : ''}
+          </div>
+          <h5 class="text-xs font-bold text-gray-200 group-hover:text-white truncate" title="${cleanT}">${cleanT}</h5>
+          <span class="text-[10px] text-gray-500">${item.year || 'Classic'}</span>
+        </div>
+        `;
+      }).join('');
+      feather.replace();
+    }
+
+    function updateEpisodeNavButtons() {
+      if (prevEpBtn) prevEpBtn.disabled = (currentEpisodeIndex <= 0);
+      if (nextEpBtn) nextEpBtn.disabled = (currentEpisodeIndex >= activeEpisodesList.length - 1);
+    }
+
+    window.handleEpisodeSelect = function(indexStr) {
+      const idx = parseInt(indexStr);
+      if (isNaN(idx) || idx < 0 || idx >= activeEpisodesList.length) return;
+      currentEpisodeIndex = idx;
+      if (episodeSelectDropdown) episodeSelectDropdown.value = idx;
+      renderEpisodeToolbar();
+      loadEpisodeStream(idx);
+
+      const parentItem = globalItems.find(i => i.identifier === activeIdentifier) || 
+                         continueWatchingList.find(h => h.identifier === activeIdentifier) ||
+                         CURATED_ARCHIVE_SEEDS.find(s => s.identifier === activeIdentifier);
+      if (parentItem && activeEpisodesList[idx]) {
+        saveToContinueWatching(parentItem, activeEpisodesList[idx].title);
+      }
+    };
+
+    window.navigateEpisode = function(direction) {
+      const newIdx = currentEpisodeIndex + direction;
+      if (newIdx >= 0 && newIdx < activeEpisodesList.length) {
+        handleEpisodeSelect(newIdx);
+      }
+    };
+
+    function loadEpisodeStream(index) {
+      const episode = activeEpisodesList[index];
+      if (!episode) return;
+
+      const playingTitleEl = document.getElementById('current-playing-title');
+      if (playingTitleEl) playingTitleEl.textContent = `Now Playing: ${cleanText(episode.title)}`;
+
+      if (playerMode === 'embed') {
+        loadEmbedPlayer(activeIdentifier, episode.filename);
+        return;
+      }
+
+      const isWebNative = episode.filename.match(/\.(mp4|webm|ogv)$/i);
+      if (!isWebNative) {
+        loadEmbedPlayer(activeIdentifier, episode.filename);
+        return;
+      }
+
+      const encodedFilename = episode.filename.split('/').map(encodeURIComponent).join('/');
+      const streamUrl = `https://archive.org/download/${activeIdentifier}/${encodedFilename}`;
+
+      detailsPlayerContainer.innerHTML = `
+        <video 
+          id="main-video-player" playsinline webkit-playsinline 
+          controls 
+          autoplay 
+          class="w-full h-full absolute inset-0 bg-black object-contain"
+          controlsList="nodownload"
+          onerror="handleVideoStreamError(${index})"
+        >
+          <source src="${streamUrl}">
+          Your browser does not support HTML5 video playback.
+        </video>
+      `;
+    }
+
+    function loadEmbedPlayer(identifier, filename = null) {
+      let embedUrl = `https://archive.org/embed/${identifier}?autoplay=1`;
+      if (filename) {
+        const encodedFilename = filename.split('/').map(encodeURIComponent).join('/');
+        embedUrl = `https://archive.org/embed/${identifier}/${encodedFilename}?autoplay=1`;
+      }
+      detailsPlayerContainer.innerHTML = `
+        <iframe 
+          src="${embedUrl}" 
+          class="w-full h-full border-0 absolute inset-0 rounded-3xl" 
+          allowfullscreen
+        ></iframe>
+      `;
+    }
+
+    window.handleVideoStreamError = function(index) {
+      const episode = activeEpisodesList[index];
+      if (!episode) return;
+      loadEmbedPlayer(activeIdentifier, episode.filename);
+    };
+
+    window.setPlayerMode = function(mode) {
+      playerMode = mode;
+      const directBtn = document.getElementById('player-mode-direct');
+      const embedBtn = document.getElementById('player-mode-embed');
+
+      if (mode === 'direct') {
+        if (directBtn) directBtn.className = "px-2.5 py-1 rounded-lg bg-red-600 text-white transition-all";
+        if (embedBtn) embedBtn.className = "px-2.5 py-1 rounded-lg text-gray-400 hover:text-white transition-all";
+        loadEpisodeStream(currentEpisodeIndex);
+      } else {
+        if (embedBtn) embedBtn.className = "px-2.5 py-1 rounded-lg bg-red-600 text-white transition-all";
+        if (directBtn) directBtn.className = "px-2.5 py-1 rounded-lg text-gray-400 hover:text-white transition-all";
+        const episode = activeEpisodesList[currentEpisodeIndex];
+        loadEmbedPlayer(activeIdentifier, episode ? episode.filename : null);
+      }
+    };
+
+    window.setVideoSpeed = function(speed) {
+      const video = document.getElementById('main-video-player');
+      if (video) video.playbackRate = speed;
+      
+      const buttons = document.querySelectorAll('.speed-btn');
+      buttons.forEach(btn => {
+        btn.className = "speed-btn px-2.5 py-1 text-xs bg-gray-950 border border-gray-800 hover:border-red-600 rounded-lg text-gray-400 font-medium transition-colors";
+        if (parseFloat(btn.textContent) === speed || (speed === 1.0 && btn.textContent === 'Normal')) {
+          btn.className = "speed-btn px-2.5 py-1 text-xs bg-red-600/20 border border-red-600 rounded-lg text-red-400 font-bold transition-colors";
+        }
+      });
+    };
+
+    async function fetchRelated(title, activeId) {
+      const grid = document.getElementById('related-media-grid');
+      if (!grid) return;
+      grid.innerHTML = '<div class="col-span-full py-4 text-xs text-gray-500 flex items-center gap-2"><i data-feather="loader" class="w-4 h-4 animate-spin text-red-500"></i> Loading recommendations...</div>';
+      feather.replace();
+
+      try {
+        // Extract meaningful keywords rather than blindly taking the first word
+        const keywords = extractSignificantKeywords(title);
+        const queryTerms = keywords.map(kw => `title:(*${kw}*)`).join(' OR ');
+        const url = `https://archive.org/advancedsearch.php?q=mediatype:movies AND (${queryTerms})&fl[]=identifier&fl[]=title&fl[]=year&fl[]=downloads&sort[]=downloads+desc&rows=12&output=json`;
+        
+        const res = await fetch(url);
+        const data = await res.json();
+        const docs = (data.response?.docs || []).filter(d => d.identifier !== activeId);
+
+        if (docs.length === 0) {
+          const fallbacks = CURATED_ARCHIVE_SEEDS.filter(s => s.identifier !== activeId).slice(0, 5);
+          renderRelatedCards(fallbacks);
+          return;
+        }
+        renderRelatedCards(docs.slice(0, 5));
+      } catch (e) {
+        const fallbacks = CURATED_ARCHIVE_SEEDS.filter(s => s.identifier !== activeId).slice(0, 5);
+        renderRelatedCards(fallbacks);
+      }
+    }
+
+    function renderRelatedCards(items) {
+      const grid = document.getElementById('related-media-grid');
+      if (!grid) return;
+      if (!items || items.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-xs text-gray-500">No related titles found.</div>';
+        return;
+      }
+      grid.innerHTML = items.map(item => `
+        <div onclick="openDetails('${escapeAttribute(item.identifier)}')" class="cursor-pointer group bg-gray-900 border border-gray-800 hover:border-red-600 rounded-2xl p-2.5 transition-all">
+          <div class="aspect-[2/3] w-full rounded-xl overflow-hidden bg-gray-950 mb-2 relative">
+            <img src="https://archive.org/services/img/${item.identifier}" onerror="handleImageError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+          </div>
+          <h5 class="text-xs font-bold text-gray-200 group-hover:text-white truncate" title="${cleanText(item.title)}">${cleanText(item.title)}</h5>
+          <span class="text-[10px] text-gray-500">${item.year || 'Classic'}</span>
+        </div>
+      `).join('');
+      feather.replace();
+    }
+
+    // --- SCROLL TO TOP MANAGEMENT ---
+    function setupScrollToTopListener() {
+      const topBtn = document.getElementById('back-to-top-btn');
+      const detailsEl = document.getElementById('details-view');
+
+      function updateVisibility() {
+        const isDetailsOpen = detailsEl && !detailsEl.classList.contains('hidden');
+        const scrollPosition = isDetailsOpen ? detailsEl.scrollTop : (window.pageYOffset || document.documentElement.scrollTop);
+
+        if (scrollPosition > 300) {
+          topBtn.classList.remove('btn-hidden');
+          topBtn.classList.add('btn-visible');
+        } else {
+          topBtn.classList.remove('btn-visible');
+          topBtn.classList.add('btn-hidden');
+        }
+      }
+
+      window.addEventListener('scroll', updateVisibility, { passive: true });
+      if (detailsEl) {
+        detailsEl.addEventListener('scroll', updateVisibility, { passive: true });
+      }
+    }
+
+    window.scrollToTopSmooth = function() {
+      const detailsEl = document.getElementById('details-view');
+      if (detailsEl && !detailsEl.classList.contains('hidden')) {
+        detailsEl.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      desktopCatContainer = document.getElementById('desktop-categories');
+      mobileCatContainer = document.getElementById('mobile-categories');
+      billboardHero = document.getElementById('billboard-hero');
+      ottRailsFeed = document.getElementById('ott-rails-feed');
+      filterBar = document.getElementById('filter-bar');
+      gridViewSection = document.getElementById('grid-view-section');
+      mediaGrid = document.getElementById('media-grid');
+      gridTitle = document.getElementById('grid-title');
+      homeView = document.getElementById('home-view');
+      detailsView = document.getElementById('details-view');
+      mainFooter = document.getElementById('main-footer');
+      detailsHeaderTitle = document.getElementById('details-header-title');
+      detailsPlayerContainer = document.getElementById('details-player-container');
+      detailsMetaContainer = document.getElementById('details-meta-container');
+
+      loadWatchlistAndContinueWatching();
+      setupSearchListeners();
+      setupScrollToTopListener();
+      renderNavigation();
+
+      // Render pre-seeded curated catalog immediately on load
+      renderCategoryFeed('Home', '');
+
+      // Trigger background synchronization with Archive.org
+      fetchArchiveData(currentCategory, currentSearch);
+
+      // Handle Browser & Android Physical Back Button (Popstate)
+      window.addEventListener('popstate', (e) => {
+        if (!detailsView.classList.contains('hidden')) {
+          // If details modal is open, back button simply closes it without exiting the app
+          closeDetailsView(false);
+        } else if (e.state && e.state.view === 'details' && e.state.identifier) {
+          openDetails(e.state.identifier, false);
+        }
+      });
+
+      // Handle Direct URL Hash on Load (e.g., #watch/Mahabharat1988)
+      if (window.location.hash.startsWith('#watch/')) {
+        const hashId = decodeURIComponent(window.location.hash.replace('#watch/', ''));
+        if (hashId) {
+          openDetails(hashId, false);
+        }
+      }
+
+      // Keyboard Shortcuts (Esc to close, / to search)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !detailsView.classList.contains('hidden')) {
+          closeDetailsView(true);
+        }
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          const targetInput = detailsView.classList.contains('hidden') ? mainSearchInput : detailsSearchInput;
+          if (targetInput) targetInput.focus();
+        }
+      });
+    });
+  </script>
+<script src="capacitor-tv-bridge.js"></script>
+</body>
+</html>
