@@ -15,7 +15,7 @@ window.RETROSTREAM_CATEGORIES = [
 
 window.RETROSTREAM_SEEDS = [
       {
-        identifier: "Mahabharat1988",
+        identifier: "mahabharat-1988-tv-series",
         title: "Mahabharat (1988 TV Series)",
         description: "The complete 94-episode epic directed by B.R. Chopra, depicting the dynastic struggle and the battle of Kurukshetra. Experience the revered Indian television serial restored from archival preservation reels.",
         year: "1988",
@@ -106,7 +106,7 @@ window.RETROSTREAM_SEEDS = [
         subject: "Horror; Sci-Fi; Cult Classic; Zombie; Romero"
       },
       {
-        identifier: "Charade_1963",
+        identifier: "la35ca-Cinema_35_-_Charade_1963",
         title: "Charade (1963)",
         description: "Regina Lampert falls for the charming Peter Joshua in Paris, only to find three men pursuing a fortune her late husband stole. Starring Cary Grant and Audrey Hepburn.",
         year: "1963",
@@ -150,7 +150,7 @@ window.RETROSTREAM_SEEDS = [
         subject: "Animation; Superman; Fleischer Studios; Golden Age"
       },
       {
-        identifier: "sherlock_holmes_terror_by_night",
+        identifier: "TerrorByNight1946",
         title: "Terror by Night - Sherlock Holmes",
         description: "Sherlock Holmes and Dr. Watson are hired to guard the Star of Rhodesia diamond aboard a train to Scotland, starring Basil Rathbone and Nigel Bruce.",
         year: "1946",
@@ -161,7 +161,7 @@ window.RETROSTREAM_SEEDS = [
         subject: "Sherlock Holmes; Basil Rathbone; Mystery; Detective; Crime; Episodic Serial"
       },
       {
-        identifier: "A_Trip_to_the_Moon_1902",
+        identifier: "Levoyagedanslalune",
         title: "A Trip to the Moon (Le Voyage dans la Lune)",
         description: "Georges Méliès' historic 1902 French adventure film following astronomy explorers who travel to the Moon in a cannon-propelled capsule.",
         year: "1902",
@@ -172,7 +172,7 @@ window.RETROSTREAM_SEEDS = [
         subject: "Silent Cinema; Georges Melies; Science Fiction; French Classic; World Cinema"
       },
       {
-        identifier: "popeye_meets_sinbad_the_sailor",
+        identifier: "Popeye_meetsSinbadtheSailor",
         title: "Popeye the Sailor Meets Sindbad the Sailor",
         description: "Classic 1936 Fleischer Color Special short film featuring Popeye, Olive Oyl, and Bluto as Sindbad on an island of roaring monsters.",
         year: "1936",
@@ -183,7 +183,7 @@ window.RETROSTREAM_SEEDS = [
         subject: "Popeye; Cartoon; Animation; Fleischer; Color Classic"
       },
       {
-        identifier: "The_General_Buster_Keaton_1926",
+        identifier: "The_General_Buster_Keaton",
         title: "The General (1926)",
         description: "Buster Keaton's comedy epic set during the American Civil War, famed for its breathtaking train chases, stunt craft, and deadpan timing.",
         year: "1926",
@@ -260,7 +260,7 @@ window.RETROSTREAM_SEEDS = [
         subject: "Comedy Horror; Roger Corman; Jack Nicholson; Cult Cinema"
       },
       {
-        identifier: "Angel_and_the_Badman_1947",
+        identifier: "AngelAndTheBadManVideoQualityUpgrade",
         title: "Angel and the Badman (1947)",
         description: "John Wayne stars as an injured gunslinger nursed back to health by a Quaker family, forcing him to choose between the path of peace and his outlaw past.",
         year: "1947",
@@ -271,7 +271,7 @@ window.RETROSTREAM_SEEDS = [
         subject: "Western; John Wayne; Gunslinger; Romance; Frontier"
       },
       {
-        identifier: "house_on_haunted_hill_1959",
+        identifier: "The_House_On_Haunted_Hill",
         title: "House on Haunted Hill (1959)",
         description: "William Castle's eerie thriller starring Vincent Price as eccentric millionaire Frederick Loren, who offers $10,000 to five guests if they survive a night in a haunted house.",
         year: "1959",
@@ -293,7 +293,7 @@ window.RETROSTREAM_SEEDS = [
         subject: "Charlie Chaplin; Silent Comedy; Little Tramp; Klondike; Gold Rush"
       },
       {
-        identifier: "gullivers_travels_1939",
+        identifier: "gullivers_travels1939",
         title: "Gulliver's Travels (1939)",
         description: "Fleischer Studios' magnificent full-length Technicolor animated feature adaptation of Jonathan Swift's immortal classic tale of Lilliput.",
         year: "1939",
@@ -304,7 +304,7 @@ window.RETROSTREAM_SEEDS = [
         subject: "Gullivers Travels; Fleischer Studios; Technicolor; Classic Animation"
       },
       {
-        identifier: "santa_fe_trail_1940",
+        identifier: "SantaFeTrail1940",
         title: "Santa Fe Trail (1940)",
         description: "Errol Flynn and Ronald Reagan star as West Point graduates assigned to Fort Leavenworth, facing the conflict leading into the American frontier.",
         year: "1940",
@@ -315,7 +315,7 @@ window.RETROSTREAM_SEEDS = [
         subject: "Western; Errol Flynn; Ronald Reagan; Frontier; Adventure"
       },
       {
-        identifier: "d_o_a_1950",
+        identifier: "doa_ipod",
         title: "D.O.A. (1950)",
         description: "Rudolph Maté's relentless film noir masterpiece following an accountant who has been poisoned with a lethal toxin and has only 24 hours to find his murderer.",
         year: "1950",
