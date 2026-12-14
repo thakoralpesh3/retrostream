@@ -1,0 +1,11 @@
+{
+  "appId": "com.retrostream.app",
+  "appName": "RetroStream",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
