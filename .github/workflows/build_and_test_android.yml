@@ -126,6 +126,21 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
 
+      - name: Create UI Element Finder Helper
+        run: |
+          cat > /tmp/find_btn.py << 'EOF'
+          import re, sys, xml.etree.ElementTree as ET
+          xml_path, needle = sys.argv[1], sys.argv[2].lower()
+          root = ET.parse(xml_path).getroot()
+          for n in root.iter('node'):
+              t = (n.get('text', '') + ' ' + n.get('content-desc', '')).lower()
+              if needle in t and n.get('clickable') == 'true':
+                  b = [int(v) for v in re.findall(r'-?\d+', n.get('bounds', ''))]
+                  if len(b) == 4:
+                      print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+                      break
+          EOF
+
       - name: Test Smartphone & TV APKs on Android Emulator with mobile-agent-testers
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -155,41 +170,18 @@ jobs:
             python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 01 | tee test-reports/phone/screen_01.txt
 
             # Functional tap journey: Play Now -> Player + Episode Drawer -> Fullscreen -> Back -> Back
-            PLAY_XY="$(python3 -c "
-            import re, xml.etree.ElementTree as ET
-            root = ET.parse('test-reports/phone/01.xml').getroot()
-            for n in root.iter('node'):
-                t = (n.get('text','') + ' ' + n.get('content-desc','')).lower()
-                if 'play' in t and n.get('clickable') == 'true':
-                    b = [int(v) for v in re.findall(r'-?\d+', n.get('bounds',''))]
-                    if len(b)==4:
-                        print((b[0]+b[2])//2, (b[1]+b[3])//2); break
-            ")"
-            if [ -n "$PLAY_XY" ]; then
-              adb shell input tap $PLAY_XY
-              sleep 7
-              python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 02 | tee test-reports/phone/screen_02.txt
-              FS_XY="$(python3 -c "
-              import re, xml.etree.ElementTree as ET
-              root = ET.parse('test-reports/phone/02.xml').getroot()
-              for n in root.iter('node'):
-                  t = (n.get('text','') + ' ' + n.get('content-desc','')).lower()
-                  if 'fullscreen' in t and n.get('clickable') == 'true':
-                      b = [int(v) for v in re.findall(r'-?\d+', n.get('bounds',''))]
-                      if len(b)==4:
-                          print((b[0]+b[2])//2, (b[1]+b[3])//2); break
-              ")"
-              if [ -n "$FS_XY" ]; then
-                adb shell input tap $FS_XY
-                sleep 2
-                python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 03 | tee test-reports/phone/screen_03.txt
-                adb shell input keyevent KEYCODE_BACK
-                sleep 2
-              fi
-              adb shell input keyevent KEYCODE_BACK
-              sleep 2
-              python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 04 | tee test-reports/phone/screen_04.txt
-            fi
+            PLAY_XY="$(python3 /tmp/find_btn.py test-reports/phone/01.xml play)"
+            if [ -n "$PLAY_XY" ]; then adb shell input tap $PLAY_XY; fi
+            sleep 8
+            python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 02 | tee test-reports/phone/screen_02.txt
+            FS_XY="$(python3 /tmp/find_btn.py test-reports/phone/02.xml fullscreen)"
+            if [ -n "$FS_XY" ]; then adb shell input tap $FS_XY; fi
+            sleep 2
+            python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 03 | tee test-reports/phone/screen_03.txt
+            if [ -n "$FS_XY" ]; then adb shell input keyevent KEYCODE_BACK; sleep 2; fi
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+            python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 04 | tee test-reports/phone/screen_04.txt
 
             # Run mobile-agent-testers automated crawler with absolute path
             python3 mobile-agent-testers/scripts/android/crawl.py "$PWD/test-reports/phone/crawl" --app-id "com.retrostream.app" --persona anna --taps 24 --minutes 5 || true
@@ -201,24 +193,9 @@ jobs:
             adb shell monkey -p "com.retrostream.tv" -c android.intent.category.LAUNCHER 1
             sleep 12
             python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/tv" 01 | tee test-reports/tv/screen_01.txt
-            TV_PLAY_XY="$(python3 -c "
-            import re, xml.etree.ElementTree as ET
-            root = ET.parse('test-reports/tv/01.xml').getroot()
-            for n in root.iter('node'):
-                t = (n.get('text','') + ' ' + n.get('content-desc','')).lower()
-                if 'play' in t and n.get('clickable') == 'true':
-                    b = [int(v) for v in re.findall(r'-?\d+', n.get('bounds',''))]
-                    if len(b)==4:
-                        print((b[0]+b[2])//2, (b[1]+b[3])//2); break
-            ")"
-            if [ -n "$TV_PLAY_XY" ]; then
-              adb shell input tap $TV_PLAY_XY
-            else
-              adb shell input keyevent KEYCODE_DPAD_DOWN
-              sleep 1
-              adb shell input keyevent KEYCODE_DPAD_CENTER
-            fi
-            sleep 7
+            TV_PLAY_XY="$(python3 /tmp/find_btn.py test-reports/tv/01.xml play)"
+            if [ -n "$TV_PLAY_XY" ]; then adb shell input tap $TV_PLAY_XY; else adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 1; adb shell input keyevent KEYCODE_DPAD_CENTER; fi
+            sleep 8
             python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/tv" 02 | tee test-reports/tv/screen_02.txt
             adb shell input keyevent KEYCODE_MEDIA_PLAY_PAUSE
             sleep 1
