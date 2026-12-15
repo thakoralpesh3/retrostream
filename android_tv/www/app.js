@@ -1754,8 +1754,8 @@
     document.querySelectorAll('.speed-btn').forEach((btn) => {
       const isSelected = parseFloat(btn.textContent) === speed || (speed === 1.0 && btn.textContent.trim() === 'Normal');
       btn.className = isSelected
-        ? 'speed-btn rs-tap px-3 py-2 text-xs bg-red-600/20 border border-red-600 rounded-lg text-red-400 font-bold transition-colors'
-        : 'speed-btn rs-tap px-3 py-2 text-xs bg-gray-950 border border-gray-800 hover:border-red-600 rounded-lg text-gray-300 font-medium transition-colors';
+        ? 'speed-btn rs-tap-sq px-3 py-2 text-xs bg-red-600/20 border border-red-600 rounded-lg text-red-400 font-bold transition-colors'
+        : 'speed-btn rs-tap-sq px-3 py-2 text-xs bg-gray-950 border border-gray-800 hover:border-red-600 rounded-lg text-gray-300 font-medium transition-colors';
     });
   };
 

@@ -150,6 +150,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onResume() {
         super.onResume();
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
         WebView wv = getBridge().getWebView();
         if (wv != null && customView == null) {
             wv.requestFocus();

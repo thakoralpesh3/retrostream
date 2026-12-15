@@ -87,8 +87,8 @@ jobs:
             if [ -n "$CRAFT_CLI" ]; then
               chmod +x "$CRAFT_CLI"
               "$CRAFT_CLI" --json commands > analysis-reports/craft_commands.json 2>&1 || true
-              "$CRAFT_CLI" --json core-target-open out-apks/Retrostream-smartphone.apk > analysis-reports/craft_smartphone.json 2>&1 || true
-              "$CRAFT_CLI" --json core-target-open out-apks/Retrostream-android-tv.apk > analysis-reports/craft_tv.json 2>&1 || true
+              "$CRAFT_CLI" --deep --json core-target-open out-apks/Retrostream-smartphone.apk > analysis-reports/craft_smartphone.json 2>&1 || true
+              "$CRAFT_CLI" --deep --json core-target-open out-apks/Retrostream-android-tv.apk > analysis-reports/craft_tv.json 2>&1 || true
             fi
           fi
           ls -lh analysis-reports/
@@ -140,6 +140,16 @@ jobs:
                       print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
                       break
           EOF
+          cat > /tmp/wait_ready.sh << 'EOF'
+          #!/usr/bin/env bash
+          for i in $(seq 1 12); do
+            adb shell uiautomator dump /data/local/tmp/ready.xml >/dev/null 2>&1 || true
+            adb exec-out cat /data/local/tmp/ready.xml > /tmp/ready.xml 2>/dev/null || true
+            if grep -qi "Play" /tmp/ready.xml 2>/dev/null; then exit 0; fi
+            sleep 2
+          done
+          EOF
+          chmod +x /tmp/wait_ready.sh
 
       - name: Test Smartphone & TV APKs on Android Emulator with mobile-agent-testers
         uses: reactivecircus/android-emulator-runner@v2
@@ -166,7 +176,7 @@ jobs:
             adb install -r -g "apks/Retrostream-smartphone.apk"
             adb logcat -c
             adb shell monkey -p "com.retrostream.app" -c android.intent.category.LAUNCHER 1
-            sleep 12
+            /tmp/wait_ready.sh
             python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 01 | tee test-reports/phone/screen_01.txt
 
             # Functional tap journey: Play Now -> Player + Episode Drawer -> Fullscreen -> Back -> Back
@@ -191,7 +201,7 @@ jobs:
             adb install -r -g "apks/Retrostream-android-tv.apk"
             adb logcat -c
             adb shell monkey -p "com.retrostream.tv" -c android.intent.category.LAUNCHER 1
-            sleep 12
+            /tmp/wait_ready.sh
             python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/tv" 01 | tee test-reports/tv/screen_01.txt
             TV_PLAY_XY="$(python3 /tmp/find_btn.py test-reports/tv/01.xml play)"
             if [ -n "$TV_PLAY_XY" ]; then adb shell input tap $TV_PLAY_XY; else adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 1; adb shell input keyevent KEYCODE_DPAD_CENTER; fi
