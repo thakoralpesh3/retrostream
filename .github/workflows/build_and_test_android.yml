@@ -1,4 +1,4 @@
-name: Build & Test Android APKs
+name: Build, Analyze & Test Android APKs
 on:
   workflow_dispatch:
   push:
@@ -67,10 +67,39 @@ jobs:
           cp android_tv/android/app/build/outputs/apk/debug/app-debug.apk "out-apks/Retrostream-android-tv.apk"
           ls -lh out-apks/
 
+      - name: Analyze APKs with Reverse-Engineer-Everything & Craft-Anything
+        run: |
+          mkdir -p analysis-reports
+          curl -fsSL "https://github.com/mrsandipmandal/reverse-engineer-everything/releases/download/v0.0.3/ree_0.0.3_linux_amd64.tar.gz" -o /tmp/ree.tar.gz
+          tar -xzf /tmp/ree.tar.gz -C /tmp
+          REE_BIN="$(find /tmp -name ree -type f | head -n1)"
+          chmod +x "$REE_BIN"
+          "$REE_BIN" version --json > analysis-reports/ree_version.json
+          "$REE_BIN" analyze out-apks/Retrostream-smartphone.apk --json > analysis-reports/ree_smartphone.json
+          "$REE_BIN" analyze out-apks/Retrostream-android-tv.apk --json > analysis-reports/ree_tv.json
+          "$REE_BIN" inventory out-apks/Retrostream-smartphone.apk --limit 100 > analysis-reports/ree_smartphone_inventory.txt || true
+
+          CRAFT_URL="$(curl -fsSL https://api.github.com/repos/storytold/craft-anything/releases | python3 -c "import sys,json; r=json.load(sys.stdin)[0]; print(next(a['browser_download_url'] for a in r['assets'] if a['name'].endswith('linux-x86_64.tar.gz')))")"
+          curl -fsSL "$CRAFT_URL" -o /tmp/craft.tar.gz
+          mkdir -p /tmp/craft
+          tar -xzf /tmp/craft.tar.gz -C /tmp/craft
+          CRAFT_CLI="$(find /tmp/craft -name 'craft-anything-cli' -type f | head -n1 || true)"
+          if [ -n "$CRAFT_CLI" ]; then
+            chmod +x "$CRAFT_CLI"
+            "$CRAFT_CLI" --json triage out-apks/Retrostream-smartphone.apk > analysis-reports/craft_smartphone.json 2>&1 || true
+            "$CRAFT_CLI" --json triage out-apks/Retrostream-android-tv.apk > analysis-reports/craft_tv.json 2>&1 || true
+          fi
+          ls -lh analysis-reports/
+
       - uses: actions/upload-artifact@v4
         with:
           name: android-apks
           path: out-apks/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ree-and-craft-reports
+          path: analysis-reports/
 
   test-mobile-agent-testers:
     needs: build
@@ -111,37 +140,55 @@ jobs:
             export ECR_REAL_ADB="$(command -v adb)"
             export PATH="$PWD/mobile-agent-testers/scripts/android/shim:$PATH"
 
-            echo "=== Testing Smartphone APK (com.retrostream.app) ==="
             adb wait-for-device
+            adb shell settings put secure accessibility_enabled 1 || true
+
+            echo "=== Testing Smartphone APK (com.retrostream.app) ==="
             adb shell settings put system accelerometer_rotation 0
             adb shell settings put system user_rotation 0
             adb install -r -g "apks/Retrostream-smartphone.apk"
             adb logcat -c
             adb shell monkey -p "com.retrostream.app" -c android.intent.category.LAUNCHER 1
-            sleep 12
-            python3 mobile-agent-testers/scripts/android/screen.py test-reports/phone 01 | tee test-reports/phone/screen_01.txt
-            python3 mobile-agent-testers/scripts/android/crawl.py test-reports/phone/crawl --app-id "com.retrostream.app" --persona anna --taps 24 --minutes 4 || true
-            adb logcat -d -s AndroidRuntime:E capacitor:E > test-reports/phone/logcat_errors.txt || true
+            sleep 10
+            python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 01 | tee test-reports/phone/screen_01.txt
+
+            # Run mobile-agent-testers automated crawler with absolute path
+            python3 mobile-agent-testers/scripts/android/crawl.py "$PWD/test-reports/phone/crawl" --app-id "com.retrostream.app" --persona anna --taps 24 --minutes 5 || true
+
+            # Functional playback + fullscreen + back journey check
+            adb shell am force-stop "com.retrostream.app"
+            adb shell monkey -p "com.retrostream.app" -c android.intent.category.LAUNCHER 1
+            sleep 8
+            adb shell input keyevent KEYCODE_TAB
+            sleep 1
+            for k in 1 2 3 4 5; do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.3; done
+            adb shell input keyevent KEYCODE_DPAD_CENTER
+            sleep 6
+            python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 02 | tee test-reports/phone/screen_02.txt
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+            python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 03 | tee test-reports/phone/screen_03.txt
+            adb logcat -d -s AndroidRuntime:E capacitor:E chromium:E > test-reports/phone/logcat_errors.txt || true
 
             echo "=== Testing Android TV APK (com.retrostream.tv) ==="
-            adb shell settings put system accelerometer_rotation 0
-            adb shell settings put system user_rotation 1
             adb install -r -g "apks/Retrostream-android-tv.apk"
             adb logcat -c
             adb shell monkey -p "com.retrostream.tv" -c android.intent.category.LAUNCHER 1
-            sleep 12
-            python3 mobile-agent-testers/scripts/android/screen.py test-reports/tv 01 | tee test-reports/tv/screen_01.txt
+            sleep 10
+            python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/tv" 01 | tee test-reports/tv/screen_01.txt
             adb shell input keyevent KEYCODE_DPAD_DOWN
             sleep 1
-            adb shell input keyevent KEYCODE_DPAD_RIGHT
+            adb shell input keyevent KEYCODE_DPAD_DOWN
             sleep 1
             adb shell input keyevent KEYCODE_DPAD_CENTER
-            sleep 3
-            python3 mobile-agent-testers/scripts/android/screen.py test-reports/tv 02 | tee test-reports/tv/screen_02.txt
-            adb shell input keyevent KEYCODE_BACK
+            sleep 5
+            python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/tv" 02 | tee test-reports/tv/screen_02.txt
+            adb shell input keyevent KEYCODE_MEDIA_PLAY_PAUSE
             sleep 1
-            python3 mobile-agent-testers/scripts/android/screen.py test-reports/tv 03 | tee test-reports/tv/screen_03.txt
-            adb logcat -d -s AndroidRuntime:E capacitor:E > test-reports/tv/logcat_errors.txt || true
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+            python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/tv" 03 | tee test-reports/tv/screen_03.txt
+            adb logcat -d -s AndroidRuntime:E capacitor:E chromium:E > test-reports/tv/logcat_errors.txt || true
 
       - uses: actions/upload-artifact@v4
         if: always()

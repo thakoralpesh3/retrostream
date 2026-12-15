@@ -1,173 +1,343 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#030712" />
   <meta name="referrer" content="no-referrer-when-downgrade" />
-  <title>OTT Streaming</title>
+  <title>RetroStream - Free Cinema, Serials &amp; Devotional Epics</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Cinzel:wght@700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <!-- Splash Screen -->
-  <div id="splash" class="splash">
-    <div class="splash-inner">
-      <img id="splash-logo" src="logo.png" alt="Logo" class="splash-logo" />
-      <div id="splash-title" class="splash-title"></div>
-      <div class="splash-loader"><span></span></div>
-    </div>
+<body class="min-h-screen bg-gray-950 text-gray-100 flex flex-col justify-between selection:bg-red-600 selection:text-white">
+
+  <!-- STARTUP LOADER -->
+  <div id="startup-loader" class="rs-startup-loader" role="status" aria-live="polite" aria-label="Loading RetroStream">
+    <img src="logo.png" alt="RetroStream" class="h-12 sm:h-16 w-auto object-contain" />
+    <div class="rs-loader-bar"><span></span></div>
+    <p id="startup-loader-text" class="text-xs font-bold uppercase tracking-widest text-gray-400">Loading RetroStream Archives...</p>
   </div>
 
-  <!-- App Shell -->
-  <div id="app" class="app-shell">
-    <!-- Left Navigation Rail (TV/Tablet/Desktop) & Bottom Bar (Smartphone) -->
-    <nav id="nav-rail" class="nav-rail" aria-label="Primary Navigation">
-      <div class="nav-brand" onclick="App.navigate('home')">
-        <img id="nav-logo" src="logo.png" alt="Logo" class="nav-logo" />
-      </div>
-      <div class="nav-items">
-        <button class="nav-btn focusable active" data-tab="home" tabindex="0">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-10.5z"/></svg>
-          <span>Home</span>
+  <!-- TOP OTT NAVIGATION BAR -->
+  <nav aria-label="Primary Navigation" class="fixed top-0 w-full z-40 bg-gradient-to-b from-gray-950 via-gray-950/95 to-gray-950/75 backdrop-blur-2xl border-b border-gray-900/80 px-3 sm:px-4 lg:px-12 py-2.5 flex flex-col md:flex-row items-center justify-between gap-2.5 shadow-2xl transition-all duration-300">
+    <div class="flex items-center justify-between gap-3 w-full md:w-auto md:justify-start">
+      <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+        <!-- Logo -->
+        <button type="button" onclick="setCategory('Home')" aria-label="RetroStream Home" title="RetroStream - Cinema Explorer" class="rs-tap cursor-pointer select-none hover:scale-105 transition-transform flex items-center bg-transparent border-0 p-1 shrink-0">
+          <img
+            src="logo.png"
+            alt="RetroStream - Archive Movie Explorer"
+            class="h-8 sm:h-10 w-auto object-contain drop-shadow-[0_2px_12px_rgba(220,38,38,0.5)]"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span class="hidden text-xl sm:text-2xl font-black tracking-tight text-red-600 font-cinzel">RETROSTREAM</span>
         </button>
-        <button class="nav-btn focusable" data-tab="search" tabindex="0">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-          <span>Search</span>
-        </button>
-        <button class="nav-btn focusable" data-tab="series" tabindex="0">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M8 2l4 4 4-4"/></svg>
-          <span id="nav-series-label">Series</span>
-        </button>
-        <button class="nav-btn focusable" data-tab="movies" tabindex="0">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg>
-          <span>Movies</span>
-        </button>
-        <button class="nav-btn focusable" data-tab="mylist" tabindex="0">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-          <span>My List</span>
-        </button>
-        <button class="nav-btn focusable" data-tab="settings" tabindex="0">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.42 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span>Settings</span>
-        </button>
-      </div>
-    </nav>
 
-    <!-- Main Content -->
-    <main id="main-content" class="main-content">
-      <!-- Mobile Top Header -->
-      <header class="mobile-header">
-        <div class="mobile-brand">
-          <img id="mobile-logo" src="logo.png" alt="Logo" class="mobile-logo" />
-          <span id="mobile-brand-name" class="mobile-brand-name"></span>
-        </div>
-        <button class="icon-btn focusable" onclick="App.navigate('search')" aria-label="Search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        </button>
-      </header>
-
-      <!-- Auto-Update Notification Banner -->
-      <div id="update-banner" class="update-banner hidden" role="region" aria-label="App Update">
-        <span id="update-banner-text">New version available</span>
-        <div class="update-banner-actions">
-          <a id="update-download-link" class="btn-primary focusable" target="_blank" rel="noopener noreferrer" href="#">Update Now</a>
-          <button id="update-dismiss-btn" class="btn-ghost focusable" type="button" onclick="App.dismissUpdateBanner()">Later</button>
+        <!-- Desktop/TV OTT Nav Links -->
+        <div id="desktop-categories" class="hidden md:flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400 overflow-x-auto scrollbar-hide py-1">
+          <!-- Populated dynamically -->
         </div>
       </div>
 
-      <!-- Home / Rails View -->
-      <section id="view-home" class="view active">
-        <div id="hero-container" class="hero-container"></div>
-        <div id="category-pills" class="category-pills"></div>
-        <div id="rails-container" class="rails-container"></div>
-      </section>
+      <!-- Mobile Kids Safety & Update Pills (Top Right on Mobile) -->
+      <div class="flex md:hidden items-center gap-2 shrink-0">
+        <button id="kids-mode-btn-mobile" type="button" onclick="toggleKidsMode()" aria-label="Toggle Kids Safe Mode" class="rs-tap flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border border-emerald-800/80 bg-emerald-950/40 text-emerald-300 transition-all shadow-sm whitespace-nowrap">
+          <i data-feather="shield" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span id="kids-mode-status-mobile">Safe: ON</span>
+        </button>
+      </div>
+    </div>
 
-      <!-- Search View -->
-      <section id="view-search" class="view">
-        <div class="view-header">
-          <h2>Search</h2>
-          <div class="search-box">
-            <input id="search-input" type="search" class="search-input focusable" placeholder="Movies, shows, genres..." autocomplete="off" />
-            <button id="search-clear" class="search-clear focusable" onclick="App.clearSearch()">Clear</button>
+    <!-- Search & Desktop Kids Safety -->
+    <div class="flex items-center gap-2.5 w-full md:w-auto">
+      <form id="search-form" class="relative w-full md:w-64 lg:w-72" onsubmit="handleSearchSubmit(event, 'main')">
+        <button type="submit" aria-label="Submit search" class="rs-tap-sq absolute left-1 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 transition-colors z-10 flex items-center justify-center">
+          <i data-feather="search" class="w-4 h-4"></i>
+        </button>
+        <input
+          type="text"
+          id="search-input"
+          autocomplete="off"
+          aria-label="Search movies, serials, Hindi epics"
+          placeholder="Movies, Serials, Hindi Epics ('/')"
+          class="rs-tap w-full bg-gray-900/90 border border-gray-800 text-white text-xs sm:text-sm rounded-full focus:ring-2 focus:ring-red-600 focus:border-transparent block pl-12 pr-12 py-2.5 outline-none transition-all placeholder-gray-500 hover:border-gray-700 shadow-inner"
+        />
+        <button type="button" id="clear-search-btn" aria-label="Clear search" onclick="clearSearch('main')" class="hidden rs-tap-sq absolute right-1 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white flex items-center justify-center">
+          <i data-feather="x" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Suggestions Dropdown -->
+        <div id="search-suggestions" class="absolute top-full left-0 w-full mt-2 bg-gray-900/95 backdrop-blur-xl border border-gray-800 rounded-2xl shadow-2xl hidden z-50 max-h-80 overflow-y-auto custom-scrollbar"></div>
+      </form>
+
+      <!-- Desktop/TV Kids Safety Toggle -->
+      <button id="kids-mode-btn" type="button" onclick="toggleKidsMode()" aria-label="Toggle Kids Safe Mode" class="hidden md:flex rs-tap items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-emerald-800/80 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/50 transition-all shadow-sm whitespace-nowrap shrink-0">
+        <i data-feather="shield" class="w-3.5 h-3.5 text-emerald-400"></i>
+        <span id="kids-mode-status">Safe: ON</span>
+      </button>
+    </div>
+
+    <!-- Mobile Category Selectors -->
+    <div id="mobile-categories" class="flex md:hidden w-full overflow-x-auto gap-2 pb-1 pt-0.5 scrollbar-hide">
+      <!-- Dynamic Mobile Categories -->
+    </div>
+  </nav>
+
+  <!-- MAIN OTT HOME FEED VIEW -->
+  <main id="home-view" class="pb-24 pt-40 md:pt-20 block transition-opacity duration-300 flex-grow">
+
+    <!-- AUTO-UPDATE NOTIFICATION BANNER -->
+    <div id="update-banner" class="hidden mx-4 lg:mx-12 mb-4 glass-panel rounded-2xl p-3.5 border border-red-600/50 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-gray-100">
+        <i data-feather="refresh-cw" class="w-4 h-4 text-red-500 shrink-0"></i>
+        <span id="update-banner-text">A newer version of RetroStream is available.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="update-download-btn" type="button" onclick="openUpdateDownload()" class="rs-tap px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider">Update Now</button>
+        <button type="button" onclick="dismissUpdateBanner()" aria-label="Dismiss update notification" class="rs-tap-sq px-3 py-2 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white text-xs font-bold">Dismiss</button>
+      </div>
+    </div>
+
+    <!-- BILLBOARD HERO SPOTLIGHT -->
+    <section id="billboard-hero" class="relative w-full mb-8 overflow-hidden rs-hero-stage">
+      <!-- Populated dynamically -->
+    </section>
+
+    <!-- GENRE / LANGUAGE / ERA FILTER & SORT TOOLBAR -->
+    <div id="filter-bar" class="px-4 lg:px-12 mb-6 hidden">
+      <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+            <i data-feather="sliders" class="w-3.5 h-3.5 text-red-500"></i> Filters
+          </span>
+
+          <select id="language-filter" aria-label="Filter by language" onchange="applyFiltersAndSort()" class="rs-tap bg-gray-950 border border-gray-800 text-gray-300 text-xs rounded-xl px-3 py-2 focus:ring-1 focus:ring-red-600 outline-none cursor-pointer">
+            <option value="All">All Languages</option>
+            <option value="Hindi">Hindi &amp; Sanskrit (हिंदी)</option>
+            <option value="English">English</option>
+            <option value="German">German (Deutsch)</option>
+            <option value="French">French (Français)</option>
+            <option value="Russian">Russian &amp; Soviet</option>
+            <option value="Silent">Silent / Pantomime</option>
+          </select>
+
+          <select id="era-filter" aria-label="Filter by era" onchange="applyFiltersAndSort()" class="rs-tap bg-gray-950 border border-gray-800 text-gray-300 text-xs rounded-xl px-3 py-2 focus:ring-1 focus:ring-red-600 outline-none cursor-pointer">
+            <option value="All">All Eras (Any Year)</option>
+            <option value="Silent">Silent Era (Pre-1930)</option>
+            <option value="Golden">Golden Age (1930 - 1950)</option>
+            <option value="Silver">Silver Age (1950 - 1970)</option>
+            <option value="ModernRetro">Modern Retro (Post-1970)</option>
+          </select>
+
+          <select id="sort-filter" aria-label="Sort titles" onchange="applyFiltersAndSort()" class="rs-tap bg-gray-950 border border-gray-800 text-gray-300 text-xs rounded-xl px-3 py-2 focus:ring-1 focus:ring-red-600 outline-none cursor-pointer">
+            <option value="Popular">Most Popular</option>
+            <option value="Alpha">Alphabetical (A-Z)</option>
+            <option value="Newest">Year (Newest First)</option>
+            <option value="Oldest">Year (Oldest First)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs text-gray-400">
+          <span>Showing <strong id="results-counter" class="text-red-500 font-bold">0</strong> titles</span>
+          <button id="reset-filters-btn" type="button" onclick="resetFilters()" class="hidden rs-tap px-3 py-2 text-xs uppercase font-bold text-gray-300 hover:text-red-400 underline">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HORIZONTAL OTT RAILS CONTAINER (Home Feed Mode) -->
+    <div id="ott-rails-feed" class="space-y-8 px-4 lg:px-12">
+      <!-- Dynamic horizontal rails -->
+    </div>
+
+    <!-- EXPANDED GRID VIEW (Category / Search Active Mode) -->
+    <div id="grid-view-section" class="px-4 lg:px-12 hidden">
+      <div class="flex items-center justify-between mb-6">
+        <h2 id="grid-title" class="text-xl md:text-2xl font-black text-gray-100 tracking-tight flex items-center gap-2 font-cinzel w-full">
+          <span class="w-1.5 h-6 bg-red-600 rounded-full shadow-lg shadow-red-600/50"></span> Collection
+        </h2>
+      </div>
+      <!-- Popular Quick Search Pills (Active in Search Mode) -->
+      <div id="search-quick-pills" class="hidden flex-wrap items-center gap-2 mb-6 text-xs">
+        <span class="text-gray-500 font-bold uppercase tracking-wider text-[11px] flex items-center gap-1">
+          <i data-feather="compass" class="w-3.5 h-3.5 text-red-500"></i> Popular Searches:
+        </span>
+        <button type="button" onclick="quickSearch('Mahabharat')" class="rs-tap px-3.5 py-2 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Mahabharat</button>
+        <button type="button" onclick="quickSearch('Ramayan')" class="rs-tap px-3.5 py-2 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Ramayan</button>
+        <button type="button" onclick="quickSearch('Sherlock Holmes')" class="rs-tap px-3.5 py-2 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Sherlock Holmes</button>
+        <button type="button" onclick="quickSearch('Film Noir')" class="rs-tap px-3.5 py-2 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Film Noir</button>
+        <button type="button" onclick="quickSearch('Charlie Chaplin')" class="rs-tap px-3.5 py-2 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Chaplin</button>
+        <button type="button" onclick="quickSearch('German Expressionism')" class="rs-tap px-3.5 py-2 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Expressionism</button>
+        <button type="button" onclick="quickSearch('Horror')" class="rs-tap px-3.5 py-2 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-red-600 transition-colors">Classic Horror</button>
+      </div>
+      <div id="media-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 lg:gap-6">
+        <!-- Loaded Items -->
+      </div>
+    </div>
+  </main>
+
+  <!-- FULL-SCREEN CINEMA / PLAYER OVERLAY VIEW -->
+  <div id="details-view" class="hidden fixed inset-0 z-50 bg-gray-950 overflow-y-auto flex flex-col custom-scrollbar">
+
+    <!-- Cinema Top Bar -->
+    <div class="sticky top-0 z-40 bg-gray-950/95 backdrop-blur-2xl border-b border-gray-900 p-3 sm:p-4 flex items-center justify-between shadow-2xl">
+      <div class="flex items-center gap-3 sm:gap-4 max-w-[1800px] mx-auto w-full">
+        <button type="button" id="details-back-btn" onclick="closeDetailsView()" aria-label="Back to Browse" class="rs-tap flex items-center gap-2 text-gray-200 hover:text-white hover:bg-gray-900 transition-all bg-gray-950 border border-gray-800 px-3.5 sm:px-4 py-2 rounded-full font-bold shadow-md text-xs sm:text-sm group shrink-0">
+          <i data-feather="arrow-left" class="w-4 h-4"></i>
+          <span>Back</span>
+        </button>
+
+        <h2 id="details-header-title" class="text-xs sm:text-base md:text-lg font-bold truncate text-gray-200 ml-1 flex-grow font-cinzel"></h2>
+
+        <!-- Detail View Live Search -->
+        <div class="relative w-36 sm:w-56 md:w-72 shrink-0">
+          <form id="details-search-form" class="relative w-full" onsubmit="handleSearchSubmit(event, 'details')">
+            <button type="submit" aria-label="Submit search" class="rs-tap-sq absolute left-1 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 transition-colors z-10 flex items-center justify-center">
+              <i data-feather="search" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+            </button>
+            <input
+              type="text"
+              id="details-search-input"
+              autocomplete="off"
+              aria-label="Search movies in player"
+              placeholder="Search..."
+              class="rs-tap w-full bg-gray-900/90 border border-gray-800 text-white text-xs rounded-full focus:ring-2 focus:ring-red-600 outline-none pl-11 pr-10 py-2 transition-all placeholder-gray-500"
+            />
+            <button type="button" id="details-clear-search-btn" aria-label="Clear search" onclick="clearSearch('details')" class="hidden rs-tap-sq absolute right-1 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white flex items-center justify-center">
+              <i data-feather="x" class="w-3.5 h-3.5"></i>
+            </button>
+
+            <div id="details-search-suggestions" class="absolute top-full right-0 w-64 sm:w-80 mt-2 bg-gray-900/95 backdrop-blur-xl border border-gray-800 rounded-2xl shadow-2xl hidden z-50 max-h-80 overflow-y-auto custom-scrollbar"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cinema Content Stage -->
+    <div class="flex flex-col max-w-[1800px] mx-auto w-full p-4 lg:p-6 gap-5 flex-grow">
+      <div id="details-main-area" class="flex flex-col flex-grow w-full max-w-5xl mx-auto transition-all duration-500 gap-5">
+
+        <!-- Stream Container -->
+        <div id="details-player-wrapper" class="scroll-mt-24">
+          <div id="details-player-container" class="relative w-full aspect-video bg-black rounded-3xl overflow-hidden shadow-2xl border border-gray-900">
+            <!-- Video / Embed stream -->
           </div>
         </div>
-        <div id="search-results" class="poster-grid"></div>
-      </section>
 
-      <!-- Series / Movies Grid View -->
-      <section id="view-grid" class="view">
-        <div class="view-header">
-          <h2 id="grid-title">Browse</h2>
-          <div id="grid-filters" class="category-pills"></div>
-        </div>
-        <div id="grid-results" class="poster-grid"></div>
-        <div class="grid-load-more">
-          <button id="load-more-btn" class="btn-secondary focusable" onclick="App.loadMoreGrid()" style="display:none;">Load More</button>
-        </div>
-      </section>
+        <!-- PLAYER MODE, FULLSCREEN & EPISODE / CHAPTER DRAWER -->
+        <div id="details-episode-toolbar" class="glass-panel rounded-3xl p-4 sm:p-5 lg:p-6 flex flex-col gap-4 shadow-xl border border-red-900/30">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-900/80 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-black uppercase text-red-500 tracking-wider flex items-center gap-1.5 bg-red-950/60 px-3 py-1.5 rounded-xl border border-red-900/60">
+                <i data-feather="layers" class="w-4 h-4"></i>
+                <span id="episode-drawer-heading">Stream &amp; Episodes</span>
+              </span>
+              <span id="episode-count-badge" class="text-xs text-gray-400 font-bold"></span>
+            </div>
 
-      <!-- My List View -->
-      <section id="view-mylist" class="view">
-        <div class="view-header">
-          <h2>My List &amp; Continue Watching</h2>
-        </div>
-        <div id="mylist-results" class="poster-grid"></div>
-      </section>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-1 bg-gray-950 p-1 rounded-xl border border-gray-800 text-xs font-bold">
+                <button type="button" id="player-mode-direct" onclick="setPlayerMode('direct')" class="rs-tap px-3 py-2 rounded-lg bg-red-600 text-white transition-all">Direct Video</button>
+                <button type="button" id="player-mode-embed" onclick="setPlayerMode('embed')" class="rs-tap px-3 py-2 rounded-lg text-gray-300 hover:text-white transition-all">Cloud Embed</button>
+              </div>
+              <button type="button" id="player-fullscreen-btn" onclick="togglePlayerFullscreen()" aria-label="Toggle Fullscreen Player" class="rs-tap flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-950 border border-gray-800 hover:border-red-600 text-gray-100 text-xs font-bold transition-all">
+                <i data-feather="maximize" class="w-4 h-4 text-red-500"></i>
+                <span id="player-fullscreen-label">Fullscreen</span>
+              </button>
+            </div>
+          </div>
 
-      <!-- Settings View -->
-      <section id="view-settings" class="view">
-        <div class="view-header">
-          <h2>Settings</h2>
+          <!-- Episode Select & Navigation (Hidden automatically for single-part films) -->
+          <div id="episode-controls-body" class="hidden flex-col gap-3">
+            <div class="flex items-center gap-2 w-full">
+              <button type="button" id="prev-episode-btn" onclick="navigateEpisode(-1)" aria-label="Previous Episode" class="rs-tap-sq p-3 rounded-xl bg-gray-950 border border-gray-800 hover:border-red-600 text-gray-300 disabled:opacity-30 transition-all flex items-center justify-center" title="Previous Episode">
+                <i data-feather="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <select id="episode-select-dropdown" aria-label="Select episode" onchange="handleEpisodeSelect(this.value)" class="rs-tap bg-gray-950 border border-gray-800 text-gray-100 text-xs rounded-xl px-3 py-2.5 outline-none focus:ring-1 focus:ring-red-600 w-full truncate cursor-pointer font-medium"></select>
+              <button type="button" id="next-episode-btn" onclick="navigateEpisode(1)" aria-label="Next Episode" class="rs-tap-sq p-3 rounded-xl bg-gray-950 border border-gray-800 hover:border-red-600 text-gray-300 disabled:opacity-30 transition-all flex items-center justify-center" title="Next Episode">
+                <i data-feather="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Hotstar-Style Episode Thumbnail Carousel -->
+            <div id="hotstar-episode-cards" class="flex gap-3 overflow-x-auto scrollbar-hide py-2"></div>
+          </div>
         </div>
-        <div id="settings-panel" class="settings-panel"></div>
-      </section>
-    </main>
+
+        <!-- VIDEO SPEED CONTROLS -->
+        <div id="playback-speed-toolbar" class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider flex items-center gap-1.5 mr-1">
+              <i data-feather="play-circle" class="w-4 h-4 text-red-500"></i> Speed:
+            </span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setVideoSpeed(0.5)" class="speed-btn rs-tap px-3 py-2 text-xs bg-gray-950 border border-gray-800 hover:border-red-600 rounded-lg text-gray-300 font-medium transition-colors">0.5x</button>
+              <button type="button" onclick="setVideoSpeed(0.75)" class="speed-btn rs-tap px-3 py-2 text-xs bg-gray-950 border border-gray-800 hover:border-red-600 rounded-lg text-gray-300 font-medium transition-colors">0.75x</button>
+              <button type="button" onclick="setVideoSpeed(1.0)" class="speed-btn rs-tap px-3 py-2 text-xs bg-red-600/20 border border-red-600 rounded-lg text-red-400 font-bold transition-colors">Normal</button>
+              <button type="button" onclick="setVideoSpeed(1.25)" class="speed-btn rs-tap px-3 py-2 text-xs bg-gray-950 border border-gray-800 hover:border-red-600 rounded-lg text-gray-300 font-medium transition-colors">1.25x</button>
+              <button type="button" onclick="setVideoSpeed(1.5)" class="speed-btn rs-tap px-3 py-2 text-xs bg-gray-950 border border-gray-800 hover:border-red-600 rounded-lg text-gray-300 font-medium transition-colors">1.5x</button>
+              <button type="button" onclick="setVideoSpeed(2.0)" class="speed-btn rs-tap px-3 py-2 text-xs bg-gray-950 border border-gray-800 hover:border-red-600 rounded-lg text-gray-300 font-medium transition-colors">2x</button>
+            </div>
+          </div>
+          <div id="current-playing-title" class="text-xs text-gray-300 font-bold truncate max-w-full sm:max-w-xs"></div>
+        </div>
+
+        <!-- Metadata Description and Tags -->
+        <div id="details-meta-container" class="glass-panel rounded-3xl p-5 lg:p-8 shadow-2xl"></div>
+
+        <!-- MORE LIKE THIS (RECOMMENDATION RAIL) -->
+        <div id="related-media-section" class="flex flex-col gap-4 glass-panel rounded-3xl p-5 lg:p-8 shadow-2xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-900 pb-3 gap-2">
+            <h3 class="font-bold text-lg text-white flex items-center gap-2 font-cinzel">
+              <i data-feather="film" class="w-5 h-5 text-red-500"></i> More Like This
+            </h3>
+            <div id="related-criteria-badge" class="text-xs text-gray-400 font-semibold flex items-center gap-1.5"></div>
+          </div>
+          <div id="related-media-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 pt-2"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- Player & Detail Modal -->
-  <div id="player-modal" class="player-modal hidden" role="dialog" aria-modal="true">
-    <div class="player-topbar">
-      <button id="modal-back-btn" class="btn-ghost focusable" onclick="App.closeModal()">← Back</button>
-      <div class="player-title-wrap">
-        <h3 id="modal-title">Title</h3>
-        <span id="modal-meta" class="modal-meta"></span>
+  <!-- Floating Back to Top Button -->
+  <button
+    type="button"
+    id="back-to-top-btn"
+    onclick="scrollToTopSmooth()"
+    aria-label="Back to top"
+    title="Back to Top"
+    class="btn-hidden rs-tap-sq fixed bottom-6 right-6 z-40 p-3.5 rounded-full bg-red-600/90 hover:bg-red-600 text-white shadow-[0_4px_24px_rgba(220,38,38,0.5)] border border-red-500/40 backdrop-blur-md hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center"
+  >
+    <i data-feather="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- Global Footer -->
+  <footer id="main-footer" class="bg-gray-950 py-8 px-4 border-t border-gray-900/80 text-center text-gray-400 text-xs mt-auto z-30 relative block">
+    <div class="max-w-5xl mx-auto flex flex-col items-center gap-4">
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button type="button" onclick="setCategory('Home')" class="rs-tap px-3 py-2 hover:text-red-500 transition-colors">Browse</button>
+        <button type="button" onclick="setCategory('Devotional & Epics')" class="rs-tap px-3 py-2 hover:text-red-500 transition-colors">Devotional Epics</button>
+        <button type="button" onclick="setCategory('TV Serials')" class="rs-tap px-3 py-2 hover:text-red-500 transition-colors">TV Serials</button>
+        <button type="button" onclick="setCategory('Hindi Classics')" class="rs-tap px-3 py-2 hover:text-red-500 transition-colors">हिंदी सिनेमा</button>
+        <button type="button" onclick="setCategory('World Cinema')" class="rs-tap px-3 py-2 hover:text-red-500 transition-colors">World Cinema</button>
+        <button type="button" onclick="setCategory('My List')" class="rs-tap px-3 py-2 hover:text-red-500 transition-colors">Favourites</button>
       </div>
-      <button id="modal-fullscreen-btn" class="btn-secondary focusable" type="button" onclick="App.toggleFullscreen()">⛶ Fullscreen</button>
-      <button id="modal-external-btn" class="btn-secondary focusable" type="button" onclick="App.openExternalPlayer()">↗ External</button>
-      <button id="modal-watchlist-btn" class="btn-secondary focusable" onclick="App.toggleModalWatchlist()">+ My List</button>
-    </div>
 
-    <div id="player-stage" class="player-stage">
-      <iframe id="player-iframe" src="about:blank" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-      <video id="player-video" class="hidden" controls autoplay playsinline webkit-playsinline preload="metadata"></video>
-      <button id="stage-exit-fs-btn" class="stage-fs-exit focusable" type="button" onclick="App.toggleFullscreen()">✕ Exit Fullscreen</button>
-      <div id="player-loading" class="player-loading">Loading stream...</div>
-    </div>
+      <p class="text-gray-500">
+        Streamed via public domain archives indexed from Internet Archive (<span id="footer-app-version" class="text-gray-300 font-bold">v1.2.0</span>).
+      </p>
 
-    <div class="player-controls-bar">
-      <div class="control-group">
-        <span class="control-label">Servers:</span>
-        <div id="server-list" class="pill-row"></div>
-      </div>
-      <div id="lang-group" class="control-group" style="display:none;">
-        <span class="control-label">Audio:</span>
-        <div id="lang-list" class="pill-row"></div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button type="button" id="check-updates-btn" onclick="checkForUpdates(true)" class="rs-tap inline-flex items-center gap-1.5 bg-gray-900 hover:bg-gray-800 border border-gray-800 hover:border-red-600 text-gray-200 px-4 py-2 rounded-full text-xs font-bold transition-all">
+          <i data-feather="refresh-cw" class="w-3.5 h-3.5 text-red-500"></i>
+          <span id="update-status-text">Check for Updates</span>
+        </button>
       </div>
     </div>
+  </footer>
 
-    <div id="episode-controls" class="episode-controls" style="display:none;">
-      <div class="season-row">
-        <label for="season-select">Season:</label>
-        <select id="season-select" class="focusable select-input"></select>
-      </div>
-      <div id="episode-list" class="episode-list"></div>
-    </div>
-
-    <div class="modal-overview-wrap">
-      <p id="modal-overview" class="modal-overview"></p>
-    </div>
-  </div>
-
-  <script src="site-config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

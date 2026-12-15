@@ -1,17 +1,22 @@
 package com.retrostream.tv;
 
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageInfo;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.widget.FrameLayout;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebChromeClient;
+import org.json.JSONObject;
 
 public class MainActivity extends BridgeActivity {
     private View customView;
@@ -19,19 +24,80 @@ public class MainActivity extends BridgeActivity {
     private FrameLayout fullscreenContainer;
     private int originalSystemUiVisibility;
 
+    public class RetroNativeBridge {
+        @JavascriptInterface
+        public String getAppInfo() {
+            JSONObject obj = new JSONObject();
+            try {
+                PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+                obj.put("versionName", pi.versionName != null ? pi.versionName : "1.2.0");
+                obj.put("versionCode", pi.getLongVersionCode());
+                obj.put("packageName", getPackageName());
+                obj.put("variant", "android-tv");
+            } catch (Exception ignored) {}
+            return obj.toString();
+        }
+
+        @JavascriptInterface
+        public void enterFullscreenOrientation() {
+            runOnUiThread(() -> setImmersiveFullscreen(true));
+        }
+
+        @JavascriptInterface
+        public void exitFullscreenOrientation() {
+            runOnUiThread(() -> setImmersiveFullscreen(false));
+        }
+
+        @JavascriptInterface
+        public void openExternalUrl(String url) {
+            if (url == null) return;
+            String trimmed = url.trim();
+            if (!trimmed.startsWith("https://") && !trimmed.startsWith("http://")) return;
+            runOnUiThread(() -> {
+                try {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(trimmed));
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(intent);
+                } catch (Exception ignored) {}
+            });
+        }
+    }
+
+    private void setImmersiveFullscreen(boolean enable) {
+        View decor = getWindow().getDecorView();
+        if (enable) {
+            originalSystemUiVisibility = decor.getSystemUiVisibility();
+            decor.setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            );
+        } else {
+            decor.setSystemUiVisibility(originalSystemUiVisibility);
+        }
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
         WebView wv = getBridge().getWebView();
         if (wv != null) {
+            wv.setBackgroundColor(Color.parseColor("#030712"));
+            wv.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
             WebSettings ws = wv.getSettings();
             ws.setMediaPlaybackRequiresUserGesture(false);
             ws.setDomStorageEnabled(true);
             ws.setJavaScriptEnabled(true);
+            ws.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
             ws.setSupportMultipleWindows(false);
             ws.setJavaScriptCanOpenWindowsAutomatically(false);
             wv.setFocusable(true);
             wv.setFocusableInTouchMode(true);
+            wv.addJavascriptInterface(new RetroNativeBridge(), "RetroNative");
             wv.requestFocus();
 
             wv.setWebChromeClient(new BridgeWebChromeClient(getBridge()) {
@@ -43,7 +109,7 @@ public class MainActivity extends BridgeActivity {
                     customView = view;
                     customViewCallback = callback;
                     ViewGroup decor = (ViewGroup) getWindow().getDecorView();
-                    originalSystemUiVisibility = decor.getSystemUiVisibility();
+                    setImmersiveFullscreen(true);
 
                     fullscreenContainer = new FrameLayout(MainActivity.this);
                     fullscreenContainer.setBackgroundColor(Color.BLACK);
@@ -57,15 +123,6 @@ public class MainActivity extends BridgeActivity {
                         ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.MATCH_PARENT
                     ));
-                    decor.setSystemUiVisibility(
-                        View.SYSTEM_UI_FLAG_FULLSCREEN
-                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                        | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                        | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    );
-                    setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
                     fullscreenContainer.requestFocus();
                 }
 
@@ -77,8 +134,7 @@ public class MainActivity extends BridgeActivity {
                         decor.removeView(fullscreenContainer);
                         fullscreenContainer = null;
                     }
-                    decor.setSystemUiVisibility(originalSystemUiVisibility);
-                    setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+                    setImmersiveFullscreen(false);
                     if (customViewCallback != null) {
                         customViewCallback.onCustomViewHidden();
                         customViewCallback = null;
@@ -113,7 +169,7 @@ public class MainActivity extends BridgeActivity {
             }
             WebView wv = getBridge().getWebView();
             if (wv != null) {
-                wv.evaluateJavascript("(function(){ return window.__capHandleBack ? window.__capHandleBack() : 'EXIT'; })();", val -> {
+                wv.evaluateJavascript("(function(){ return window.__retroHandleBack ? window.__retroHandleBack() : 'EXIT'; })();", val -> {
                     if (val == null || val.contains("EXIT")) {
                         runOnUiThread(() -> finish());
                     }
@@ -126,10 +182,12 @@ public class MainActivity extends BridgeActivity {
                 code == KeyEvent.KEYCODE_MEDIA_PLAY ||
                 code == KeyEvent.KEYCODE_MEDIA_PAUSE ||
                 code == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD ||
-                code == KeyEvent.KEYCODE_MEDIA_REWIND)) {
+                code == KeyEvent.KEYCODE_MEDIA_REWIND ||
+                code == KeyEvent.KEYCODE_MEDIA_NEXT ||
+                code == KeyEvent.KEYCODE_MEDIA_PREVIOUS)) {
             WebView wv = getBridge().getWebView();
             if (wv != null) {
-                wv.evaluateJavascript("window.__capMediaKey && window.__capMediaKey(" + code + ");", null);
+                wv.evaluateJavascript("window.__retroMediaKey && window.__retroMediaKey(" + code + ");", null);
                 return true;
             }
         }
