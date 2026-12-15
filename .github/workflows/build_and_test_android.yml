@@ -69,25 +69,27 @@ jobs:
 
       - name: Analyze APKs with Reverse-Engineer-Everything & Craft-Anything
         run: |
-          mkdir -p analysis-reports
+          mkdir -p analysis-reports /tmp/ree /tmp/craft
           curl -fsSL "https://github.com/mrsandipmandal/reverse-engineer-everything/releases/download/v0.0.3/ree_0.0.3_linux_amd64.tar.gz" -o /tmp/ree.tar.gz
-          tar -xzf /tmp/ree.tar.gz -C /tmp
-          REE_BIN="$(find /tmp -name ree -type f | head -n1)"
+          tar -xzf /tmp/ree.tar.gz -C /tmp/ree
+          REE_BIN="$(find /tmp/ree -name ree -type f | head -n1)"
           chmod +x "$REE_BIN"
           "$REE_BIN" version --json > analysis-reports/ree_version.json
           "$REE_BIN" analyze out-apks/Retrostream-smartphone.apk --json > analysis-reports/ree_smartphone.json
           "$REE_BIN" analyze out-apks/Retrostream-android-tv.apk --json > analysis-reports/ree_tv.json
           "$REE_BIN" inventory out-apks/Retrostream-smartphone.apk --limit 100 > analysis-reports/ree_smartphone_inventory.txt || true
 
-          CRAFT_URL="$(curl -fsSL https://api.github.com/repos/storytold/craft-anything/releases | python3 -c "import sys,json; r=json.load(sys.stdin)[0]; print(next(a['browser_download_url'] for a in r['assets'] if a['name'].endswith('linux-x86_64.tar.gz')))")"
-          curl -fsSL "$CRAFT_URL" -o /tmp/craft.tar.gz
-          mkdir -p /tmp/craft
-          tar -xzf /tmp/craft.tar.gz -C /tmp/craft
-          CRAFT_CLI="$(find /tmp/craft -name 'craft-anything-cli' -type f | head -n1 || true)"
-          if [ -n "$CRAFT_CLI" ]; then
-            chmod +x "$CRAFT_CLI"
-            "$CRAFT_CLI" --json triage out-apks/Retrostream-smartphone.apk > analysis-reports/craft_smartphone.json 2>&1 || true
-            "$CRAFT_CLI" --json triage out-apks/Retrostream-android-tv.apk > analysis-reports/craft_tv.json 2>&1 || true
+          CRAFT_URL="$(curl -fsSL https://api.github.com/repos/storytold/craft-anything/releases | python3 -c "import sys,json; rels=json.load(sys.stdin); print(next((a['browser_download_url'] for r in rels for a in r.get('assets',[]) if a['name'].endswith('linux-x86_64.tar.gz')), ''))")"
+          if [ -n "$CRAFT_URL" ]; then
+            curl -fsSL "$CRAFT_URL" -o /tmp/craft.tar.gz
+            tar -xzf /tmp/craft.tar.gz -C /tmp/craft
+            CRAFT_CLI="$(find /tmp/craft -name 'craft-anything-cli' -type f | head -n1 || true)"
+            if [ -n "$CRAFT_CLI" ]; then
+              chmod +x "$CRAFT_CLI"
+              "$CRAFT_CLI" --json commands > analysis-reports/craft_commands.json 2>&1 || true
+              "$CRAFT_CLI" --json core-target-open out-apks/Retrostream-smartphone.apk > analysis-reports/craft_smartphone.json 2>&1 || true
+              "$CRAFT_CLI" --json core-target-open out-apks/Retrostream-android-tv.apk > analysis-reports/craft_tv.json 2>&1 || true
+            fi
           fi
           ls -lh analysis-reports/
 
