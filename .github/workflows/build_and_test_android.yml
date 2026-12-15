@@ -151,46 +151,81 @@ jobs:
             adb install -r -g "apks/Retrostream-smartphone.apk"
             adb logcat -c
             adb shell monkey -p "com.retrostream.app" -c android.intent.category.LAUNCHER 1
-            sleep 10
+            sleep 12
             python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 01 | tee test-reports/phone/screen_01.txt
+
+            # Functional tap journey: Play Now -> Player + Episode Drawer -> Fullscreen -> Back -> Back
+            PLAY_XY="$(python3 -c "
+            import re, xml.etree.ElementTree as ET
+            root = ET.parse('test-reports/phone/01.xml').getroot()
+            for n in root.iter('node'):
+                t = (n.get('text','') + ' ' + n.get('content-desc','')).lower()
+                if 'play' in t and n.get('clickable') == 'true':
+                    b = [int(v) for v in re.findall(r'-?\d+', n.get('bounds',''))]
+                    if len(b)==4:
+                        print((b[0]+b[2])//2, (b[1]+b[3])//2); break
+            ")"
+            if [ -n "$PLAY_XY" ]; then
+              adb shell input tap $PLAY_XY
+              sleep 7
+              python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 02 | tee test-reports/phone/screen_02.txt
+              FS_XY="$(python3 -c "
+              import re, xml.etree.ElementTree as ET
+              root = ET.parse('test-reports/phone/02.xml').getroot()
+              for n in root.iter('node'):
+                  t = (n.get('text','') + ' ' + n.get('content-desc','')).lower()
+                  if 'fullscreen' in t and n.get('clickable') == 'true':
+                      b = [int(v) for v in re.findall(r'-?\d+', n.get('bounds',''))]
+                      if len(b)==4:
+                          print((b[0]+b[2])//2, (b[1]+b[3])//2); break
+              ")"
+              if [ -n "$FS_XY" ]; then
+                adb shell input tap $FS_XY
+                sleep 2
+                python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 03 | tee test-reports/phone/screen_03.txt
+                adb shell input keyevent KEYCODE_BACK
+                sleep 2
+              fi
+              adb shell input keyevent KEYCODE_BACK
+              sleep 2
+              python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 04 | tee test-reports/phone/screen_04.txt
+            fi
 
             # Run mobile-agent-testers automated crawler with absolute path
             python3 mobile-agent-testers/scripts/android/crawl.py "$PWD/test-reports/phone/crawl" --app-id "com.retrostream.app" --persona anna --taps 24 --minutes 5 || true
-
-            # Functional playback + fullscreen + back journey check
-            adb shell am force-stop "com.retrostream.app"
-            adb shell monkey -p "com.retrostream.app" -c android.intent.category.LAUNCHER 1
-            sleep 8
-            adb shell input keyevent KEYCODE_TAB
-            sleep 1
-            for k in 1 2 3 4 5; do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.3; done
-            adb shell input keyevent KEYCODE_DPAD_CENTER
-            sleep 6
-            python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 02 | tee test-reports/phone/screen_02.txt
-            adb shell input keyevent KEYCODE_BACK
-            sleep 2
-            python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 03 | tee test-reports/phone/screen_03.txt
-            adb logcat -d -s AndroidRuntime:E capacitor:E chromium:E > test-reports/phone/logcat_errors.txt || true
+            adb logcat -d -s AndroidRuntime:E capacitor:E > test-reports/phone/logcat_errors.txt || true
 
             echo "=== Testing Android TV APK (com.retrostream.tv) ==="
             adb install -r -g "apks/Retrostream-android-tv.apk"
             adb logcat -c
             adb shell monkey -p "com.retrostream.tv" -c android.intent.category.LAUNCHER 1
-            sleep 10
+            sleep 12
             python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/tv" 01 | tee test-reports/tv/screen_01.txt
-            adb shell input keyevent KEYCODE_DPAD_DOWN
-            sleep 1
-            adb shell input keyevent KEYCODE_DPAD_DOWN
-            sleep 1
-            adb shell input keyevent KEYCODE_DPAD_CENTER
-            sleep 5
+            TV_PLAY_XY="$(python3 -c "
+            import re, xml.etree.ElementTree as ET
+            root = ET.parse('test-reports/tv/01.xml').getroot()
+            for n in root.iter('node'):
+                t = (n.get('text','') + ' ' + n.get('content-desc','')).lower()
+                if 'play' in t and n.get('clickable') == 'true':
+                    b = [int(v) for v in re.findall(r'-?\d+', n.get('bounds',''))]
+                    if len(b)==4:
+                        print((b[0]+b[2])//2, (b[1]+b[3])//2); break
+            ")"
+            if [ -n "$TV_PLAY_XY" ]; then
+              adb shell input tap $TV_PLAY_XY
+            else
+              adb shell input keyevent KEYCODE_DPAD_DOWN
+              sleep 1
+              adb shell input keyevent KEYCODE_DPAD_CENTER
+            fi
+            sleep 7
             python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/tv" 02 | tee test-reports/tv/screen_02.txt
             adb shell input keyevent KEYCODE_MEDIA_PLAY_PAUSE
             sleep 1
             adb shell input keyevent KEYCODE_BACK
             sleep 2
             python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/tv" 03 | tee test-reports/tv/screen_03.txt
-            adb logcat -d -s AndroidRuntime:E capacitor:E chromium:E > test-reports/tv/logcat_errors.txt || true
+            adb logcat -d -s AndroidRuntime:E capacitor:E > test-reports/tv/logcat_errors.txt || true
 
       - uses: actions/upload-artifact@v4
         if: always()

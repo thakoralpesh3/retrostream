@@ -31,6 +31,11 @@ body {
 .custom-scrollbar::-webkit-scrollbar-thumb { background: #374151; border-radius: 9999px; }
 
 /* Missing dynamic Tailwind utilities from raw capture */
+.pl-12 { padding-left: 3.25rem !important; }
+.pr-12 { padding-right: 3.25rem !important; }
+.pl-11 { padding-left: 3rem !important; }
+.pr-10 { padding-right: 2.75rem !important; }
+.flex-grow { flex-grow: 1; }
 .aspect-\[2\/3\] { aspect-ratio: 2 / 3; }
 .aspect-\[16\/10\] { aspect-ratio: 16 / 10; }
 .col-span-full { grid-column: 1 / -1; }
@@ -51,10 +56,12 @@ body {
 }
 .top10-rank-num {
   font-family: "Bebas Neue", Impact, sans-serif;
-  line-height: 0.82;
-  -webkit-text-stroke: 4px #dc2626;
+  line-height: 0.85;
+  -webkit-text-stroke: 3px #dc2626;
   color: #030712;
-  text-shadow: 0 0 16px rgba(220, 38, 38, 0.4);
+  text-shadow: 0 0 16px rgba(220, 38, 38, 0.45);
+  margin-right: -8px;
+  z-index: 20;
 }
 #back-to-top-btn { transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
 #back-to-top-btn.btn-hidden { opacity: 0; pointer-events: none; transform: translateY(20px) scale(0.9); }
@@ -88,23 +95,26 @@ body.is-tv-mode button:focus, body.is-tv-mode a:focus, body.is-tv-mode input:foc
 }
 
 /* JioHotstar-style adaptive screen sizing: Phone -> Tablet -> Android TV / 4K */
-.rs-hero-stage { height: clamp(320px, 52vh, 620px); }
+.rs-hero-stage { height: clamp(320px, 50vh, 560px); }
 .rs-card-poster { width: clamp(132px, 34vw, 180px); }
 .rs-card-cw { width: clamp(180px, 52vw, 236px); }
 .rs-card-top10 { width: clamp(205px, 58vw, 260px); }
 
 @media (min-width: 640px) {
-  .rs-hero-stage { height: clamp(380px, 58vh, 660px); }
+  .rs-hero-stage { height: clamp(320px, 52vh, 560px); }
   .rs-card-poster { width: clamp(150px, 20vw, 190px); }
   .rs-card-cw { width: clamp(200px, 28vw, 250px); }
   .rs-card-top10 { width: clamp(230px, 30vw, 280px); }
 }
 @media (min-width: 1024px) {
   html { font-size: clamp(15px, 1.05vw, 20px); }
-  .rs-hero-stage { height: clamp(420px, 64vh, 720px); }
+  .rs-hero-stage { height: clamp(340px, 56vh, 540px); }
   .rs-card-poster { width: clamp(165px, 14vw, 215px); }
   .rs-card-cw { width: clamp(220px, 20vw, 280px); }
   .rs-card-top10 { width: clamp(250px, 22vw, 310px); }
+}
+@media (orientation: landscape) and (max-height: 760px) {
+  .rs-hero-stage { height: clamp(260px, 56vh, 410px); }
 }
 
 /* Native + Pseudo Fullscreen Player */

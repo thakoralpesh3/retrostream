@@ -91,10 +91,10 @@
     { name: 'My List', icon: 'heart', collection: '_watchlist' },
   ];
 
-  // Exact curated Archive.org seeds from retrostream.gt.tc
+  // Curated Archive.org seeds verified live with MP4 streams
   const CURATED_ARCHIVE_SEEDS = [
     {
-      identifier: 'Mahabharat1988',
+      identifier: 'mahabharat-1988-tv-series',
       title: 'Mahabharat (1988 TV Series)',
       description: 'The complete 94-episode epic directed by B.R. Chopra, depicting the dynastic struggle and the battle of Kurukshetra. Experience the revered Indian television serial restored from archival preservation reels.',
       year: '1988',
@@ -174,7 +174,7 @@
       subject: 'Flash Gordon; Buster Crabbe; Serial; Cliffhanger; Sci-Fi; Adventure',
     },
     {
-      identifier: 'night_of_the_living_dead',
+      identifier: 'Night.Of.The.Living.Dead_1080p',
       title: 'Night of the Living Dead',
       description: "George A. Romero's 1968 landmark horror film where radiation from a fallen satellite causes the recently deceased to rise as flesh-eating ghouls.",
       year: '1968',
@@ -185,7 +185,7 @@
       subject: 'Horror; Sci-Fi; Cult Classic; Zombie; Romero',
     },
     {
-      identifier: 'Charade_1963',
+      identifier: 'charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie',
       title: 'Charade (1963)',
       description: 'Regina Lampert falls for the charming Peter Joshua in Paris, only to find three men pursuing a fortune her late husband stole. Starring Cary Grant and Audrey Hepburn.',
       year: '1963',
@@ -196,7 +196,7 @@
       subject: 'Mystery; Romance; Cary Grant; Audrey Hepburn; French Setting; Thriller',
     },
     {
-      identifier: 'Metropolis1927',
+      identifier: 'metropolis-1927-english-titles',
       title: 'Metropolis (1927)',
       description: "Fritz Lang's pioneering German expressionist science-fiction masterpiece depicting a dystopian future where workers and city planners clash.",
       year: '1927',
@@ -207,7 +207,7 @@
       subject: 'Sci-Fi; German Expressionism; Fritz Lang; Silent Cinema; World Cinema',
     },
     {
-      identifier: 'Plan_9_from_Outer_Space_1959',
+      identifier: '774-plan-9-from-outer-space',
       title: 'Plan 9 from Outer Space',
       description: "Ed Wood's legendary vintage cult sci-fi picture where extraterrestrials implement a plot to resurrect earth's dead to halt human nuclear development.",
       year: '1959',
@@ -229,10 +229,10 @@
       subject: 'Animation; Superman; Fleischer Studios; Golden Age',
     },
     {
-      identifier: 'sherlock_holmes_terror_by_night',
-      title: 'Terror by Night - Sherlock Holmes',
-      description: 'Sherlock Holmes and Dr. Watson are hired to guard the Star of Rhodesia diamond aboard a train to Scotland, starring Basil Rathbone and Nigel Bruce.',
-      year: '1946',
+      identifier: 'secret_weapon',
+      title: 'Sherlock Holmes and the Secret Weapon (1942)',
+      description: 'Sherlock Holmes and Dr. Watson protect a revolutionary bombsight inventor from Moriarty, starring Basil Rathbone and Nigel Bruce.',
+      year: '1942',
       downloads: 870000,
       collection: 'feature_films',
       genre: 'serial',
@@ -240,7 +240,7 @@
       subject: 'Sherlock Holmes; Basil Rathbone; Mystery; Detective; Crime; Episodic Serial',
     },
     {
-      identifier: 'A_Trip_to_the_Moon_1902',
+      identifier: 'ATripToTheMoonGeorgeMelies',
       title: 'A Trip to the Moon (Le Voyage dans la Lune)',
       description: "Georges Méliès' historic 1902 French adventure film following astronomy explorers who travel to the Moon in a cannon-propelled capsule.",
       year: '1902',
@@ -251,10 +251,10 @@
       subject: 'Silent Cinema; Georges Melies; Science Fiction; French Classic; World Cinema',
     },
     {
-      identifier: 'popeye_meets_sinbad_the_sailor',
-      title: 'Popeye the Sailor Meets Sindbad the Sailor',
-      description: 'Classic 1936 Fleischer Color Special short film featuring Popeye, Olive Oyl, and Bluto as Sindbad on an island of roaring monsters.',
-      year: '1936',
+      identifier: 'Popeye_forPresident',
+      title: 'Popeye for President (1956)',
+      description: 'Classic Fleischer/Famous Studios Popeye cartoon where Popeye and Bluto campaign head-to-head for Olive Oyl’s vote.',
+      year: '1956',
       downloads: 790000,
       collection: 'animationandcartoons',
       genre: 'animation',
@@ -262,7 +262,7 @@
       subject: 'Popeye; Cartoon; Animation; Fleischer; Color Classic',
     },
     {
-      identifier: 'The_General_Buster_Keaton_1926',
+      identifier: 'The_General_Buster_Keaton',
       title: 'The General (1926)',
       description: "Buster Keaton's comedy epic set during the American Civil War, famed for its breathtaking train chases, stunt craft, and deadpan timing.",
       year: '1926',
@@ -317,7 +317,7 @@
       subject: 'Lon Chaney; Silent Horror; Opera; Universal Classics',
     },
     {
-      identifier: 'betty_boop_snow_white_1933',
+      identifier: 'bb_snow_white',
       title: 'Betty Boop in Snow-White (1933)',
       description: 'Fleischer Studios masterpiece featuring Cab Calloway performing St. James Infirmary Blues in surreal vintage rotoscope animation.',
       year: '1933',
@@ -328,7 +328,7 @@
       subject: 'Betty Boop; Cab Calloway; Jazz; Animation; Fleischer',
     },
     {
-      identifier: 'the_little_shop_of_horrors_1960',
+      identifier: 'The_Little_Shop_of_Horrors.mpeg',
       title: 'The Little Shop of Horrors (1960)',
       description: "Roger Corman's cult black comedy regarding a meek florist assistant who raises a blood-drinking carnivorous plant.",
       year: '1960',
@@ -339,7 +339,7 @@
       subject: 'Comedy Horror; Roger Corman; Jack Nicholson; Cult Cinema',
     },
     {
-      identifier: 'Angel_and_the_Badman_1947',
+      identifier: 'angel_and_the_badman',
       title: 'Angel and the Badman (1947)',
       description: 'John Wayne stars as an injured gunslinger nursed back to health by a Quaker family, forcing him to choose between the path of peace and his outlaw past.',
       year: '1947',
@@ -350,7 +350,7 @@
       subject: 'Western; John Wayne; Gunslinger; Romance; Frontier',
     },
     {
-      identifier: 'house_on_haunted_hill_1959',
+      identifier: 'house_on_haunted_hill_ipod',
       title: 'House on Haunted Hill (1959)',
       description: 'William Castle eerie thriller starring Vincent Price as eccentric millionaire Frederick Loren, offering $10,000 to five guests if they survive a night in a haunted house.',
       year: '1959',
@@ -361,7 +361,7 @@
       subject: 'Vincent Price; William Castle; Haunted House; Horror; Thriller',
     },
     {
-      identifier: 'The_Gold_Rush_1925',
+      identifier: 'the-gold-rush-film-1925',
       title: 'The Gold Rush (1925)',
       description: "Charlie Chaplin's iconic comedy following the Little Tramp seeking fortune in the Klondike gold fields, featuring the legendary roll dance and boot feast.",
       year: '1925',
@@ -372,7 +372,7 @@
       subject: 'Charlie Chaplin; Silent Comedy; Little Tramp; Klondike; Gold Rush',
     },
     {
-      identifier: 'gullivers_travels_1939',
+      identifier: 'LesVoyagesDeGulliver1939',
       title: "Gulliver's Travels (1939)",
       description: "Fleischer Studios' magnificent full-length Technicolor animated feature adaptation of Jonathan Swift's immortal classic tale of Lilliput.",
       year: '1939',
@@ -383,7 +383,7 @@
       subject: 'Gullivers Travels; Fleischer Studios; Technicolor; Classic Animation',
     },
     {
-      identifier: 'santa_fe_trail_1940',
+      identifier: 'Santa_Fe_Trail_movie',
       title: 'Santa Fe Trail (1940)',
       description: 'Errol Flynn and Ronald Reagan star as West Point graduates assigned to Fort Leavenworth, facing the conflict leading into the American frontier.',
       year: '1940',
@@ -394,7 +394,7 @@
       subject: 'Western; Errol Flynn; Ronald Reagan; Frontier; Adventure',
     },
     {
-      identifier: 'd_o_a_1950',
+      identifier: 'doa-1950_202506',
       title: 'D.O.A. (1950)',
       description: "Rudolph Maté's relentless film noir masterpiece following an accountant who has been poisoned with a lethal toxin and has only 24 hours to find his murderer.",
       year: '1950',
@@ -961,6 +961,22 @@
     }
   };
 
+  function seedMatchesCategory(seed, catName) {
+    if (!catName || catName === 'Home') return true;
+    const t = toSafeStr(seed.title), s = toSafeStr(seed.subject), g = toSafeStr(seed.genre), l = toSafeStr(seed.language), c = toSafeStr(seed.collection);
+    if (catName === 'Devotional & Epics') return Boolean(seed.isDevotional || g === 'devotional' || s.includes('devotional') || s.includes('mythology'));
+    if (catName === 'TV Serials') return g === 'serial' || c.includes('classic_tv');
+    if (catName === 'Hindi Classics') return l.includes('hindi') || s.includes('hindi');
+    if (catName === 'World Cinema') return g === 'world' || l.includes('german') || l.includes('french') || l.includes('russian');
+    if (catName === 'Movies') return c.includes('feature_films') || g !== 'serial';
+    if (catName === 'Animation') return g === 'animation' || c.includes('animation');
+    if (catName === 'Mystery & Noir') return g === 'mystery' || s.includes('mystery') || s.includes('noir');
+    if (catName === 'Westerns') return g === 'western' || s.includes('western');
+    if (catName === 'Sci-Fi & Cult') return g === 'scifi' || g === 'horror' || c.includes('scifi');
+    if (catName === 'Silent Era') return c.includes('silent') || (parseInt(seed.year, 10) && parseInt(seed.year, 10) < 1930);
+    return true;
+  }
+
   // --- ARCHIVE DATA RETRIEVAL ---
   async function fetchArchiveData(catName, search) {
     if (currentController) currentController.abort();
@@ -978,7 +994,14 @@
       return;
     }
 
-    if (globalItems.length === 0 || search || catName !== 'Home') {
+    const instantSeeds = search
+      ? CURATED_ARCHIVE_SEEDS.filter((seed) => calculateSearchRelevance(seed, search) > 15)
+      : CURATED_ARCHIVE_SEEDS.filter((seed) => seedMatchesCategory(seed, catName));
+
+    if (instantSeeds.length > 0 && catName !== 'Home' && !search) {
+      globalItems = instantSeeds;
+      renderCategoryFeed(catName, search);
+    } else if (globalItems.length === 0 || search || catName !== 'Home') {
       renderSkeletons(catName, search);
     }
 
@@ -1029,23 +1052,20 @@
         });
       }
 
-      const idSet = new Set(fetchedDocs.map((d) => d.identifier));
-      const matchedSeeds = CURATED_ARCHIVE_SEEDS.filter((seed) => {
-        if (!search) return true;
-        return calculateSearchRelevance(seed, search) > 15;
-      });
-      matchedSeeds.forEach((seed) => {
-        if (!idSet.has(seed.identifier)) fetchedDocs.unshift(seed);
-      });
+      const matchedSeeds = search
+        ? CURATED_ARCHIVE_SEEDS.filter((seed) => calculateSearchRelevance(seed, search) > 15)
+        : CURATED_ARCHIVE_SEEDS.filter((seed) => seedMatchesCategory(seed, catName));
+      const seedIds = new Set(matchedSeeds.map((s) => s.identifier));
+      const mergedDocs = [...matchedSeeds, ...fetchedDocs.filter((d) => !seedIds.has(d.identifier))];
 
-      globalItems = fetchedDocs.length > 0 ? fetchedDocs : search ? [] : [...CURATED_ARCHIVE_SEEDS];
+      globalItems = mergedDocs.length > 0 ? mergedDocs : search ? [] : [...CURATED_ARCHIVE_SEEDS];
       memoryCache.set(cacheKey, globalItems);
       renderCategoryFeed(catName, search);
     } catch (error) {
       if (error.name === 'AbortError') return;
       globalItems = search
         ? CURATED_ARCHIVE_SEEDS.filter((seed) => calculateSearchRelevance(seed, search) > 15)
-        : [...CURATED_ARCHIVE_SEEDS];
+        : CURATED_ARCHIVE_SEEDS.filter((seed) => seedMatchesCategory(seed, catName));
       renderCategoryFeed(catName, search);
     }
   }
@@ -1264,9 +1284,9 @@
               type="button"
               onclick="openDetails('${escapeAttribute(item.identifier)}')"
               aria-label="Top ${idx + 1}: ${cleanT}"
-              class="rs-card-top10 group relative flex items-center shrink-0 cursor-pointer select-none transition-transform duration-300 hover:scale-105 mr-4 bg-transparent border-0 p-0 text-left"
+              class="rs-card-top10 group relative flex items-center shrink-0 cursor-pointer select-none transition-transform duration-300 hover:scale-105 mr-4 bg-transparent border-0 pl-2 pr-0 py-0 text-left"
             >
-              <span class="top10-rank-num text-[96px] sm:text-[132px] font-black -mr-5 sm:-mr-7 z-10 select-none">${idx + 1}</span>
+              <span class="top10-rank-num text-[76px] sm:text-[110px] font-black -mr-2 sm:-mr-3 z-20 select-none shrink-0">${idx + 1}</span>
               <div class="relative aspect-[2/3] w-36 sm:w-44 rounded-2xl overflow-hidden bg-gray-900 border border-gray-800 shadow-xl group-hover:border-red-600 transition-colors">
                 <img src="${imgUrl}" onerror="handleImageError(this)" loading="lazy" alt="${cleanT}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                 <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent to-transparent"></div>
@@ -2051,7 +2071,10 @@
     // Dismiss startup loader smoothly once initial UI is painted
     const loader = document.getElementById('startup-loader');
     if (loader) {
-      setTimeout(() => loader.classList.add('is-done'), 320);
+      setTimeout(() => {
+        loader.classList.add('is-done');
+        setTimeout(() => { loader.style.display = 'none'; }, 350);
+      }, 180);
     }
 
     // Real-time background Archive.org sync + Auto-update check
