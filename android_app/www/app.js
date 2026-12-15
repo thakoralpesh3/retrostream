@@ -1150,7 +1150,7 @@
           <p class="text-gray-300 text-xs sm:text-sm lg:text-base mb-5 line-clamp-3 max-w-2xl leading-relaxed drop-shadow">${desc}</p>
 
           <div class="flex flex-wrap items-center gap-3">
-            <button type="button" onclick="openDetails('${escapeAttribute(featured.identifier)}')" aria-label="Play ${cleanText(featured.title)}" class="rs-tap inline-flex items-center gap-2.5 bg-red-600 hover:bg-red-700 text-white px-7 py-3 rounded-full font-bold transition-all shadow-xl hover:scale-105 text-xs sm:text-sm uppercase tracking-wider">
+            <button id="hero-play-btn" type="button" onclick="openDetails('${escapeAttribute(featured.identifier)}')" aria-label="Play ${cleanText(featured.title)}" class="rs-tap inline-flex items-center gap-2.5 bg-red-600 hover:bg-red-700 text-white px-7 py-3 rounded-full font-bold transition-all shadow-xl hover:scale-105 text-xs sm:text-sm uppercase tracking-wider">
               <i data-feather="play" class="w-4 h-4"></i> Play Now
             </button>
             <button type="button" onclick="toggleWatchlist('${escapeAttribute(featured.identifier)}', event)" aria-label="${isFav ? 'Remove from Favourites' : 'Add to Favourites'}" class="rs-tap inline-flex items-center gap-2 bg-gray-900/90 hover:bg-gray-800 border border-gray-700 text-gray-100 hover:text-white px-5 py-3 rounded-full font-bold transition-all shadow-lg text-xs sm:text-sm uppercase tracking-wider">
@@ -1971,8 +1971,10 @@
     const active = document.activeElement;
     const cur = items.find((x) => x.el === active);
     if (!cur) {
-      items[0].el.focus();
-      items[0].el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      const heroBtn = document.getElementById('hero-play-btn');
+      const initialTarget = (heroBtn && items.some((x) => x.el === heroBtn)) ? heroBtn : items[0].el;
+      initialTarget.focus();
+      initialTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       return;
     }
     const cx = cur.r.left + cur.r.width / 2;
@@ -2073,7 +2075,13 @@
     if (loader) {
       setTimeout(() => {
         loader.classList.add('is-done');
-        setTimeout(() => { loader.style.display = 'none'; }, 350);
+        setTimeout(() => {
+          loader.style.display = 'none';
+          if (APP_VARIANT === 'android-tv' && (!document.activeElement || document.activeElement === document.body)) {
+            const heroBtn = document.getElementById('hero-play-btn');
+            if (heroBtn) heroBtn.focus({ preventScroll: true });
+          }
+        }, 350);
       }, 180);
     }
 
