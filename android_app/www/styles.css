@@ -117,6 +117,11 @@ body.is-tv-mode button:focus, body.is-tv-mode a:focus, body.is-tv-mode input:foc
   .rs-hero-stage { height: clamp(260px, 56vh, 410px); }
 }
 
+@media (min-width: 768px) {
+  .rs-nav-left, #desktop-categories { flex: 1 1 0%; min-width: 0; }
+  #search-form { width: clamp(11rem, 22vw, 17rem); flex-shrink: 0; }
+}
+
 /* Native + Pseudo Fullscreen Player */
 #details-player-container.rs-pseudo-fs {
   position: fixed !important; inset: 0 !important; z-index: 9998 !important;

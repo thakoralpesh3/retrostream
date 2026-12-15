@@ -179,9 +179,11 @@ jobs:
           FS_XY="$(python3 /tmp/find_btn.py test-reports/phone/02.xml fullscreen)"
           echo "FS_XY=$FS_XY"
           if [ -n "$FS_XY" ]; then adb shell input tap $FS_XY; fi
-          sleep 2
+          sleep 4
           python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 03 | tee test-reports/phone/screen_03.txt
 
+          GOT_IT="$(python3 /tmp/find_btn.py test-reports/phone/03.xml 'got it')"
+          if [ -n "$GOT_IT" ]; then adb shell input tap $GOT_IT; sleep 1; fi
           if [ -n "$FS_XY" ]; then adb shell input keyevent KEYCODE_BACK; sleep 2; fi
           adb shell input keyevent KEYCODE_BACK
           sleep 2
