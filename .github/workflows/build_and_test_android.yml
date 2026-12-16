@@ -189,6 +189,11 @@ jobs:
           sleep 2
           python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 04 | tee test-reports/phone/screen_04.txt
 
+          UPD_XY="$(python3 /tmp/find_btn.py test-reports/phone/04.xml 'check for app updates')"
+          echo "UPD_XY=$UPD_XY"
+          if [ -n "$UPD_XY" ]; then adb shell input tap $UPD_XY; sleep 3; fi
+          python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 05 | tee test-reports/phone/screen_05.txt
+
           # Automated mobile-agent-testers crawler (retry once if cold launcher timing interrupted initial monkey start)
           sleep 2
           python3 mobile-agent-testers/scripts/android/crawl.py "$PWD/test-reports/phone/crawl" --app-id "com.retrostream.app" --persona anna --taps 24 --minutes 5 || true

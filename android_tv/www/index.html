@@ -43,7 +43,10 @@
       </div>
 
       <!-- Mobile Kids Safety & Update Pills (Top Right on Mobile) -->
-      <div class="flex md:hidden items-center gap-2 shrink-0">
+      <div class="flex md:hidden items-center gap-1.5 shrink-0">
+        <button id="header-update-btn-mobile" type="button" onclick="checkForUpdates(true)" aria-label="Check for app updates" title="Check for app updates" class="rs-tap-sq flex items-center justify-center rounded-full border border-gray-800 bg-gray-900/90 text-gray-200 hover:border-red-600 transition-all shadow-sm">
+          <i data-feather="refresh-cw" class="w-4 h-4 text-red-500"></i>
+        </button>
         <button id="kids-mode-btn-mobile" type="button" onclick="toggleKidsMode()" aria-label="Toggle Kids Safe Mode" class="rs-tap flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border border-emerald-800/80 bg-emerald-950/40 text-emerald-300 transition-all shadow-sm whitespace-nowrap">
           <i data-feather="shield" class="w-3.5 h-3.5 text-emerald-400"></i>
           <span id="kids-mode-status-mobile">Safe: ON</span>
@@ -75,7 +78,11 @@
         <div id="search-suggestions" class="absolute top-full left-0 w-full mt-2 bg-gray-900/95 backdrop-blur-xl border border-gray-800 rounded-2xl shadow-2xl hidden z-50 max-h-80 overflow-y-auto custom-scrollbar"></div>
       </form>
 
-      <!-- Desktop/TV Kids Safety Toggle -->
+      <!-- Desktop/TV Update & Kids Safety Toggles -->
+      <button id="header-update-btn" type="button" onclick="checkForUpdates(true)" aria-label="Check for app updates" title="Check for app updates" class="hidden md:flex rs-tap items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border border-gray-800 bg-gray-900/90 text-gray-200 hover:border-red-600 transition-all shadow-sm whitespace-nowrap shrink-0">
+        <i data-feather="refresh-cw" class="w-3.5 h-3.5 text-red-500"></i>
+        <span id="header-update-label">Updates</span>
+      </button>
       <button id="kids-mode-btn" type="button" onclick="toggleKidsMode()" aria-label="Toggle Kids Safe Mode" class="hidden md:flex rs-tap items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-emerald-800/80 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/50 transition-all shadow-sm whitespace-nowrap shrink-0">
         <i data-feather="shield" class="w-3.5 h-3.5 text-emerald-400"></i>
         <span id="kids-mode-status">Safe: ON</span>
@@ -330,7 +337,7 @@
       </div>
 
       <p class="text-gray-500">
-        Streamed via public domain archives indexed from Internet Archive (<span id="footer-app-version" class="text-gray-300 font-bold">v1.2.0</span>).
+        Streamed via public domain archives indexed from Internet Archive (<span id="footer-app-version" class="text-gray-300 font-bold">v1.2.1</span>).
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-2.5">

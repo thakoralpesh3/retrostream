@@ -30,7 +30,7 @@ public class MainActivity extends BridgeActivity {
             JSONObject obj = new JSONObject();
             try {
                 PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
-                obj.put("versionName", pi.versionName != null ? pi.versionName : "1.2.0");
+                obj.put("versionName", pi.versionName != null ? pi.versionName : "1.2.1");
                 obj.put("versionCode", pi.getLongVersionCode());
                 obj.put("packageName", getPackageName());
                 obj.put("variant", "smartphone");

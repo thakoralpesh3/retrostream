@@ -2,12 +2,14 @@
   'use strict';
 
   const GITHUB_REPO = 'thakoralpesh3/retrostream';
-  let APP_VERSION = '1.2.0';
+  let APP_VERSION = '1.2.1';
+  let APP_VERSION_CODE = 4;
   let APP_VARIANT = 'smartphone';
   try {
     if (window.RetroNative && typeof window.RetroNative.getAppInfo === 'function') {
       const info = JSON.parse(window.RetroNative.getAppInfo() || '{}');
       if (info.versionName) APP_VERSION = info.versionName;
+      if (info.versionCode) APP_VERSION_CODE = Number(info.versionCode) || APP_VERSION_CODE;
       if (info.variant) APP_VARIANT = info.variant;
     }
   } catch (e) {}
@@ -546,17 +548,46 @@
     return 0;
   }
 
+  function setUpdateHeaderIndicator(labelText, hasUpdate) {
+    const deskLabel = document.getElementById('header-update-label');
+    const deskBtn = document.getElementById('header-update-btn');
+    const mobBtn = document.getElementById('header-update-btn-mobile');
+    if (deskLabel) deskLabel.textContent = labelText;
+    [deskBtn, mobBtn].forEach((btn) => {
+      if (!btn) return;
+      btn.classList.toggle('border-red-500', hasUpdate);
+      btn.classList.toggle('bg-red-950/50', hasUpdate);
+    });
+  }
+
+  function showUpdateBannerMessage(message, showDownloadBtn) {
+    const banner = document.getElementById('update-banner');
+    const txt = document.getElementById('update-banner-text');
+    const dlBtn = document.getElementById('update-download-btn');
+    if (txt) txt.textContent = message;
+    if (dlBtn) dlBtn.classList.toggle('hidden', !showDownloadBtn);
+    if (banner) {
+      banner.classList.remove('hidden');
+      banner.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }
+
   window.checkForUpdates = async function (manual = false) {
     const statusEl = document.getElementById('update-status-text');
-    if (manual && statusEl) statusEl.textContent = 'Checking for updates...';
+    if (manual) {
+      if (statusEl) statusEl.textContent = 'Checking for updates...';
+      setUpdateHeaderIndicator('Checking...', false);
+    }
     try {
       let latestVer = '';
+      let latestCode = 0;
       let dlUrl = '';
       try {
         const res = await fetch(`https://raw.githubusercontent.com/${GITHUB_REPO}/main/version.json?t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
           latestVer = data.version || '';
+          latestCode = Number(data.versionCode) || 0;
           const dls = data.downloads || {};
           dlUrl = dls[APP_VARIANT] || dls.smartphone || data.releaseUrl || `https://github.com/${GITHUB_REPO}`;
         }
@@ -567,24 +598,38 @@
         if (relRes.ok) {
           const rel = await relRes.json();
           latestVer = (rel.tag_name || '').replace(/^v/i, '');
-          dlUrl = rel.html_url || `https://github.com/${GITHUB_REPO}/releases`;
+          const assets = Array.isArray(rel.assets) ? rel.assets : [];
+          const apkHint = APP_VARIANT === 'android-tv' ? 'android-tv' : 'smartphone';
+          const matched = assets.find((a) => String(a.name || '').toLowerCase().includes(apkHint))
+            || assets.find((a) => String(a.name || '').toLowerCase().endsWith('.apk'));
+          dlUrl = (matched && matched.browser_download_url) || rel.html_url || `https://github.com/${GITHUB_REPO}/releases`;
         }
       }
 
       if (!latestVer) throw new Error('Unavailable');
 
-      if (compareVersions(latestVer, APP_VERSION) > 0) {
+      const hasNewerVersion = compareVersions(latestVer, APP_VERSION) > 0 || (latestCode > APP_VERSION_CODE && compareVersions(latestVer, APP_VERSION) >= 0);
+      if (hasNewerVersion) {
         updateDownloadUrl = dlUrl;
-        const banner = document.getElementById('update-banner');
-        const txt = document.getElementById('update-banner-text');
-        if (txt) txt.textContent = `RetroStream v${latestVer} is available (installed: v${APP_VERSION})`;
-        if (banner) banner.classList.remove('hidden');
+        showUpdateBannerMessage(`RetroStream v${latestVer} is available (installed: v${APP_VERSION})`, true);
         if (statusEl) statusEl.textContent = `Update v${latestVer} Ready`;
+        setUpdateHeaderIndicator(`Update v${latestVer}`, true);
+        return { status: 'update-available', currentVersion: APP_VERSION, latestVersion: latestVer, versionCode: latestCode || APP_VERSION_CODE, downloadUrl: dlUrl };
       } else {
         if (statusEl) statusEl.textContent = `Up to date (v${APP_VERSION})`;
+        setUpdateHeaderIndicator('Up to date', false);
+        if (manual) {
+          showUpdateBannerMessage(`You are on the latest version (RetroStream v${APP_VERSION}).`, false);
+        }
+        return { status: 'up-to-date', currentVersion: APP_VERSION, latestVersion: latestVer, versionCode: latestCode || APP_VERSION_CODE, downloadUrl: dlUrl };
       }
     } catch (e) {
       if (statusEl) statusEl.textContent = manual ? `Offline (v${APP_VERSION})` : `v${APP_VERSION} • Check Updates`;
+      setUpdateHeaderIndicator('Updates', false);
+      if (manual) {
+        showUpdateBannerMessage(`Could not check for updates right now. Installed: v${APP_VERSION}.`, false);
+      }
+      return { status: 'error', currentVersion: APP_VERSION, latestVersion: '', versionCode: APP_VERSION_CODE, downloadUrl: '' };
     }
   };
 
