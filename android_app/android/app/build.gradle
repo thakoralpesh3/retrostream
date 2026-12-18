@@ -25,6 +25,8 @@ android {
                 keyAlias System.getenv("RETROSTREAM_KEY_ALIAS")
                 keyPassword System.getenv("RETROSTREAM_KEY_PASS")
                 storeType "PKCS12"
+                enableV1Signing = true
+                enableV2Signing = true
             }
         }
     }

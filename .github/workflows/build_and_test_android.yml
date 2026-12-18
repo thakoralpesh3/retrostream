@@ -84,6 +84,11 @@ jobs:
           mkdir -p out-apks
           cp android_app/android/app/build/outputs/apk/release/app-release.apk "out-apks/Retrostream-smartphone.apk"
           cp android_tv/android/app/build/outputs/apk/release/app-release.apk "out-apks/Retrostream-android-tv.apk"
+          APKSIGNER="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -name apksigner -type f | sort -V | tail -n1 || true)"
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --print-certs "out-apks/Retrostream-smartphone.apk"
+            "$APKSIGNER" verify --print-certs "out-apks/Retrostream-android-tv.apk"
+          fi
           keytool -printcert -jarfile "out-apks/Retrostream-smartphone.apk" | grep -E "Owner:|SHA256:"
           keytool -printcert -jarfile "out-apks/Retrostream-android-tv.apk" | grep -E "Owner:|SHA256:"
           ls -lh out-apks/
