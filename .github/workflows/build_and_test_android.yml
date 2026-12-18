@@ -230,9 +230,8 @@ jobs:
           adb install -r -g "apks/Retrostream-smartphone.apk"
           adb shell monkey -p "com.retrostream.app" -c android.intent.category.LAUNCHER 1
           /tmp/wait_ready.sh "com.retrostream.app"
-          adb shell uiautomator dump /data/local/tmp/reinstall_gate.xml >/dev/null 2>&1 || true
-          adb exec-out cat /data/local/tmp/reinstall_gate.xml > /tmp/reinstall_gate.xml 2>/dev/null || true
-          /tmp/pass_age_gate.sh "/tmp/reinstall_gate.xml"
+          /tmp/pass_age_gate.sh "/tmp/ready.xml"
+          sleep 2
           python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 05 | tee test-reports/phone/screen_05.txt
 
           # Automated mobile-agent-testers crawler
