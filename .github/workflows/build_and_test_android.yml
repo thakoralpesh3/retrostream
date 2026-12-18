@@ -94,20 +94,26 @@ jobs:
           ls -lh out-apks/
 
       - name: Analyze APKs with Reverse-Engineer-Everything & Craft-Anything
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p analysis-reports /tmp/ree /tmp/craft
-          curl -fsSL "https://github.com/mrsandipmandal/reverse-engineer-everything/releases/download/v0.0.3/ree_0.0.3_linux_amd64.tar.gz" -o /tmp/ree.tar.gz
-          tar -xzf /tmp/ree.tar.gz -C /tmp/ree
-          REE_BIN="$(find /tmp/ree -name ree -type f | head -n1)"
-          chmod +x "$REE_BIN"
-          "$REE_BIN" version --json > analysis-reports/ree_version.json
-          "$REE_BIN" analyze out-apks/Retrostream-smartphone.apk --json > analysis-reports/ree_smartphone.json
-          "$REE_BIN" analyze out-apks/Retrostream-android-tv.apk --json > analysis-reports/ree_tv.json
-          "$REE_BIN" inventory out-apks/Retrostream-smartphone.apk --limit 100 > analysis-reports/ree_smartphone_inventory.txt || true
+          if curl -fsSL --connect-timeout 15 --max-time 60 --retry 2 "https://github.com/mrsandipmandal/reverse-engineer-everything/releases/download/v0.0.3/ree_0.0.3_linux_amd64.tar.gz" -o /tmp/ree.tar.gz; then
+            tar -xzf /tmp/ree.tar.gz -C /tmp/ree
+            REE_BIN="$(find /tmp/ree -name ree -type f | head -n1 || true)"
+            if [ -n "$REE_BIN" ]; then
+              chmod +x "$REE_BIN"
+              "$REE_BIN" version --json > analysis-reports/ree_version.json || true
+              "$REE_BIN" analyze out-apks/Retrostream-smartphone.apk --json > analysis-reports/ree_smartphone.json || true
+              "$REE_BIN" analyze out-apks/Retrostream-android-tv.apk --json > analysis-reports/ree_tv.json || true
+              "$REE_BIN" inventory out-apks/Retrostream-smartphone.apk --limit 100 > analysis-reports/ree_smartphone_inventory.txt || true
+            fi
+          else
+            echo '{"warning":"ree download timed out"}' > analysis-reports/ree_warning.json
+          fi
 
-          CRAFT_URL="$(curl -fsSL https://api.github.com/repos/storytold/craft-anything/releases | python3 -c "import sys,json; rels=json.load(sys.stdin); print(next((a['browser_download_url'] for r in rels for a in r.get('assets',[]) if a['name'].endswith('linux-x86_64.tar.gz')), ''))")"
-          if [ -n "$CRAFT_URL" ]; then
-            curl -fsSL "$CRAFT_URL" -o /tmp/craft.tar.gz
+          CRAFT_URL="$(curl -fsSL --connect-timeout 15 --max-time 45 --retry 2 -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/storytold/craft-anything/releases | python3 -c "import sys,json; rels=json.load(sys.stdin); print(next((a['browser_download_url'] for r in rels for a in r.get('assets',[]) if a['name'].endswith('linux-x86_64.tar.gz')), ''))" || true)"
+          if [ -n "$CRAFT_URL" ] && curl -fsSL --connect-timeout 15 --max-time 60 --retry 2 "$CRAFT_URL" -o /tmp/craft.tar.gz; then
             tar -xzf /tmp/craft.tar.gz -C /tmp/craft
             CRAFT_CLI="$(find /tmp/craft -name 'craft-anything-cli' -type f | head -n1 || true)"
             if [ -n "$CRAFT_CLI" ]; then
