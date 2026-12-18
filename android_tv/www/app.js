@@ -2,8 +2,8 @@
   'use strict';
 
   const GITHUB_REPO = 'thakoralpesh3/retrostream';
-  let APP_VERSION = '1.2.1';
-  let APP_VERSION_CODE = 4;
+  let APP_VERSION = '1.2.2';
+  let APP_VERSION_CODE = 5;
   let APP_VARIANT = 'smartphone';
   try {
     if (window.RetroNative && typeof window.RetroNative.getAppInfo === 'function') {
@@ -647,20 +647,72 @@
     if (banner) banner.classList.add('hidden');
   };
 
-  // --- PERSISTENCE ---
+  // --- PERSISTENCE (WebView localStorage + Native SharedPreferences Backup) ---
+  function savePersistentItem(key, serializedValue) {
+    try {
+      localStorage.setItem(key, serializedValue);
+    } catch (e) {}
+    try {
+      if (window.RetroNative && typeof window.RetroNative.saveState === 'function') {
+        window.RetroNative.saveState(key, serializedValue);
+      }
+    } catch (e) {}
+  }
+
+  function loadPersistentItem(key, legacyKey = null) {
+    let val = null;
+    try {
+      val = localStorage.getItem(key);
+      if (!val && legacyKey) val = localStorage.getItem(legacyKey);
+    } catch (e) {}
+    if (!val) {
+      try {
+        if (window.RetroNative && typeof window.RetroNative.loadState === 'function') {
+          const nativeVal = window.RetroNative.loadState(key) || (legacyKey ? window.RetroNative.loadState(legacyKey) : '');
+          if (nativeVal) {
+            val = nativeVal;
+            try { localStorage.setItem(key, nativeVal); } catch (e) {}
+          }
+        }
+      } catch (e) {}
+    }
+    return val;
+  }
+
   function loadWatchlistAndContinueWatching() {
     try {
-      const stored = localStorage.getItem('retrostream_watchlist');
+      const stored = loadPersistentItem('retrostream_watchlist');
       watchlist = stored ? JSON.parse(stored) : [];
     } catch (e) {
       watchlist = [];
     }
     try {
-      const storedCW = localStorage.getItem('retrostream_continue_watching') || localStorage.getItem('retrostream_history');
+      const storedCW = loadPersistentItem('retrostream_continue_watching', 'retrostream_history');
       continueWatchingList = storedCW ? JSON.parse(storedCW) : [];
     } catch (e) {
       continueWatchingList = [];
     }
+    try {
+      const storedKids = loadPersistentItem('retrostream_kids_mode');
+      if (storedKids === 'true' || storedKids === 'false') {
+        isKidsMode = storedKids === 'true';
+      }
+    } catch (e) {}
+  }
+
+  function applyKidsModeUI() {
+    ['kids-mode-status', 'kids-mode-status-mobile'].forEach((id) => {
+      const span = document.getElementById(id);
+      if (span) span.textContent = isKidsMode ? 'Safe: ON' : 'Safe: OFF';
+    });
+    ['kids-mode-btn', 'kids-mode-btn-mobile'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      const hiddenMob = id === 'kids-mode-btn' ? 'hidden md:flex ' : 'flex md:hidden ';
+      btn.className = isKidsMode
+        ? `${hiddenMob}rs-tap items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-emerald-800/80 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/50 transition-all shadow-sm whitespace-nowrap shrink-0`
+        : `${hiddenMob}rs-tap items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-gray-800 bg-gray-900 text-gray-300 hover:border-gray-700 transition-all shadow-sm whitespace-nowrap shrink-0`;
+    });
   }
 
   function saveToContinueWatching(item, episodeTitle = null) {
@@ -678,9 +730,7 @@
     continueWatchingList = continueWatchingList.filter((h) => h.identifier !== item.identifier);
     continueWatchingList.unshift(cwItem);
     if (continueWatchingList.length > 30) continueWatchingList.pop();
-    try {
-      localStorage.setItem('retrostream_continue_watching', JSON.stringify(continueWatchingList));
-    } catch (e) {}
+    savePersistentItem('retrostream_continue_watching', JSON.stringify(continueWatchingList));
 
     if (currentCategory === 'Home' && !currentSearch && globalItems.length > 0) {
       renderOttRails(globalItems);
@@ -690,9 +740,7 @@
   window.removeFromContinueWatching = function (identifier, event) {
     if (event) event.stopPropagation();
     continueWatchingList = continueWatchingList.filter((h) => h.identifier !== identifier);
-    try {
-      localStorage.setItem('retrostream_continue_watching', JSON.stringify(continueWatchingList));
-    } catch (e) {}
+    savePersistentItem('retrostream_continue_watching', JSON.stringify(continueWatchingList));
     if (currentCategory === 'Home' && !currentSearch && globalItems.length > 0) {
       renderOttRails(globalItems);
     }
@@ -710,9 +758,7 @@
         CURATED_ARCHIVE_SEEDS.find((s) => s.identifier === identifier);
       if (item) watchlist.unshift(item);
     }
-    try {
-      localStorage.setItem('retrostream_watchlist', JSON.stringify(watchlist));
-    } catch (e) {}
+    savePersistentItem('retrostream_watchlist', JSON.stringify(watchlist));
 
     if (currentCategory === 'My List') {
       globalItems = [...watchlist];
@@ -733,18 +779,8 @@
 
   window.toggleKidsMode = function () {
     isKidsMode = !isKidsMode;
-    ['kids-mode-status', 'kids-mode-status-mobile'].forEach((id) => {
-      const span = document.getElementById(id);
-      if (span) span.textContent = isKidsMode ? 'Safe: ON' : 'Safe: OFF';
-    });
-    ['kids-mode-btn', 'kids-mode-btn-mobile'].forEach((id) => {
-      const btn = document.getElementById(id);
-      if (!btn) return;
-      const hiddenMob = id === 'kids-mode-btn' ? 'hidden md:flex ' : 'flex md:hidden ';
-      btn.className = isKidsMode
-        ? `${hiddenMob}rs-tap items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-emerald-800/80 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/50 transition-all shadow-sm whitespace-nowrap shrink-0`
-        : `${hiddenMob}rs-tap items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-gray-800 bg-gray-900 text-gray-300 hover:border-gray-700 transition-all shadow-sm whitespace-nowrap shrink-0`;
-    });
+    savePersistentItem('retrostream_kids_mode', String(isKidsMode));
+    applyKidsModeUI();
     fetchArchiveData(currentCategory, currentSearch);
   };
 
@@ -1996,9 +2032,70 @@
     else window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // --- 18+ STARTUP AGE VERIFICATION GATE ---
+  let isAgeGateVerifiedThisLaunch = false;
+
+  function setAppShellHiddenForAgeGate(hidden) {
+    const navEl = document.querySelector('nav[aria-label="Primary Navigation"]');
+    [navEl, homeView, mainFooter].forEach((el) => {
+      if (!el) return;
+      if (hidden) el.setAttribute('aria-hidden', 'true');
+      else el.removeAttribute('aria-hidden');
+    });
+  }
+
+  function showAgeGateModal() {
+    const modal = document.getElementById('age-gate-modal');
+    if (!modal || isAgeGateVerifiedThisLaunch) return;
+    setAppShellHiddenForAgeGate(true);
+    modal.classList.remove('hidden');
+    window.handleAgeCheckboxChange();
+    const cb = document.getElementById('age-gate-checkbox');
+    if (cb) cb.focus({ preventScroll: true });
+  }
+
+  window.handleAgeCheckboxChange = function () {
+    const cb = document.getElementById('age-gate-checkbox');
+    const btn = document.getElementById('age-gate-enter-btn');
+    const err = document.getElementById('age-gate-error');
+    const checked = Boolean(cb && cb.checked);
+    if (checked && err) err.classList.add('hidden');
+    if (btn) {
+      btn.className = checked
+        ? 'rs-tap w-full py-3.5 px-6 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider bg-red-600 hover:bg-red-700 text-white border border-red-500 transition-all shadow-xl'
+        : 'rs-tap w-full py-3.5 px-6 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider bg-gray-800 text-gray-300 border border-gray-700 transition-all shadow-xl';
+    }
+  };
+
+  window.submitAgeGate = function () {
+    const cb = document.getElementById('age-gate-checkbox');
+    const err = document.getElementById('age-gate-error');
+    const modal = document.getElementById('age-gate-modal');
+    if (!cb || !cb.checked) {
+      if (err) err.classList.remove('hidden');
+      if (cb) cb.focus({ preventScroll: true });
+      return false;
+    }
+    isAgeGateVerifiedThisLaunch = true;
+    savePersistentItem('retrostream_age_18_last_accepted', String(Date.now()));
+    if (modal) modal.classList.add('hidden');
+    setAppShellHiddenForAgeGate(false);
+    if (APP_VARIANT === 'android-tv') {
+      const heroBtn = document.getElementById('hero-play-btn');
+      if (heroBtn) heroBtn.focus({ preventScroll: true });
+    }
+    return true;
+  };
+
   // --- REMOTE / D-PAD & ANDROID BACK / MEDIA KEYS ---
   function getFocusableControls() {
-    const scope = detailsView && !detailsView.classList.contains('hidden') ? detailsView : document.body;
+    const ageModal = document.getElementById('age-gate-modal');
+    let scope = document.body;
+    if (ageModal && !ageModal.classList.contains('hidden')) {
+      scope = ageModal;
+    } else if (detailsView && !detailsView.classList.contains('hidden')) {
+      scope = detailsView;
+    }
     const all = scope.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), [tabindex="0"]');
     const visible = [];
     for (let i = 0; i < all.length; i++) {
@@ -2067,6 +2164,8 @@
   };
 
   window.__retroHandleBack = function () {
+    const ageModal = document.getElementById('age-gate-modal');
+    if (ageModal && !ageModal.classList.contains('hidden')) return 'EXIT';
     if (exitFullscreenIfActive()) return 'HANDLED';
     if (detailsView && !detailsView.classList.contains('hidden')) {
       closeDetailsView(true);
@@ -2110,24 +2209,26 @@
     if (footerVer) footerVer.textContent = `v${APP_VERSION}`;
 
     loadWatchlistAndContinueWatching();
+    applyKidsModeUI();
     setupSearchListeners();
     setupScrollToTopListener();
     renderNavigation();
     renderCategoryFeed('Home', '');
 
-    // Dismiss startup loader smoothly once initial UI is painted
+    // Dismiss startup loader cleanly into 18+ government-guideline startup gate
     const loader = document.getElementById('startup-loader');
     if (loader) {
+      showAgeGateModal();
       setTimeout(() => {
         loader.classList.add('is-done');
         setTimeout(() => {
           loader.style.display = 'none';
-          if (APP_VARIANT === 'android-tv' && (!document.activeElement || document.activeElement === document.body)) {
-            const heroBtn = document.getElementById('hero-play-btn');
-            if (heroBtn) heroBtn.focus({ preventScroll: true });
-          }
+          const cb = document.getElementById('age-gate-checkbox');
+          if (cb && !isAgeGateVerifiedThisLaunch) cb.focus({ preventScroll: true });
         }, 350);
       }, 180);
+    } else {
+      showAgeGateModal();
     }
 
     // Real-time background Archive.org sync + Auto-update check
@@ -2148,18 +2249,29 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      const tag = document.activeElement ? document.activeElement.tagName : '';
+      const activeEl = document.activeElement;
+      const tag = activeEl ? activeEl.tagName : '';
+      const activeType = activeEl && activeEl.type ? activeEl.type : '';
+      const ageModal = document.getElementById('age-gate-modal');
+      const ageOpen = Boolean(ageModal && !ageModal.classList.contains('hidden'));
       if (e.key === 'Escape') {
         window.__retroHandleBack();
         return;
       }
-      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+      if (ageOpen && activeType === 'checkbox' && e.key === 'Enter') {
+        e.preventDefault();
+        activeEl.checked = !activeEl.checked;
+        window.handleAgeCheckboxChange();
+        return;
+      }
+      if (!ageOpen && e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
         e.preventDefault();
         const targetInput = detailsView.classList.contains('hidden') ? mainSearchInput : detailsSearchInput;
         if (targetInput) targetInput.focus();
         return;
       }
-      if (tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') {
+      const isTextControl = tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && activeType !== 'checkbox');
+      if (!isTextControl) {
         if (e.key === 'ArrowRight') { e.preventDefault(); moveFocusDirection('right'); }
         else if (e.key === 'ArrowLeft') { e.preventDefault(); moveFocusDirection('left'); }
         else if (e.key === 'ArrowDown') { e.preventDefault(); moveFocusDirection('down'); }

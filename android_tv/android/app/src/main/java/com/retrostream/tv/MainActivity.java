@@ -30,7 +30,7 @@ public class MainActivity extends BridgeActivity {
             JSONObject obj = new JSONObject();
             try {
                 PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
-                obj.put("versionName", pi.versionName != null ? pi.versionName : "1.2.1");
+                obj.put("versionName", pi.versionName != null ? pi.versionName : "1.2.2");
                 obj.put("versionCode", pi.getLongVersionCode());
                 obj.put("packageName", getPackageName());
                 obj.put("variant", "android-tv");
@@ -60,6 +60,22 @@ public class MainActivity extends BridgeActivity {
                     startActivity(intent);
                 } catch (Exception ignored) {}
             });
+        }
+
+        @JavascriptInterface
+        public void saveState(String key, String value) {
+            if (key == null || key.trim().isEmpty()) return;
+            getSharedPreferences("retrostream_prefs", MODE_PRIVATE)
+                .edit()
+                .putString(key, value != null ? value : "")
+                .apply();
+        }
+
+        @JavascriptInterface
+        public String loadState(String key) {
+            if (key == null || key.trim().isEmpty()) return "";
+            return getSharedPreferences("retrostream_prefs", MODE_PRIVATE)
+                .getString(key, "");
         }
     }
 

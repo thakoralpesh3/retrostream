@@ -1,6 +1,6 @@
 {
   "name": "retrostream-app",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "private": true,
   "dependencies": {
     "@capacitor/core": "9.1.0",
