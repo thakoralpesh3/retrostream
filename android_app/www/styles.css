@@ -121,6 +121,11 @@ body.is-tv-mode button:focus, body.is-tv-mode a:focus, body.is-tv-mode input:foc
   .rs-nav-left, #desktop-categories { flex: 1 1 0%; min-width: 0; }
   #search-form { width: clamp(9.5rem, 17vw, 15rem); flex-shrink: 0; }
 }
+.rs-nav-brand-wrap { min-width: 0; flex: 1 1 auto; }
+.rs-nav-logo { height: 1.85rem; width: auto; max-width: 132px; object-fit: contain; display: block; }
+@media (min-width: 640px) {
+  .rs-nav-logo { height: 2.5rem; max-width: none; }
+}
 
 /* Native + Pseudo Fullscreen Player */
 #details-player-container.rs-pseudo-fs {
