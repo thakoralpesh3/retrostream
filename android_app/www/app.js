@@ -2,8 +2,8 @@
   'use strict';
 
   const GITHUB_REPO = 'thakoralpesh3/retrostream';
-  let APP_VERSION = '1.2.2';
-  let APP_VERSION_CODE = 5;
+  let APP_VERSION = '1.2.3';
+  let APP_VERSION_CODE = 6;
   let APP_VARIANT = 'smartphone';
   try {
     if (window.RetroNative && typeof window.RetroNative.getAppInfo === 'function') {
@@ -49,6 +49,7 @@
     'rotate-ccw': '<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
     check: '<polyline points="20 6 9 17 4 12"/>',
     'refresh-cw': '<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
     maximize: '<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>',
     minimize: '<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>',
   };
@@ -548,7 +549,10 @@
     return 0;
   }
 
+  let isUpdateAvailable = false;
+
   function setUpdateHeaderIndicator(labelText, hasUpdate) {
+    isUpdateAvailable = Boolean(hasUpdate);
     const deskLabel = document.getElementById('header-update-label');
     const deskBtn = document.getElementById('header-update-btn');
     const mobBtn = document.getElementById('header-update-btn-mobile');
@@ -557,8 +561,18 @@
       if (!btn) return;
       btn.classList.toggle('border-red-500', hasUpdate);
       btn.classList.toggle('bg-red-950/50', hasUpdate);
+      btn.setAttribute('aria-label', hasUpdate ? 'Download app update in browser' : 'Check for app updates');
+      btn.setAttribute('title', hasUpdate ? 'Download app update in browser' : 'Check for app updates');
     });
   }
+
+  window.handleHeaderUpdateClick = function () {
+    if (isUpdateAvailable && updateDownloadUrl) {
+      showUpdateBannerMessage(`Downloading RetroStream update in external browser...`, true);
+      return window.openUpdateDownload();
+    }
+    return window.checkForUpdates(true);
+  };
 
   function showUpdateBannerMessage(message, showDownloadBtn) {
     const banner = document.getElementById('update-banner');
@@ -616,6 +630,7 @@
         setUpdateHeaderIndicator(`Update v${latestVer}`, true);
         return { status: 'update-available', currentVersion: APP_VERSION, latestVersion: latestVer, versionCode: latestCode || APP_VERSION_CODE, downloadUrl: dlUrl };
       } else {
+        updateDownloadUrl = '';
         if (statusEl) statusEl.textContent = `Up to date (v${APP_VERSION})`;
         setUpdateHeaderIndicator('Up to date', false);
         if (manual) {
@@ -635,16 +650,48 @@
 
   window.openUpdateDownload = function () {
     const url = updateDownloadUrl || `https://github.com/${GITHUB_REPO}/releases`;
+    let opened = false;
     if (window.RetroNative && typeof window.RetroNative.openExternalUrl === 'function') {
-      window.RetroNative.openExternalUrl(url);
+      const res = window.RetroNative.openExternalUrl(url);
+      opened = res !== false;
     } else {
       window.open(url, '_blank', 'noopener,noreferrer');
+      opened = true;
     }
+    if (!opened) {
+      showUpdateBannerMessage(`No external browser app found. Download manually at ${url}`, true);
+    } else {
+      const txt = document.getElementById('update-banner-text');
+      if (txt) txt.textContent = 'Opening update download in external browser...';
+    }
+    return opened;
   };
 
   window.dismissUpdateBanner = function () {
     const banner = document.getElementById('update-banner');
     if (banner) banner.classList.add('hidden');
+  };
+
+  window.reloadAppPage = async function () {
+    ['header-reload-btn', 'header-reload-btn-mobile', 'details-reload-btn', 'footer-reload-btn'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      const svg = btn.querySelector ? btn.querySelector('svg') : null;
+      if (svg && svg.classList) {
+        svg.classList.add('animate-spin');
+        setTimeout(() => svg.classList.remove('animate-spin'), 700);
+      }
+    });
+    if (detailsView && !detailsView.classList.contains('hidden') && activeIdentifier) {
+      await openDetails(activeIdentifier, false);
+      return 'reloaded-details';
+    }
+    globalItems = [];
+    renderNavigation();
+    renderCategoryFeed(currentCategory, currentSearch);
+    await fetchArchiveData(currentCategory, currentSearch);
+    window.checkForUpdates(false);
+    return 'reloaded-home';
   };
 
   // --- PERSISTENCE (WebView localStorage + Native SharedPreferences Backup) ---

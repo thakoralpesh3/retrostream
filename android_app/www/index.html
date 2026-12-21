@@ -70,7 +70,7 @@
           <img
             src="logo.png"
             alt="RetroStream - Archive Movie Explorer"
-            class="h-8 sm:h-10 w-auto object-contain drop-shadow-[0_2px_12px_rgba(220,38,38,0.5)]"
+            class="h-7 sm:h-10 w-auto object-contain drop-shadow-[0_2px_12px_rgba(220,38,38,0.5)]"
             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
           />
           <span class="hidden text-xl sm:text-2xl font-black tracking-tight text-red-600 font-cinzel">RETROSTREAM</span>
@@ -82,20 +82,23 @@
         </div>
       </div>
 
-      <!-- Mobile Kids Safety & Update Pills (Top Right on Mobile) -->
+      <!-- Mobile Reload, Updates & Kids Safety Pills (Top Right on Mobile) -->
       <div class="flex md:hidden items-center gap-1.5 shrink-0">
-        <button id="header-update-btn-mobile" type="button" onclick="checkForUpdates(true)" aria-label="Check for app updates" title="Check for app updates" class="rs-tap-sq flex items-center justify-center rounded-full border border-gray-800 bg-gray-900/90 text-gray-200 hover:border-red-600 transition-all shadow-sm">
-          <i data-feather="refresh-cw" class="w-4 h-4 text-red-500"></i>
+        <button id="header-reload-btn-mobile" type="button" onclick="reloadAppPage()" aria-label="Reload page" title="Reload page" class="rs-tap-sq flex items-center justify-center rounded-full border border-gray-800 bg-gray-900/90 text-gray-200 hover:border-red-600 transition-all shadow-sm">
+          <i data-feather="refresh-cw" class="w-4 h-4 text-gray-200"></i>
         </button>
-        <button id="kids-mode-btn-mobile" type="button" onclick="toggleKidsMode()" aria-label="Toggle Kids Safe Mode" class="rs-tap flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border border-emerald-800/80 bg-emerald-950/40 text-emerald-300 transition-all shadow-sm whitespace-nowrap">
+        <button id="header-update-btn-mobile" type="button" onclick="handleHeaderUpdateClick()" aria-label="Check for app updates" title="Check for app updates" class="rs-tap-sq flex items-center justify-center rounded-full border border-gray-800 bg-gray-900/90 text-gray-200 hover:border-red-600 transition-all shadow-sm">
+          <i data-feather="download" class="w-4 h-4 text-red-500"></i>
+        </button>
+        <button id="kids-mode-btn-mobile" type="button" onclick="toggleKidsMode()" aria-label="Toggle Kids Safe Mode" class="rs-tap flex items-center gap-1.5 px-2.5 py-2 rounded-full text-xs font-bold border border-emerald-800/80 bg-emerald-950/40 text-emerald-300 transition-all shadow-sm whitespace-nowrap">
           <i data-feather="shield" class="w-3.5 h-3.5 text-emerald-400"></i>
           <span id="kids-mode-status-mobile">Safe: ON</span>
         </button>
       </div>
     </div>
 
-    <!-- Search & Desktop Kids Safety -->
-    <div class="flex items-center gap-2.5 w-full md:w-auto shrink-0">
+    <!-- Search & Desktop Reload / Update / Kids Safety -->
+    <div class="flex items-center gap-2 w-full md:w-auto shrink-0">
       <form id="search-form" class="relative w-full md:w-64 lg:w-72" onsubmit="handleSearchSubmit(event, 'main')">
         <label for="search-input" class="sr-only">Search movies, serials, Hindi epics</label>
         <button type="submit" aria-label="Submit search" class="rs-tap-sq absolute left-1 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 transition-colors z-10 flex items-center justify-center">
@@ -118,9 +121,13 @@
         <div id="search-suggestions" class="absolute top-full left-0 w-full mt-2 bg-gray-900/95 backdrop-blur-xl border border-gray-800 rounded-2xl shadow-2xl hidden z-50 max-h-80 overflow-y-auto custom-scrollbar"></div>
       </form>
 
-      <!-- Desktop/TV Update & Kids Safety Toggles -->
-      <button id="header-update-btn" type="button" onclick="checkForUpdates(true)" aria-label="Check for app updates" title="Check for app updates" class="hidden md:flex rs-tap items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border border-gray-800 bg-gray-900/90 text-gray-200 hover:border-red-600 transition-all shadow-sm whitespace-nowrap shrink-0">
-        <i data-feather="refresh-cw" class="w-3.5 h-3.5 text-red-500"></i>
+      <!-- Desktop/TV Reload, Update & Kids Safety Toggles -->
+      <button id="header-reload-btn" type="button" onclick="reloadAppPage()" aria-label="Reload page" title="Reload page" class="hidden md:flex rs-tap items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border border-gray-800 bg-gray-900/90 text-gray-200 hover:border-red-600 transition-all shadow-sm whitespace-nowrap shrink-0">
+        <i data-feather="refresh-cw" class="w-3.5 h-3.5 text-gray-200"></i>
+        <span>Reload</span>
+      </button>
+      <button id="header-update-btn" type="button" onclick="handleHeaderUpdateClick()" aria-label="Check for app updates" title="Check for app updates" class="hidden md:flex rs-tap items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border border-gray-800 bg-gray-900/90 text-gray-200 hover:border-red-600 transition-all shadow-sm whitespace-nowrap shrink-0">
+        <i data-feather="download" class="w-3.5 h-3.5 text-red-500"></i>
         <span id="header-update-label">Updates</span>
       </button>
       <button id="kids-mode-btn" type="button" onclick="toggleKidsMode()" aria-label="Toggle Kids Safe Mode" class="hidden md:flex rs-tap items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-emerald-800/80 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/50 transition-all shadow-sm whitespace-nowrap shrink-0">
@@ -141,11 +148,11 @@
     <!-- AUTO-UPDATE NOTIFICATION BANNER -->
     <div id="update-banner" class="hidden mx-4 lg:mx-12 mb-4 glass-panel rounded-2xl p-3.5 border border-red-600/50 flex flex-wrap items-center justify-between gap-3 shadow-xl">
       <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-gray-100">
-        <i data-feather="refresh-cw" class="w-4 h-4 text-red-500 shrink-0"></i>
+        <i data-feather="download" class="w-4 h-4 text-red-500 shrink-0"></i>
         <span id="update-banner-text">A newer version of RetroStream is available.</span>
       </div>
       <div class="flex items-center gap-2">
-        <button id="update-download-btn" type="button" onclick="openUpdateDownload()" class="rs-tap px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider">Update Now</button>
+        <button id="update-download-btn" type="button" onclick="openUpdateDownload()" class="rs-tap px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider">Download in Browser</button>
         <button type="button" onclick="dismissUpdateBanner()" aria-label="Dismiss update notification" class="rs-tap-sq px-3 py-2 rounded-full bg-gray-900 border border-gray-800 text-gray-300 hover:text-white text-xs font-bold">Dismiss</button>
       </div>
     </div>
@@ -236,6 +243,10 @@
         <button type="button" id="details-back-btn" onclick="closeDetailsView()" aria-label="Back to Browse" class="rs-tap flex items-center gap-2 text-gray-200 hover:text-white hover:bg-gray-900 transition-all bg-gray-950 border border-gray-800 px-3.5 sm:px-4 py-2 rounded-full font-bold shadow-md text-xs sm:text-sm group shrink-0">
           <i data-feather="arrow-left" class="w-4 h-4"></i>
           <span>Back</span>
+        </button>
+
+        <button type="button" id="details-reload-btn" onclick="reloadAppPage()" aria-label="Reload page" title="Reload stream" class="rs-tap-sq flex items-center justify-center text-gray-200 hover:text-white hover:bg-gray-900 transition-all bg-gray-950 border border-gray-800 rounded-full shadow-md shrink-0">
+          <i data-feather="refresh-cw" class="w-4 h-4"></i>
         </button>
 
         <h2 id="details-header-title" class="text-xs sm:text-base md:text-lg font-bold truncate text-gray-200 ml-1 flex-grow font-cinzel"></h2>
@@ -377,12 +388,16 @@
       </div>
 
       <p class="text-gray-500">
-        Streamed via public domain archives indexed from Internet Archive (<span id="footer-app-version" class="text-gray-300 font-bold">v1.2.2</span>).
+        Streamed via public domain archives indexed from Internet Archive (<span id="footer-app-version" class="text-gray-300 font-bold">v1.2.3</span>).
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button type="button" id="footer-reload-btn" onclick="reloadAppPage()" class="rs-tap inline-flex items-center gap-1.5 bg-gray-900 hover:bg-gray-800 border border-gray-800 hover:border-red-600 text-gray-200 px-4 py-2 rounded-full text-xs font-bold transition-all">
+          <i data-feather="refresh-cw" class="w-3.5 h-3.5 text-gray-200"></i>
+          <span>Reload Page</span>
+        </button>
         <button type="button" id="check-updates-btn" onclick="checkForUpdates(true)" class="rs-tap inline-flex items-center gap-1.5 bg-gray-900 hover:bg-gray-800 border border-gray-800 hover:border-red-600 text-gray-200 px-4 py-2 rounded-full text-xs font-bold transition-all">
-          <i data-feather="refresh-cw" class="w-3.5 h-3.5 text-red-500"></i>
+          <i data-feather="download" class="w-3.5 h-3.5 text-red-500"></i>
           <span id="update-status-text">Check for Updates</span>
         </button>
       </div>

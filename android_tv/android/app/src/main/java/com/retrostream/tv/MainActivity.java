@@ -30,7 +30,7 @@ public class MainActivity extends BridgeActivity {
             JSONObject obj = new JSONObject();
             try {
                 PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
-                obj.put("versionName", pi.versionName != null ? pi.versionName : "1.2.2");
+                obj.put("versionName", pi.versionName != null ? pi.versionName : "1.2.3");
                 obj.put("versionCode", pi.getLongVersionCode());
                 obj.put("packageName", getPackageName());
                 obj.put("variant", "android-tv");
@@ -49,17 +49,26 @@ public class MainActivity extends BridgeActivity {
         }
 
         @JavascriptInterface
-        public void openExternalUrl(String url) {
-            if (url == null) return;
+        public boolean openExternalUrl(String url) {
+            if (url == null) return false;
             String trimmed = url.trim();
-            if (!trimmed.startsWith("https://") && !trimmed.startsWith("http://")) return;
+            if (!trimmed.startsWith("https://") && !trimmed.startsWith("http://")) return false;
+            final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(trimmed));
+            intent.addCategory(Intent.CATEGORY_BROWSABLE);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            final boolean hasHandler = intent.resolveActivity(getPackageManager()) != null;
             runOnUiThread(() -> {
                 try {
-                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(trimmed));
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     startActivity(intent);
-                } catch (Exception ignored) {}
+                } catch (Exception e) {
+                    try {
+                        Intent chooser = Intent.createChooser(intent, "Open in browser");
+                        chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(chooser);
+                    } catch (Exception ignored) {}
+                }
             });
+            return hasHandler;
         }
 
         @JavascriptInterface

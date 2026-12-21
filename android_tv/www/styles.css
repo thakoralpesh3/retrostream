@@ -119,7 +119,7 @@ body.is-tv-mode button:focus, body.is-tv-mode a:focus, body.is-tv-mode input:foc
 
 @media (min-width: 768px) {
   .rs-nav-left, #desktop-categories { flex: 1 1 0%; min-width: 0; }
-  #search-form { width: clamp(11rem, 22vw, 17rem); flex-shrink: 0; }
+  #search-form { width: clamp(9.5rem, 17vw, 15rem); flex-shrink: 0; }
 }
 
 /* Native + Pseudo Fullscreen Player */

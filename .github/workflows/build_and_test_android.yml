@@ -233,6 +233,10 @@ jobs:
           /tmp/pass_age_gate.sh "/tmp/ready.xml"
           sleep 2
           python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 05 | tee test-reports/phone/screen_05.txt
+          RELOAD_XY="$(python3 /tmp/find_btn.py test-reports/phone/05.xml 'reload page')"
+          echo "RELOAD_XY=$RELOAD_XY"
+          if [ -n "$RELOAD_XY" ]; then adb shell input tap $RELOAD_XY; sleep 3; fi
+          python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 06 | tee test-reports/phone/screen_06.txt
 
           # Automated mobile-agent-testers crawler
           sleep 2
