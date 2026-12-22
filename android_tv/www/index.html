@@ -19,6 +19,9 @@
     <img src="logo.png" alt="RetroStream" class="h-12 sm:h-16 w-auto object-contain" />
     <div class="rs-loader-bar"><span></span></div>
     <p id="startup-loader-text" class="text-xs font-bold uppercase tracking-widest text-gray-400">Loading RetroStream Archives...</p>
+    <button type="button" id="loader-reload-btn" onclick="reloadAppPage()" aria-label="Reload page" class="hidden rs-tap px-4 py-2 rounded-full bg-gray-900 border border-gray-700 text-gray-200 hover:border-red-600 text-xs font-bold uppercase tracking-wider">
+      Stuck? Reload Page
+    </button>
   </div>
 
   <!-- GOVERNMENT GUIDELINE 18+ STARTUP AGE VERIFICATION GATE -->
@@ -49,15 +52,26 @@
       <p id="age-gate-error" class="hidden text-xs font-bold text-red-400 text-center">
         Please tick the 18+ confirmation checkbox above to launch the app.
       </p>
-      <button
-        type="button"
-        id="age-gate-enter-btn"
-        onclick="submitAgeGate()"
-        aria-label="Confirm 18+ and Launch RetroStream"
-        class="rs-tap w-full py-3.5 px-6 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider bg-gray-800 text-gray-300 border border-gray-700 transition-all shadow-xl"
-      >
-        Agree 18+ &amp; Launch App
-      </button>
+      <div class="rs-age-actions">
+        <button
+          type="button"
+          id="age-gate-enter-btn"
+          onclick="submitAgeGate()"
+          aria-label="Confirm 18+ and Launch RetroStream"
+          class="rs-tap w-full py-3.5 px-6 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider bg-gray-800 text-gray-300 border border-gray-700 transition-all shadow-xl"
+        >
+          Agree 18+ &amp; Launch App
+        </button>
+        <button
+          type="button"
+          id="age-gate-reload-btn"
+          onclick="reloadAppPage()"
+          aria-label="Reload page"
+          class="rs-tap py-3 px-4 rounded-full font-bold text-xs uppercase tracking-wider bg-gray-900/80 text-gray-300 border border-gray-800 hover:border-red-600 transition-all"
+        >
+          Reload Page
+        </button>
+      </div>
     </div>
   </div>
 
@@ -388,7 +402,7 @@
       </div>
 
       <p class="text-gray-500">
-        Streamed via public domain archives indexed from Internet Archive (<span id="footer-app-version" class="text-gray-300 font-bold">v1.2.3</span>).
+        Streamed via public domain archives indexed from Internet Archive (<span id="footer-app-version" class="text-gray-300 font-bold">v1.2.4</span>).
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-2.5">

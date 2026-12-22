@@ -2,8 +2,8 @@
   'use strict';
 
   const GITHUB_REPO = 'thakoralpesh3/retrostream';
-  let APP_VERSION = '1.2.3';
-  let APP_VERSION_CODE = 6;
+  let APP_VERSION = '1.2.4';
+  let APP_VERSION_CODE = 7;
   let APP_VARIANT = 'smartphone';
   try {
     if (window.RetroNative && typeof window.RetroNative.getAppInfo === 'function') {
@@ -649,20 +649,20 @@
   };
 
   window.openUpdateDownload = function () {
-    const url = updateDownloadUrl || `https://github.com/${GITHUB_REPO}/releases`;
+    if (!isUpdateAvailable || !updateDownloadUrl) return false;
+    const url = updateDownloadUrl;
     let opened = false;
     if (window.RetroNative && typeof window.RetroNative.openExternalUrl === 'function') {
-      const res = window.RetroNative.openExternalUrl(url);
-      opened = res !== false;
+      opened = window.RetroNative.openExternalUrl(url) === true;
     } else {
-      window.open(url, '_blank', 'noopener,noreferrer');
-      opened = true;
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      opened = Boolean(win);
     }
     if (!opened) {
-      showUpdateBannerMessage(`No external browser app found. Download manually at ${url}`, true);
+      showUpdateBannerMessage(`No external browser app found. Download manually in browser: ${url}`, false);
     } else {
       const txt = document.getElementById('update-banner-text');
-      if (txt) txt.textContent = 'Opening update download in external browser...';
+      if (txt) txt.textContent = 'Update download started in external browser.';
     }
     return opened;
   };
@@ -673,7 +673,7 @@
   };
 
   window.reloadAppPage = async function () {
-    ['header-reload-btn', 'header-reload-btn-mobile', 'details-reload-btn', 'footer-reload-btn'].forEach((id) => {
+    ['header-reload-btn', 'header-reload-btn-mobile', 'details-reload-btn', 'footer-reload-btn', 'age-gate-reload-btn', 'loader-reload-btn'].forEach((id) => {
       const btn = document.getElementById(id);
       if (!btn) return;
       const svg = btn.querySelector ? btn.querySelector('svg') : null;
@@ -682,6 +682,15 @@
         setTimeout(() => svg.classList.remove('animate-spin'), 700);
       }
     });
+    if (currentController) {
+      try { currentController.abort(); } catch (e) {}
+    }
+    memoryCache.clear();
+    metadataCache.clear();
+    if (window.RetroNative && typeof window.RetroNative.reloadPage === 'function') {
+      window.RetroNative.reloadPage();
+      return 'reloaded-webview';
+    }
     if (detailsView && !detailsView.classList.contains('hidden') && activeIdentifier) {
       await openDetails(activeIdentifier, false);
       return 'reloaded-details';
@@ -1688,7 +1697,10 @@
       files = metadataCache.get(identifier);
     } else {
       try {
-        const res = await fetch(`https://archive.org/metadata/${encodeURIComponent(identifier)}`);
+        const metaCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const metaTimer = metaCtrl ? setTimeout(() => metaCtrl.abort(), 12000) : null;
+        const res = await fetch(`https://archive.org/metadata/${encodeURIComponent(identifier)}`, metaCtrl ? { signal: metaCtrl.signal } : {});
+        if (metaTimer) clearTimeout(metaTimer);
         if (res.ok) {
           const data = await res.json();
           const all = Array.isArray(data.files) ? data.files : [];
@@ -2081,6 +2093,11 @@
 
   // --- 18+ STARTUP AGE VERIFICATION GATE ---
   let isAgeGateVerifiedThisLaunch = false;
+  try {
+    isAgeGateVerifiedThisLaunch =
+      (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('retrostream_age_18_session') === '1') ||
+      Boolean(window.RetroNative && typeof window.RetroNative.isAgeGatePassed === 'function' && window.RetroNative.isAgeGatePassed());
+  } catch (e) {}
 
   function setAppShellHiddenForAgeGate(hidden) {
     const navEl = document.querySelector('nav[aria-label="Primary Navigation"]');
@@ -2124,6 +2141,8 @@
       return false;
     }
     isAgeGateVerifiedThisLaunch = true;
+    try { if (typeof sessionStorage !== 'undefined') sessionStorage.setItem('retrostream_age_18_session', '1'); } catch (e) {}
+    try { if (window.RetroNative && typeof window.RetroNative.setAgeGatePassed === 'function') window.RetroNative.setAgeGatePassed(true); } catch (e) {}
     savePersistentItem('retrostream_age_18_last_accepted', String(Date.now()));
     if (modal) modal.classList.add('hidden');
     setAppShellHiddenForAgeGate(false);
@@ -2262,16 +2281,25 @@
     renderNavigation();
     renderCategoryFeed('Home', '');
 
-    // Dismiss startup loader cleanly into 18+ government-guideline startup gate
+    // Dismiss startup loader cleanly into 18+ government-guideline startup gate (or Home after reload)
     const loader = document.getElementById('startup-loader');
+    const loaderReloadBtn = document.getElementById('loader-reload-btn');
     if (loader) {
+      if (loaderReloadBtn) {
+        setTimeout(() => loaderReloadBtn.classList.remove('hidden'), 2500);
+      }
       showAgeGateModal();
       setTimeout(() => {
         loader.classList.add('is-done');
         setTimeout(() => {
           loader.style.display = 'none';
-          const cb = document.getElementById('age-gate-checkbox');
-          if (cb && !isAgeGateVerifiedThisLaunch) cb.focus({ preventScroll: true });
+          if (isAgeGateVerifiedThisLaunch && APP_VARIANT === 'android-tv' && (!document.activeElement || document.activeElement === document.body)) {
+            const heroBtn = document.getElementById('hero-play-btn');
+            if (heroBtn) heroBtn.focus({ preventScroll: true });
+          } else {
+            const cb = document.getElementById('age-gate-checkbox');
+            if (cb && !isAgeGateVerifiedThisLaunch) cb.focus({ preventScroll: true });
+          }
         }, 350);
       }, 180);
     } else {

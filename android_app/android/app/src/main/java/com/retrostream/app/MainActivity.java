@@ -3,6 +3,8 @@ package com.retrostream.app;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -11,11 +13,14 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.widget.FrameLayout;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebChromeClient;
+import com.getcapacitor.BridgeWebViewClient;
+import java.util.List;
 import org.json.JSONObject;
 
 public class MainActivity extends BridgeActivity {
@@ -23,6 +28,30 @@ public class MainActivity extends BridgeActivity {
     private WebChromeClient.CustomViewCallback customViewCallback;
     private FrameLayout fullscreenContainer;
     private int originalSystemUiVisibility;
+    private boolean ageGatePassedThisLaunch = false;
+
+    private String findExternalBrowserPackage(PackageManager pm) {
+        Intent probe = new Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com"));
+        probe.addCategory(Intent.CATEGORY_BROWSABLE);
+        ResolveInfo best = pm.resolveActivity(probe, PackageManager.MATCH_DEFAULT_ONLY);
+        String self = getPackageName();
+        if (best != null && best.activityInfo != null) {
+            String pkg = best.activityInfo.packageName;
+            if (pkg != null && !pkg.equals(self) && !"android".equals(pkg)) {
+                return pkg;
+            }
+        }
+        List<ResolveInfo> list = pm.queryIntentActivities(probe, PackageManager.MATCH_DEFAULT_ONLY);
+        for (ResolveInfo ri : list) {
+            if (ri != null && ri.activityInfo != null) {
+                String pkg = ri.activityInfo.packageName;
+                if (pkg != null && !pkg.equals(self) && !"android".equals(pkg)) {
+                    return pkg;
+                }
+            }
+        }
+        return null;
+    }
 
     public class RetroNativeBridge {
         @JavascriptInterface
@@ -30,7 +59,7 @@ public class MainActivity extends BridgeActivity {
             JSONObject obj = new JSONObject();
             try {
                 PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
-                obj.put("versionName", pi.versionName != null ? pi.versionName : "1.2.3");
+                obj.put("versionName", pi.versionName != null ? pi.versionName : "1.2.4");
                 obj.put("versionCode", pi.getLongVersionCode());
                 obj.put("packageName", getPackageName());
                 obj.put("variant", "smartphone");
@@ -59,22 +88,50 @@ public class MainActivity extends BridgeActivity {
             if (url == null) return false;
             String trimmed = url.trim();
             if (!trimmed.startsWith("https://") && !trimmed.startsWith("http://")) return false;
+            PackageManager pm = getPackageManager();
+            String browserPkg = findExternalBrowserPackage(pm);
             final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(trimmed));
             intent.addCategory(Intent.CATEGORY_BROWSABLE);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            final boolean hasHandler = intent.resolveActivity(getPackageManager()) != null;
+            if (browserPkg != null) {
+                intent.setPackage(browserPkg);
+            }
+            final boolean hasHandler = browserPkg != null || intent.resolveActivity(pm) != null;
             runOnUiThread(() -> {
                 try {
                     startActivity(intent);
                 } catch (Exception e) {
                     try {
-                        Intent chooser = Intent.createChooser(intent, "Open in browser");
+                        Intent fallback = new Intent(Intent.ACTION_VIEW, Uri.parse(trimmed));
+                        fallback.addCategory(Intent.CATEGORY_BROWSABLE);
+                        Intent chooser = Intent.createChooser(fallback, "Download in external browser");
                         chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                         startActivity(chooser);
                     } catch (Exception ignored) {}
                 }
             });
             return hasHandler;
+        }
+
+        @JavascriptInterface
+        public void reloadPage() {
+            runOnUiThread(() -> {
+                WebView wv = getBridge().getWebView();
+                if (wv != null) {
+                    wv.stopLoading();
+                    wv.reload();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void setAgeGatePassed(boolean passed) {
+            ageGatePassedThisLaunch = passed;
+        }
+
+        @JavascriptInterface
+        public boolean isAgeGatePassed() {
+            return ageGatePassedThisLaunch;
         }
 
         @JavascriptInterface
@@ -129,6 +186,21 @@ public class MainActivity extends BridgeActivity {
             wv.setFocusableInTouchMode(true);
             wv.addJavascriptInterface(new RetroNativeBridge(), "RetroNative");
             wv.requestFocus();
+
+            wv.setWebViewClient(new BridgeWebViewClient(getBridge()) {
+                @Override
+                public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                    if (request != null && request.isForMainFrame() && request.getUrl() != null) {
+                        String u = request.getUrl().toString();
+                        String lower = u.toLowerCase();
+                        if (lower.endsWith(".apk") || lower.contains("github.com/") || lower.contains("githubusercontent.com/")) {
+                            new RetroNativeBridge().openExternalUrl(u);
+                            return true;
+                        }
+                    }
+                    return super.shouldOverrideUrlLoading(view, request);
+                }
+            });
 
             wv.setWebChromeClient(new BridgeWebChromeClient(getBridge()) {
                 @Override
