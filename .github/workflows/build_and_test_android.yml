@@ -209,11 +209,13 @@ jobs:
           adb shell settings put system user_rotation 0
           adb install -r -g "apks/Retrostream-smartphone.apk"
           adb logcat -c
-          adb shell monkey -p "com.retrostream.app" -c android.intent.category.LAUNCHER 1
+          adb shell am start -W -n "com.retrostream.app/.MainActivity"
           /tmp/wait_ready.sh "com.retrostream.app"
+          sleep 2
           python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 01 | tee test-reports/phone/screen_01.txt
 
           /tmp/pass_age_gate.sh "test-reports/phone/01.xml"
+          sleep 2
           python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 02 | tee test-reports/phone/screen_02.txt
 
           PLAY_XY="$(python3 /tmp/find_btn.py test-reports/phone/02.xml play)"
@@ -228,15 +230,28 @@ jobs:
 
           echo "=== Verifying In-Place Reinstall (adb install -r) & localStorage Preservation ==="
           adb install -r -g "apks/Retrostream-smartphone.apk"
-          adb shell monkey -p "com.retrostream.app" -c android.intent.category.LAUNCHER 1
+          adb shell am start -W -n "com.retrostream.app/.MainActivity"
           /tmp/wait_ready.sh "com.retrostream.app"
-          /tmp/pass_age_gate.sh "/tmp/ready.xml"
           sleep 2
+          adb shell uiautomator dump /data/local/tmp/pre05.xml >/dev/null 2>&1 || true
+          adb exec-out cat /data/local/tmp/pre05.xml > /tmp/pre05.xml 2>/dev/null || true
+          /tmp/pass_age_gate.sh "/tmp/pre05.xml"
+          sleep 3
           python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 05 | tee test-reports/phone/screen_05.txt
+          if ! grep -qi "Continue Watching" test-reports/phone/screen_05.txt; then
+            echo "ERROR: Continue Watching missing after adb install -r on screen_05"
+            adb logcat -d -t 120 > test-reports/phone/logcat_reinstall_debug.txt || true
+            exit 1
+          fi
           RELOAD_XY="$(python3 /tmp/find_btn.py test-reports/phone/05.xml 'reload page')"
           echo "RELOAD_XY=$RELOAD_XY"
-          if [ -n "$RELOAD_XY" ]; then adb shell input tap $RELOAD_XY; sleep 3; fi
+          if [ -n "$RELOAD_XY" ]; then adb shell input tap $RELOAD_XY; sleep 4; fi
           python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 06 | tee test-reports/phone/screen_06.txt
+          if ! grep -qi "Continue Watching" test-reports/phone/screen_06.txt; then
+            echo "ERROR: Continue Watching missing after Reload page on screen_06"
+            adb logcat -d -t 120 > test-reports/phone/logcat_reload_debug.txt || true
+            exit 1
+          fi
 
           # Automated mobile-agent-testers crawler
           sleep 2
@@ -251,7 +266,7 @@ jobs:
           echo "=== Testing Android TV APK (com.retrostream.tv) ==="
           adb install -r -g "apks/Retrostream-android-tv.apk"
           adb logcat -c
-          adb shell monkey -p "com.retrostream.tv" -c android.intent.category.LAUNCHER 1
+          adb shell am start -W -n "com.retrostream.tv/.MainActivity"
           /tmp/wait_ready.sh "com.retrostream.tv"
           python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/tv" 01 | tee test-reports/tv/screen_01.txt
 
