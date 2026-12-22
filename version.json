@@ -1,12 +1,12 @@
 {
-  "version": "1.2.4",
-  "versionCode": 7,
+  "version": "1.2.5",
+  "versionCode": 8,
   "name": "RetroStream",
   "sourceDomain": "retrostream.gt.tc",
   "releaseUrl": "https://github.com/thakoralpesh3/retrostream",
   "downloads": {
-    "smartphone": "https://github.com/thakoralpesh3/retrostream/raw/main/Retrostream-smartphone.apk",
-    "android-tv": "https://github.com/thakoralpesh3/retrostream/raw/main/Retrostream-android-tv.apk",
+    "smartphone": "https://raw.githubusercontent.com/thakoralpesh3/retrostream/main/Retrostream-smartphone.apk",
+    "android-tv": "https://raw.githubusercontent.com/thakoralpesh3/retrostream/main/Retrostream-android-tv.apk",
     "ios": "https://github.com/thakoralpesh3/retrostream/raw/main/RetroStream-ios.ipa"
   }
 }
