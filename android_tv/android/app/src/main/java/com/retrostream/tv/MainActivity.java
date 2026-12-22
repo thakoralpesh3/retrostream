@@ -20,7 +20,10 @@ import android.widget.FrameLayout;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebChromeClient;
 import com.getcapacitor.BridgeWebViewClient;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import org.json.JSONObject;
 
 public class MainActivity extends BridgeActivity {
@@ -30,25 +33,84 @@ public class MainActivity extends BridgeActivity {
     private int originalSystemUiVisibility;
     private boolean ageGatePassedThisLaunch = false;
 
+    private static final List<String> PREFERRED_EXTERNAL_BROWSERS = Arrays.asList(
+        "com.android.chrome",
+        "com.chrome.beta",
+        "com.chrome.dev",
+        "com.sec.android.app.sbrowser",
+        "org.mozilla.firefox",
+        "org.mozilla.fenix",
+        "com.brave.browser",
+        "com.microsoft.emmx",
+        "com.opera.browser",
+        "com.opera.mini.native",
+        "com.duckduckgo.mobile.android",
+        "com.vivaldi.browser",
+        "com.kiwibrowser.browser",
+        "org.chromium.chrome",
+        "com.tcl.browser",
+        "com.tv.browser.open",
+        "com.amazon.cloud9"
+    );
+
+    private static final Set<String> EXCLUDED_INTERNAL_HANDLERS = new HashSet<>(Arrays.asList(
+        "android",
+        "com.android.htmlviewer",
+        "com.google.android.webview",
+        "com.android.webview",
+        "com.google.android.googlequicksearchbox",
+        "com.github.android"
+    ));
+
     private String findExternalBrowserPackage(PackageManager pm) {
+        String self = getPackageName();
+        Set<String> appBrowsers = new HashSet<>();
+        Intent browserCat = new Intent(Intent.ACTION_MAIN);
+        browserCat.addCategory(Intent.CATEGORY_APP_BROWSER);
+        List<ResolveInfo> browserList = pm.queryIntentActivities(browserCat, PackageManager.MATCH_ALL);
+        for (ResolveInfo ri : browserList) {
+            if (ri != null && ri.activityInfo != null) {
+                String pkg = ri.activityInfo.packageName;
+                if (pkg != null && !pkg.equals(self) && !EXCLUDED_INTERNAL_HANDLERS.contains(pkg)) {
+                    appBrowsers.add(pkg);
+                }
+            }
+        }
+
         Intent probe = new Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com"));
         probe.addCategory(Intent.CATEGORY_BROWSABLE);
         ResolveInfo best = pm.resolveActivity(probe, PackageManager.MATCH_DEFAULT_ONLY);
-        String self = getPackageName();
         if (best != null && best.activityInfo != null) {
             String pkg = best.activityInfo.packageName;
-            if (pkg != null && !pkg.equals(self) && !"android".equals(pkg)) {
+            if (pkg != null && !pkg.equals(self) && !EXCLUDED_INTERNAL_HANDLERS.contains(pkg)
+                    && (appBrowsers.contains(pkg) || PREFERRED_EXTERNAL_BROWSERS.contains(pkg))) {
                 return pkg;
             }
         }
-        List<ResolveInfo> list = pm.queryIntentActivities(probe, PackageManager.MATCH_DEFAULT_ONLY);
+
+        Set<String> viewHandlers = new HashSet<>();
+        List<ResolveInfo> list = pm.queryIntentActivities(probe, PackageManager.MATCH_ALL);
         for (ResolveInfo ri : list) {
             if (ri != null && ri.activityInfo != null) {
                 String pkg = ri.activityInfo.packageName;
-                if (pkg != null && !pkg.equals(self) && !"android".equals(pkg)) {
-                    return pkg;
+                if (pkg != null && !pkg.equals(self) && !EXCLUDED_INTERNAL_HANDLERS.contains(pkg)) {
+                    viewHandlers.add(pkg);
                 }
             }
+        }
+
+        for (String pref : PREFERRED_EXTERNAL_BROWSERS) {
+            if (appBrowsers.contains(pref) || viewHandlers.contains(pref)) {
+                return pref;
+            }
+        }
+        for (String pkg : appBrowsers) {
+            if (viewHandlers.isEmpty() || viewHandlers.contains(pkg)) {
+                return pkg;
+            }
+        }
+        for (String pkg : viewHandlers) {
+            return pkg;
         }
         return null;
     }
@@ -59,7 +121,7 @@ public class MainActivity extends BridgeActivity {
             JSONObject obj = new JSONObject();
             try {
                 PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
-                obj.put("versionName", pi.versionName != null ? pi.versionName : "1.2.4");
+                obj.put("versionName", pi.versionName != null ? pi.versionName : "1.2.5");
                 obj.put("versionCode", pi.getLongVersionCode());
                 obj.put("packageName", getPackageName());
                 obj.put("variant", "android-tv");
@@ -86,7 +148,7 @@ public class MainActivity extends BridgeActivity {
             String browserPkg = findExternalBrowserPackage(pm);
             final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(trimmed));
             intent.addCategory(Intent.CATEGORY_BROWSABLE);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
             if (browserPkg != null) {
                 intent.setPackage(browserPkg);
             }
@@ -181,6 +243,10 @@ public class MainActivity extends BridgeActivity {
             wv.setFocusableInTouchMode(true);
             wv.addJavascriptInterface(new RetroNativeBridge(), "RetroNative");
             wv.requestFocus();
+
+            wv.setDownloadListener((url, userAgent, contentDisposition, mimetype, contentLength) -> {
+                new RetroNativeBridge().openExternalUrl(url);
+            });
 
             wv.setWebViewClient(new BridgeWebViewClient(getBridge()) {
                 @Override

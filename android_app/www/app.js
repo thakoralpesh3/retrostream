@@ -2,8 +2,8 @@
   'use strict';
 
   const GITHUB_REPO = 'thakoralpesh3/retrostream';
-  let APP_VERSION = '1.2.4';
-  let APP_VERSION_CODE = 7;
+  let APP_VERSION = '1.2.5';
+  let APP_VERSION_CODE = 8;
   let APP_VARIANT = 'smartphone';
   try {
     if (window.RetroNative && typeof window.RetroNative.getAppInfo === 'function') {
@@ -586,6 +586,13 @@
     }
   }
 
+  function toDirectDownloadUrl(url) {
+    return String(url || '').replace(
+      /^https:\/\/github\.com\/([^/]+\/[^/]+)\/raw\/([^?#]+)/i,
+      'https://raw.githubusercontent.com/$1/$2'
+    );
+  }
+
   window.checkForUpdates = async function (manual = false) {
     const statusEl = document.getElementById('update-status-text');
     if (manual) {
@@ -624,7 +631,7 @@
 
       const hasNewerVersion = compareVersions(latestVer, APP_VERSION) > 0 || (latestCode > APP_VERSION_CODE && compareVersions(latestVer, APP_VERSION) >= 0);
       if (hasNewerVersion) {
-        updateDownloadUrl = dlUrl;
+        updateDownloadUrl = toDirectDownloadUrl(dlUrl);
         showUpdateBannerMessage(`RetroStream v${latestVer} is available (installed: v${APP_VERSION})`, true);
         if (statusEl) statusEl.textContent = `Update v${latestVer} Ready`;
         setUpdateHeaderIndicator(`Update v${latestVer}`, true);
@@ -650,11 +657,11 @@
 
   window.openUpdateDownload = function () {
     if (!isUpdateAvailable || !updateDownloadUrl) return false;
-    const url = updateDownloadUrl;
+    const url = toDirectDownloadUrl(updateDownloadUrl);
     let opened = false;
     if (window.RetroNative && typeof window.RetroNative.openExternalUrl === 'function') {
       opened = window.RetroNative.openExternalUrl(url) === true;
-    } else {
+    } else if (!window.RetroNative) {
       const win = window.open(url, '_blank', 'noopener,noreferrer');
       opened = Boolean(win);
     }
