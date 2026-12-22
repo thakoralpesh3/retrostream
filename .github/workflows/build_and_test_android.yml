@@ -175,6 +175,8 @@ jobs:
           cat > /tmp/wait_ready.sh << 'EOF'
           #!/usr/bin/env bash
           PKG="${1:-com.retrostream.app}"
+          rm -f /tmp/ready.xml
+          adb shell rm -f /data/local/tmp/ready.xml >/dev/null 2>&1 || true
           for i in $(seq 1 15); do
             adb shell uiautomator dump /data/local/tmp/ready.xml >/dev/null 2>&1 || true
             adb exec-out cat /data/local/tmp/ready.xml > /tmp/ready.xml 2>/dev/null || true
@@ -233,9 +235,8 @@ jobs:
           adb shell am start -W -n "com.retrostream.app/.MainActivity"
           /tmp/wait_ready.sh "com.retrostream.app"
           sleep 2
-          adb shell uiautomator dump /data/local/tmp/pre05.xml >/dev/null 2>&1 || true
-          adb exec-out cat /data/local/tmp/pre05.xml > /tmp/pre05.xml 2>/dev/null || true
-          /tmp/pass_age_gate.sh "/tmp/pre05.xml"
+          python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 05_gate | tee test-reports/phone/screen_05_gate.txt
+          /tmp/pass_age_gate.sh "test-reports/phone/05_gate.xml"
           sleep 3
           python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 05 | tee test-reports/phone/screen_05.txt
           if ! grep -qi "Continue Watching" test-reports/phone/screen_05.txt; then
