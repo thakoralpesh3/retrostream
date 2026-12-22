@@ -231,7 +231,10 @@ jobs:
           python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 04 | tee test-reports/phone/screen_04.txt
 
           echo "=== Verifying In-Place Reinstall (adb install -r) & localStorage Preservation ==="
+          adb shell am force-stop "com.retrostream.app"
+          sleep 2
           adb install -r -g "apks/Retrostream-smartphone.apk"
+          sleep 3
           adb shell am start -W -n "com.retrostream.app/.MainActivity"
           /tmp/wait_ready.sh "com.retrostream.app"
           sleep 2
@@ -241,7 +244,8 @@ jobs:
           python3 mobile-agent-testers/scripts/android/screen.py "$PWD/test-reports/phone" 05 | tee test-reports/phone/screen_05.txt
           if ! grep -qi "Continue Watching" test-reports/phone/screen_05.txt; then
             echo "ERROR: Continue Watching missing after adb install -r on screen_05"
-            adb logcat -d -t 120 > test-reports/phone/logcat_reinstall_debug.txt || true
+            adb shell dumpsys window windows > test-reports/phone/window_debug.txt 2>&1 || true
+            adb logcat -d -v time > test-reports/phone/logcat_reinstall_debug.txt 2>&1 || true
             exit 1
           fi
           RELOAD_XY="$(python3 /tmp/find_btn.py test-reports/phone/05.xml 'reload page')"
